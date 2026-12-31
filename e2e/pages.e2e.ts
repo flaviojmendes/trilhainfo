@@ -7,6 +7,8 @@ const pages: Array<[string, string]> = [
   ['curso-frontend', '/aulas/frontend'],
   ['aula-js', '/aula/js-valores-e-variaveis?trilha=frontend'],
   ['aula-sql', '/aula/sql-consultas'],
+  ['aula-duas-linguagens', '/aula/arrays-mapas-e-complexidade'],
+  ['aula-execucao', '/aula/python-listas-dicionarios-e-arquivos'],
   ['trilha-frontend', '/roadmap/frontend'],
 ];
 const widths = [320, 768, 1280];
@@ -15,6 +17,14 @@ async function settle(page: Page) {
   await page.waitForLoadState('networkidle').catch(() => undefined);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(400);
+}
+
+/** Nothing may push the page sideways: on a phone that also takes the menu button off the screen. */
+async function expectFits(page: Page, state: string) {
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(overflow, `rolagem horizontal, ${state}`).toBeLessThanOrEqual(0);
 }
 
 for (const [name, path] of pages) {
@@ -26,14 +36,17 @@ for (const [name, path] of pages) {
       await page.setViewportSize({ width, height: 800 });
       await page.goto(path);
       await expect(page.locator('h1').first()).toBeVisible();
-      const all = page.getByRole('checkbox', { name: 'Mostrar a aula inteira' });
-      if (await all.count()) await all.first().check();
       await settle(page);
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
+      // First as the learner finds it, one part at a time; then with every part open. On narrow
+      // screens the option is hidden, so it is pressed through the DOM.
+      await expectFits(page, `${width}px, como abre`);
+      const all = page.locator('.lesson-show-all input');
+      if (await all.count()) {
+        await all.first().evaluate((input: HTMLInputElement) => input.click());
+        await settle(page);
+        await expectFits(page, `${width}px, aula inteira`);
+      }
       await page.screenshot({ path: `telas/${name}-${width}.png`, fullPage: true });
-      expect(overflow, `rolagem horizontal em ${width}px`).toBeLessThanOrEqual(0);
     }
     const { violations } = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])

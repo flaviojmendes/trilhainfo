@@ -191,6 +191,7 @@
 }
 .guide-section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   margin-bottom: 64px;
   scroll-margin-top: calc(var(--site-header) + 24px);
@@ -231,6 +232,7 @@
   color: #ffd3ea;
   font-family: var(--guide-mono);
   font-size: 0.875em;
+  overflow-wrap: anywhere;
 }
 .guide-list {
   display: grid;
@@ -1393,6 +1395,8 @@ svg[data-active] .guide-chart-curve[data-on] path {
     gap: 10px;
   }
   .guide-toc ol {
+    /* Keeps the screen-reader text of each item inside the strip instead of widening the page. */
+    position: relative;
     display: flex;
     gap: 8px;
     overflow-x: auto;

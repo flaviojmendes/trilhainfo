@@ -64,6 +64,7 @@
 
 .code-editor {
   --code-line: 1.5rem;
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   max-height: 30rem;
@@ -75,6 +76,9 @@
   font-size: 0.875rem;
   line-height: var(--code-line);
   tab-size: 2;
+}
+.code-editor * {
+  font-family: inherit;
 }
 .code-editor:focus-within {
   outline: 2px solid var(--site-accent);
