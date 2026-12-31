@@ -369,6 +369,65 @@ export const content: LessonContent = {
           explanation:
             'O `for` do label e o `id` do campo precisam ser idênticos, letra por letra. É essa ligação que faz o leitor de tela anunciar “Telefone” quando o foco chega no campo.',
         },
+        {
+          type: 'playground',
+          title: 'O rótulo que não leva a lugar nenhum',
+          task: 'Clique na palavra “Telefone” na prévia: nada acontece. Corrija a ligação entre os rótulos e os campos.',
+          report: {
+            steps: 'Tocar em “Telefone” no celular, ou chegar ao campo com um leitor de tela.',
+            expected: 'O campo de telefone recebe o foco e é anunciado como “Telefone”.',
+            observed: 'Nada acontece, e o campo é anunciado só como “editar texto”.',
+          },
+          html: `<form>
+  <p>
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome">
+  </p>
+  <p>
+    <label for="telefone">Telefone</label>
+    <input id="tel" name="telefone" type="tel">
+  </p>
+  <p>
+    <label>Cidade</label>
+    <input id="cidade" name="cidade">
+  </p>
+</form>`,
+          checks: [
+            {
+              label: 'O rótulo Telefone está ligado ao campo de telefone',
+              test: "return document.querySelector('[name=telefone]').labels.length === 1;",
+            },
+            {
+              label: 'O rótulo Cidade está ligado ao campo de cidade',
+              test: "return document.querySelector('[name=cidade]').labels.length === 1;",
+            },
+            {
+              label: 'O rótulo Nome continua funcionando',
+              test: "return document.querySelector('[name=nome]').labels.length === 1;",
+            },
+          ],
+          hints: [
+            'O Nome funciona. Compare o `for` do rótulo com o `id` do campo nos três casos.',
+            'O valor de `for` precisa ser idêntico ao `id` do campo. No telefone eles são diferentes.',
+            'No terceiro, o rótulo não tem `for`. Escreva `<label for="cidade">`.',
+          ],
+          solution: {
+            html: `<form>
+  <p>
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome">
+  </p>
+  <p>
+    <label for="telefone">Telefone</label>
+    <input id="telefone" name="telefone" type="tel">
+  </p>
+  <p>
+    <label for="cidade">Cidade</label>
+    <input id="cidade" name="cidade">
+  </p>
+</form>`,
+          },
+        },
       ],
     },
     {

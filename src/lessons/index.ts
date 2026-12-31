@@ -1,5 +1,6 @@
 import { courses, Course, CourseModule } from './courses';
 import { LessonMeta } from './types';
+import { lessons as primeiraVaga } from './meta/primeiraVaga';
 import { lessons as frontend } from './meta/frontend';
 import { lessons as iaEstudo } from './meta/iaEstudo';
 import { lessons as iaParceria } from './meta/iaParceria';
@@ -22,6 +23,7 @@ export { courses } from './courses';
 
 /** Every lesson, in no particular order; each trail's course defines the teaching order. */
 export const lessons: LessonMeta[] = [
+  ...primeiraVaga,
   ...frontend,
   ...iaEstudo,
   ...iaParceria,

@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+}
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+form {
+  display: grid;
+  gap: 12px;
+  max-width: 22rem;
+}
+label {
+  display: grid;
+  gap: 4px;
+}
+input,
+button {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+}
+#aviso {
+  color: #a30000;
+}

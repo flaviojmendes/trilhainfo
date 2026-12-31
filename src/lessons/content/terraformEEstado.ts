@@ -357,6 +357,50 @@ export const content: LessonContent = {
           explanation:
             'Vai para o Git o que descreve a infraestrutura e trava versões. Fica fora o que é gerado na máquina (providers baixados), o que guarda a realidade (estado) e qualquer segredo.',
         },
+        {
+          type: 'review',
+          title: 'Liberar o acesso ao servidor',
+          context:
+            'Pedido: “o time precisa acessar o servidor por SSH a partir do escritório (`203.0.113.10`)”. Marque o que você recusaria.',
+          file: 'rede.tf',
+          language: 'hcl',
+          lines: [
+            { kind: 'add', text: 'resource "aws_security_group" "ssh" {' },
+            {
+              kind: 'add',
+              text: '  name = "acesso-ssh"',
+              fine: 'Certa: o nome diz para que serve.',
+            },
+            { kind: 'add', text: '  ingress {' },
+            { kind: 'add', text: '    from_port   = 22' },
+            { kind: 'add', text: '    to_port     = 22' },
+            { kind: 'add', text: '    protocol    = "tcp"' },
+            {
+              kind: 'add',
+              text: '    cidr_blocks = ["0.0.0.0/0"]',
+              issue:
+                '`0.0.0.0/0` é a internet inteira. O pedido era só o escritório: `203.0.113.10/32`.',
+            },
+            { kind: 'add', text: '  }' },
+            { kind: 'add', text: '}' },
+            { text: '' },
+            { text: 'resource "aws_db_instance" "banco" {' },
+            { text: '  engine = "postgres"' },
+            {
+              kind: 'del',
+              text: '  deletion_protection = true',
+            },
+            {
+              kind: 'add',
+              text: '  deletion_protection = false',
+              issue:
+                'Tira a proteção que impede apagar o banco, e ninguém pediu. Mudança fora do escopo em infraestrutura pode custar os dados.',
+            },
+            { text: '}' },
+          ],
+          explanation:
+            'Em infraestrutura, leia também o `plan`. Ele mostra o que será destruído ou substituído, mesmo quando o diff parece pequeno.',
+        },
       ],
     },
   ],

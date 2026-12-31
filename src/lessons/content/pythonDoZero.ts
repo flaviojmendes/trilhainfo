@@ -459,6 +459,18 @@ export const content: LessonContent = {
             },
           ],
         },
+        {
+          type: 'predict',
+          language: 'python',
+          code: `total = 0
+for numero in range(1, 4):
+    total += numero
+print(total)
+print(list(range(3)))`,
+          answer: ['6\n[0, 1, 2]', '6\n[0,1,2]'],
+          explanation:
+            '`range(1, 4)` vai de 1 até 3: o fim fica de fora. E `range(3)` começa em 0. Por isso 1 + 2 + 3 = 6 e a lista é `[0, 1, 2]`.',
+        },
       ],
     },
     {

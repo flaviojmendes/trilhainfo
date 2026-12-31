@@ -522,6 +522,47 @@ const filtrados = produtos.filter((p) => p.nome.includes(busca));
           answer:
             'O efeito passa a usar um valor congelado da primeira renderização. Se esse valor mudar, a tela fica dessincronizada, como o título que não troca de sala. Dependências não são um botão de desempenho: se o efeito roda demais, a solução é rever o código (talvez nem precise de efeito), não esconder as dependências.',
         },
+        {
+          type: 'review',
+          title: 'Busca com efeito',
+          context:
+            'Pedido: “buscar produtos conforme a pessoa digita e mostrar quantos vieram”. Marque o que causaria problema.',
+          file: 'Busca.jsx',
+          language: 'jsx',
+          lines: [
+            { text: 'function Busca({ termo }) {' },
+            { kind: 'add', text: '  const [produtos, setProdutos] = useState([]);' },
+            {
+              kind: 'add',
+              text: '  const [quantos, setQuantos] = useState(0);',
+              issue:
+                'Estado que copia outro. `quantos` é sempre `produtos.length`: calcule na hora e ele nunca fica atrasado.',
+            },
+            { text: '' },
+            { kind: 'add', text: '  useEffect(() => {' },
+            { kind: 'add', text: '    const controle = new AbortController();' },
+            {
+              kind: 'add',
+              text: '    buscarProdutos(termo, controle.signal).then(setProdutos, () => {});',
+            },
+            {
+              kind: 'add',
+              text: '    return () => controle.abort();',
+              fine: 'Certa: cancela a busca anterior quando o termo muda, e respostas velhas não atropelam as novas.',
+            },
+            {
+              kind: 'add',
+              text: '  }, []);',
+              issue: 'Só busca uma vez, ao abrir. Falta `termo` na lista: `[termo]`.',
+            },
+            { text: '' },
+            { kind: 'add', text: '  useEffect(() => setQuantos(produtos.length), [produtos]);' },
+            { text: '  return <p>{quantos} produtos</p>;' },
+            { text: '}' },
+          ],
+          explanation:
+            'Leia todo `useEffect` com duas perguntas: do que ele depende, e ele precisava existir? Aqui um dependia de menos e o outro nem precisava.',
+        },
       ],
     },
     {

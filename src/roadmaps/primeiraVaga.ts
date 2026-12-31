@@ -56,6 +56,7 @@ export const data: Level[] = withAILearning(
       'A página abre por um endereço público, funciona no celular e pelo teclado, e o README conta o problema, como rodar e uma decisão sua. Você explica cada linha sem consultar ninguém.',
       [r.html, r.css, r.pages],
       'primeiraVaga.pagina-publicada',
+      'pagina-publicada',
     ),
     {
       id: 'primeiraVaga.ferramentas',
@@ -107,6 +108,7 @@ export const data: Level[] = withAILearning(
       'Cada defeito tem reprodução, causa, menor correção e teste que falhava antes. O histórico do Git conta uma correção por commit.',
       [r.testingLibrary, r.git],
       'primeiraVaga.aplicativo-consertado',
+      'aplicativo-consertado',
     ),
     {
       id: 'primeiraVaga.interface',
@@ -164,6 +166,7 @@ export const data: Level[] = withAILearning(
       'Uma pessoa não vê a despesa da outra, entradas inválidas têm mensagem clara, os testes rodam a cada pull request e o projeto está publicado com README.',
       [r.react, r.node, r.sql],
       'primeiraVaga.controle-de-despesas',
+      'controle-de-despesas',
     ),
     {
       id: 'primeiraVaga.do-pedido-ao-diff',
@@ -192,6 +195,7 @@ export const data: Level[] = withAILearning(
       'O registro mostra o pedido, o que você recusou ou corrigiu, o motivo e a verificação que rodou. Você explica qualquer linha do diff.',
       [r.git, r.claudePractices, r.codexPrompts],
       'primeiraVaga.funcionalidade-delegada',
+      'funcionalidade-delegada',
     ),
     {
       ...career,

@@ -129,6 +129,18 @@ export const content: LessonContent = {
             },
           ],
         },
+        {
+          type: 'predict',
+          language: 'js',
+          code: `const fila = ['Ana', 'Bia', 'Caio'];
+fila.push('Davi');
+console.log(fila.length);
+console.log(fila[fila.length - 1]);
+console.log(fila[4]);`,
+          answer: '4\nDavi\nundefined',
+          explanation:
+            'São 4 itens, nas posições 0 a 3. O último está em `length - 1`. A posição 4 não existe, e pedir por ela não dá erro: devolve `undefined`. Guarde isso, é a origem de muito erro que só estoura depois.',
+        },
       ],
     },
     {
@@ -579,6 +591,59 @@ export const content: LessonContent = {
           ],
           solution: {
             js: 'const produtos = [\n  { id: 1, nome: "Caderno", preco: 15, emEstoque: true },\n  { id: 2, nome: "Mochila", preco: 120, emEstoque: false },\n  { id: 3, nome: "Caneta", preco: 3, emEstoque: true },\n  { id: 4, nome: "Estojo", preco: 25, emEstoque: true },\n];\n\n// 1. Produtos com preço até 20\nconst baratos = produtos.filter((produto) => produto.preco <= 20);\n\n// 2. Os nomes de todos os produtos\nconst nomes = produtos.map((produto) => produto.nome);\n\n// 3. O produto com o id recebido\nfunction buscarPorId(id) {\n  return produtos.find((produto) => produto.id === id);\n}\n\nconsole.log(baratos);\nconsole.log(nomes);\nconsole.log(buscarPorId(3));\n',
+          },
+        },
+        {
+          type: 'playground',
+          title: 'O carrinho que esquece a quantidade',
+          task: 'Corrija o total e a contagem de itens.',
+          report: {
+            steps: 'Colocar 3 cafés de R$ 7 e 1 pão de R$ 5 no carrinho.',
+            expected: '4 itens, total 26',
+            observed: '2 itens, total 12',
+          },
+          js: `const carrinho = [
+  { nome: 'Café', preco: 7, quantidade: 3 },
+  { nome: 'Pão', preco: 5, quantidade: 1 },
+];
+
+function total(itens) {
+  return itens.reduce((soma, item) => soma + item.preco, 0);
+}
+
+function contar(itens) {
+  return itens.length;
+}
+
+console.log(contar(carrinho) + ' itens, total ' + total(carrinho));`,
+          checks: [
+            { label: 'O total considera a quantidade', test: 'return total(carrinho) === 26;' },
+            { label: 'A contagem soma as quantidades', test: 'return contar(carrinho) === 4;' },
+            {
+              label: 'O carrinho vazio dá zero nos dois',
+              test: 'return total([]) + contar([]) === 0;',
+            },
+          ],
+          hints: [
+            'O total deu 12, que é 7 + 5. O que ficou de fora da conta?',
+            'Cada item custa `item.preco * item.quantidade`.',
+            'Para contar, `length` diz quantas **linhas** há. Some as quantidades com `reduce`, como no total.',
+          ],
+          solution: {
+            js: `const carrinho = [
+  { nome: 'Café', preco: 7, quantidade: 3 },
+  { nome: 'Pão', preco: 5, quantidade: 1 },
+];
+
+function total(itens) {
+  return itens.reduce((soma, item) => soma + item.preco * item.quantidade, 0);
+}
+
+function contar(itens) {
+  return itens.reduce((soma, item) => soma + item.quantidade, 0);
+}
+
+console.log(contar(carrinho) + ' itens, total ' + total(carrinho));`,
           },
         },
       ],

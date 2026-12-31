@@ -407,6 +407,18 @@ export const content: LessonContent = {
             },
           ],
         },
+        {
+          type: 'explain',
+          prompt:
+            'A versão nova está no ar há dez minutos e os erros triplicaram. Escreva a mensagem que você mandaria para o time.',
+          points: [
+            'Diz o que está acontecendo, com número',
+            'Diz a decisão: voltar a versão agora, investigar depois',
+            'Diz quando vem a próxima notícia',
+          ],
+          model:
+            'Os erros foram de 1% para 3% depois da versão das 14h. Estou voltando para a anterior agora, leva uns 3 minutos. A causa a gente investiga com o site estável. Aviso às 14h20 se normalizou.',
+        },
       ],
     },
   ],

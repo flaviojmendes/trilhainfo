@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Controle de despesas</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Controle de despesas</h1>
+
+      <form id="conta">
+        <label>E-mail <input name="email" type="email" autocomplete="email" required /></label>
+        <label>
+          Senha, com 8 caracteres ou mais
+          <input name="senha" type="password" minlength="8" required />
+        </label>
+        <button value="entrar">Entrar</button>
+        <button value="contas">Criar conta</button>
+        <p id="aviso" role="alert"></p>
+      </form>
+
+      <!-- Depois de entrar: formulário, filtro por mês, lista e total. -->
+      <section id="despesas" hidden>
+        <h2>Suas despesas</h2>
+      </section>
+    </main>
+    <script type="module" src="tela.js"></script>
+  </body>
+</html>

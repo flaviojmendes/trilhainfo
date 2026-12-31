@@ -461,6 +461,45 @@ export const content: LessonContent = {
           title: 'A armadilha do COUNT(*) no LEFT JOIN',
           text: 'Com `LEFT JOIN`, a Carla vira uma linha com as colunas de pedido em `NULL`. `COUNT(*)` conta essa linha e diz que ela tem **1** pedido. `COUNT(p.id)` conta só valores não nulos e devolve o correto: 0.',
         },
+        {
+          type: 'sql',
+          title: 'O frete que se multiplica',
+          task: 'Cada pedido tem um frete só, mas pode ter vários itens. Rode, veja o resultado e corrija a consulta para devolver uma linha com `produtos` e `fretes`.',
+          report: {
+            steps: 'Fechar o caixa do dia: dois pedidos, com frete de 10 e de 20.',
+            expected: 'produtos 90, fretes 30',
+            observed: 'produtos 90, fretes 40',
+          },
+          setup: `CREATE TABLE pedidos (id INTEGER PRIMARY KEY, frete INTEGER);
+CREATE TABLE itens (pedido_id INTEGER, valor INTEGER);
+INSERT INTO pedidos VALUES (1, 10), (2, 20);
+INSERT INTO itens VALUES (1, 25), (1, 15), (2, 50);`,
+          query: `SELECT SUM(i.valor) AS produtos, SUM(p.frete) AS fretes
+FROM pedidos p
+JOIN itens i ON i.pedido_id = p.id;`,
+          checks: [
+            {
+              label: 'Os produtos somam 90',
+              test: "return result.rows[0][result.columns.indexOf('produtos')] === 90;",
+            },
+            {
+              label: 'Os fretes somam 30',
+              test: "return result.rows[0][result.columns.indexOf('fretes')] === 30;",
+            },
+            {
+              label: 'Continua certo quando um pedido ganha mais um item',
+              test: "run('INSERT INTO itens VALUES (1, 5)'); const novo = run(query); return novo.rows[0][novo.columns.indexOf('fretes')] === 30;",
+            },
+          ],
+          hints: [
+            'Tire o `SUM` e veja as linhas: `SELECT p.id, p.frete, i.valor FROM ...`. Quantas vezes o frete do pedido 1 aparece?',
+            'O `JOIN` repete o pedido uma vez por item. Some cada coisa na tabela em que ela existe uma vez só.',
+            'Duas subconsultas resolvem: `SELECT (SELECT SUM(valor) FROM itens) AS produtos, (SELECT SUM(frete) FROM pedidos) AS fretes;`',
+          ],
+          solution: `SELECT
+  (SELECT SUM(valor) FROM itens) AS produtos,
+  (SELECT SUM(frete) FROM pedidos) AS fretes;`,
+        },
       ],
     },
     {

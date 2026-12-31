@@ -346,6 +346,88 @@ function curtir() { setCurtidas(curtidas + 1); }
           explanation:
             'Nos três últimos casos o conteúdo até mudou, mas o objeto é o mesmo, então o React pula a renderização. Repare que `reverse` e `sort` modificam o original: copie com `[...itens]` antes.',
         },
+        {
+          type: 'playground',
+          title: 'Paguei, mas a tela não sabe',
+          task: 'O dado muda e a tela não. Corrija `pagar` sem mexer no resto do componente.',
+          report: {
+            steps: 'Clicar em “Pagar Luz”.',
+            expected: 'A linha mostra “Luz: paga”.',
+            observed: 'O console diz que foi paga, a tela continua em aberto.',
+          },
+          framework: 'react',
+          html: '<div id="root"></div>',
+          js: `const { useState } = React;
+
+function Contas() {
+  const [contas, setContas] = useState([
+    { id: 1, nome: 'Luz', paga: false },
+    { id: 2, nome: 'Água', paga: false },
+  ]);
+
+  function pagar(id) {
+    const conta = contas.find((c) => c.id === id);
+    conta.paga = true;
+    console.log(conta.nome, 'paga:', conta.paga);
+    setContas(contas);
+  }
+
+  return (
+    <ul>
+      {contas.map((c) => (
+        <li key={c.id}>
+          <span>{c.nome}: {c.paga ? 'paga' : 'em aberto'}</span>{' '}
+          <button onClick={() => pagar(c.id)}>Pagar {c.nome}</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Contas />);`,
+          checks: [
+            {
+              label: 'Pagar a luz atualiza a tela, e só a linha dela',
+              test: "document.querySelectorAll('button')[0].click(); await new Promise((ok) => setTimeout(ok, 60)); return [...document.querySelectorAll('span')].map((s) => s.textContent).join(', ') === 'Luz: paga, Água: em aberto';",
+            },
+            {
+              label: 'Pagar a água depois mantém a luz paga',
+              test: "await new Promise((ok) => setTimeout(ok, 150)); document.querySelectorAll('button')[0].click(); await new Promise((ok) => setTimeout(ok, 40)); document.querySelectorAll('button')[1].click(); await new Promise((ok) => setTimeout(ok, 60)); return [...document.querySelectorAll('span')].every((s) => s.textContent.endsWith(': paga'));",
+            },
+          ],
+          hints: [
+            'O React compara a lista antiga com a nova. `setContas(contas)` entrega qual das duas?',
+            'Mudar `conta.paga` altera o objeto antigo. Você precisa de um array novo com um objeto novo no lugar daquele.',
+            '`setContas(contas.map((c) => (c.id === id ? { ...c, paga: true } : c)));`',
+          ],
+          solution: {
+            js: `const { useState } = React;
+
+function Contas() {
+  const [contas, setContas] = useState([
+    { id: 1, nome: 'Luz', paga: false },
+    { id: 2, nome: 'Água', paga: false },
+  ]);
+
+  function pagar(id) {
+    setContas(contas.map((c) => (c.id === id ? { ...c, paga: true } : c)));
+  }
+
+  return (
+    <ul>
+      {contas.map((c) => (
+        <li key={c.id}>
+          <span>{c.nome}: {c.paga ? 'paga' : 'em aberto'}</span>{' '}
+          <button onClick={() => pagar(c.id)}>Pagar {c.nome}</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Contas />);`,
+          },
+        },
       ],
     },
     {

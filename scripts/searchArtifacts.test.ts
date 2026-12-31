@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { isPersonalPath } from '../src/seo/routePolicy';
 import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { JSDOM } from 'jsdom';
@@ -93,7 +94,9 @@ describe('Conteúdo acessível a buscadores e assistentes', () => {
     expect(urls).toContain('https://trilha.info/blog');
     expect(urls).toContain('https://trilha.info/blog/trilha-001');
     expect(urls).toContain('https://trilha.info/aula/html-primeira-pagina');
-    expect(xml).not.toMatch(/profile|login|hroadmap|\?trilha|\/read\//);
+    expect(urls.filter((url) => isPersonalPath(new URL(url).pathname))).toEqual([]);
+    expect(['/login', '/profile', '/progresso'].every(isPersonalPath)).toBe(true);
+    expect(xml).not.toMatch(/hroadmap|\?trilha|\/read\//);
     expect(robotsTXT).toContain('Sitemap: https://trilha.info/sitemap.xml');
     expect(robotsTXT).not.toContain('Disallow: /assets');
   });

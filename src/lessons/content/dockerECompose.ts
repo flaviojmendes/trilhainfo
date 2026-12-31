@@ -591,6 +591,45 @@ export const content: LessonContent = {
           explanation:
             'Os três erros clássicos são segredos dentro da imagem, versões que mudam sozinhas e privilégios demais. Um quarto, muito comum em desenvolvimento, é esquecer o volume e perder o banco ao recriar o container.',
         },
+        {
+          type: 'review',
+          title: 'Dockerfile da API',
+          context:
+            'Pedido: “colocar a API Node num container para produção”. Marque o que você pediria para mudar.',
+          file: 'Dockerfile',
+          language: 'dockerfile',
+          lines: [
+            {
+              kind: 'add',
+              text: 'FROM node:latest',
+              issue:
+                '`latest` muda sozinho. A imagem de amanhã pode ter outro Node. Fixe a versão, como `node:22-slim`.',
+            },
+            { kind: 'add', text: 'WORKDIR /app' },
+            {
+              kind: 'add',
+              text: 'COPY package*.json ./',
+              fine: 'Certa: copiar só a lista de pacotes antes deixa a instalação em cache.',
+            },
+            { kind: 'add', text: 'RUN npm ci --omit=dev' },
+            { kind: 'add', text: 'COPY . .' },
+            {
+              kind: 'add',
+              text: 'ENV SENHA_BANCO=padaria123',
+              issue:
+                'A senha fica gravada na imagem, e quem baixar a imagem lê. Passe na hora de rodar.',
+            },
+            {
+              kind: 'add',
+              text: 'USER node',
+              fine: 'Certa: o processo não roda como administrador do container.',
+            },
+            { kind: 'add', text: 'EXPOSE 3000' },
+            { kind: 'add', text: 'CMD ["node", "server.js"]' },
+          ],
+          explanation:
+            'Os dois problemas têm a mesma raiz: a imagem deveria dar o mesmo resultado em qualquer lugar e não carregar nada de um ambiente específico.',
+        },
       ],
     },
   ],

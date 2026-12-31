@@ -633,6 +633,72 @@ carregar();
           explanation:
             'Repare que lista vazia e erro são diferentes: no vazio, tudo funcionou e simplesmente não há itens. Misturar os dois faz a pessoa achar que o aplicativo quebrou quando não quebrou, ou o contrário.',
         },
+        {
+          type: 'playground',
+          title: 'Carregando… para sempre',
+          task: 'A mensagem de erro aparece, mas a de carregamento não vai embora. Faça o carregamento terminar nos dois caminhos, sem repetir código.',
+          report: {
+            steps: 'Abrir a lista com a API fora do ar.',
+            expected: 'Só a mensagem de erro',
+            observed: '“Carregando…” continua na tela junto com o erro.',
+          },
+          js: `const novaTela = () => ({ carregando: false, erro: '', itens: [] });
+
+async function carregar(tela, buscar) {
+  tela.carregando = true;
+  tela.erro = '';
+  try {
+    tela.itens = await buscar();
+    tela.carregando = false;
+  } catch (erro) {
+    tela.erro = 'Não deu para carregar. Tente de novo.';
+  }
+}
+
+const tela = novaTela();
+carregar(tela, async () => {
+  throw new Error('fora do ar');
+}).then(() => console.log(tela));`,
+          checks: [
+            {
+              label: 'Com erro, o carregamento termina',
+              test: "const t = novaTela(); await carregar(t, async () => { throw new Error('x'); }); return !t.carregando && t.erro !== '';",
+            },
+            {
+              label: 'Com sucesso, também termina e guarda os itens',
+              test: "const t = novaTela(); await carregar(t, async () => ['a', 'b']); return !t.carregando && t.itens.length === 2;",
+            },
+            {
+              label: 'Enquanto espera, continua dizendo que está carregando',
+              test: 'const t = novaTela(); const espera = carregar(t, async () => []); const durante = t.carregando; await espera; return durante;',
+            },
+          ],
+          hints: [
+            'Siga o caminho do erro: depois do `throw`, a linha `tela.carregando = false` chega a rodar?',
+            'Existe um bloco que roda sempre, com erro ou sem erro.',
+            'Mova a linha para `finally { tela.carregando = false; }`, depois do `catch`.',
+          ],
+          solution: {
+            js: `const novaTela = () => ({ carregando: false, erro: '', itens: [] });
+
+async function carregar(tela, buscar) {
+  tela.carregando = true;
+  tela.erro = '';
+  try {
+    tela.itens = await buscar();
+  } catch (erro) {
+    tela.erro = 'Não deu para carregar. Tente de novo.';
+  } finally {
+    tela.carregando = false;
+  }
+}
+
+const tela = novaTela();
+carregar(tela, async () => {
+  throw new Error('fora do ar');
+}).then(() => console.log(tela));`,
+          },
+        },
       ],
     },
     {

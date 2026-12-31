@@ -211,6 +211,18 @@ npm run build            # roda o script "build"`,
           answer:
             '`npm install` pode atualizar o lockfile se encontrar algo diferente. `npm ci` (de “integração contínua”) apaga o `node_modules` e instala **exatamente** o que está no lockfile, falhando se ele não combinar com o `package.json`. Use `npm ci` em servidores de build e quando quiser reproduzir o ambiente de alguém.',
         },
+        {
+          type: 'explain',
+          prompt:
+            'Uma colega apagou o `package-lock.json` “porque dava conflito”. Explique para ela o que isso causa.',
+          points: [
+            'O lockfile guarda a versão exata de cada pacote',
+            'Sem ele, cada máquina pode instalar versões diferentes',
+            'Mostra um jeito melhor de resolver o conflito',
+          ],
+          model:
+            'Esse arquivo guarda a versão exata de tudo que instalamos. Sem ele, a sua máquina, a minha e o servidor podem baixar versões diferentes, e aí aparece o erro que só acontece em um lugar. No conflito, fique com a versão da `main` e rode `npm install` de novo: ele se ajusta sozinho.',
+        },
       ],
     },
     {

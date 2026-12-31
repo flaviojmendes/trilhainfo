@@ -382,6 +382,18 @@ export const content: LessonContent = {
             },
           ],
         },
+        {
+          type: 'explain',
+          prompt:
+            'Um colega diz “o site caiu”. Escreva as três primeiras coisas que você verificaria e o que cada resultado diria.',
+          points: [
+            'Separa se é só com ele ou com todo mundo',
+            'Confere se o nome resolve para um endereço',
+            'Confere se a porta responde e com que status',
+          ],
+          model:
+            'Primeiro abro de outra rede: se funciona, o problema está do lado dele. Depois confiro se o nome resolve; se não, é DNS. Se resolve, testo com `curl -I`: conexão recusada é serviço parado, tempo esgotado sugere firewall, e um 500 quer dizer que o servidor está de pé e a aplicação falhou.',
+        },
       ],
     },
   ],

@@ -293,6 +293,17 @@ export const content: LessonContent = {
           answer:
             'Não. A senha continua visível em qualquer commit antigo, e se já houve `push`, pode ter sido copiada. O certo é trocar a senha imediatamente e considerar a antiga perdida. Por isso o `.gitignore` vem **antes** do primeiro commit.',
         },
+        {
+          type: 'explain',
+          prompt:
+            'Você corrigiu o preço que aparecia sem centavos na lista de produtos. Escreva a mensagem do commit.',
+          points: [
+            'Diz o que mudou para quem usa',
+            'Cabe em uma linha curta',
+            'Não é “ajustes” nem “correção”',
+          ],
+          model: 'Mostra os centavos no preço da lista de produtos',
+        },
       ],
     },
     {

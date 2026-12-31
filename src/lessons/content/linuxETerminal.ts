@@ -367,6 +367,16 @@ export const content: LessonContent = {
           explanation:
             'Com `grep`, pipe e redirecionamento você responde a maioria das perguntas sobre um log: o que aconteceu, quantas vezes e quando.',
         },
+        {
+          type: 'predict',
+          language: 'bash',
+          prompt:
+            'O arquivo `acesso.log` tem 5 linhas: três terminam em `200`, uma em `404` e uma em `500`. O que aparece?',
+          code: `grep -v " 200$" acesso.log | wc -l`,
+          answer: '2',
+          explanation:
+            '`grep -v` mostra o que **não** combina: sobram a linha do 404 e a do 500. O `|` entrega essas linhas ao `wc -l`, que conta 2.',
+        },
       ],
     },
     {

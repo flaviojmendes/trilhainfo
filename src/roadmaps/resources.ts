@@ -17,6 +17,14 @@ const watch = (label: string, url: string, id: string): Link => ({
   contentType: LinkContentType.WATCH,
 });
 
+/** Packed from `projetos/` by scripts/projectsPlugin.ts. */
+export const starterLink = (project: string): Link =>
+  read(
+    'Código inicial com testes, em .zip (português)',
+    `https://trilha.info/projetos/${project}.zip`,
+    `resource.projeto.${project}`,
+  );
+
 export const resources = {
   cursor: read(
     'Cursor: uso do agente (inglês; documentação gratuita)',

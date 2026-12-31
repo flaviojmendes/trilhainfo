@@ -558,6 +558,42 @@ async function buscarProdutos(): Promise<Produto[]> {
           explanation:
             'O TypeScript enxerga o seu código. Ele não enxerga o que vai chegar de fora quando o programa estiver rodando. Para isso existem validações como `paraProduto`.',
         },
+        {
+          type: 'review',
+          title: 'Buscar o perfil',
+          context:
+            'O pedido: “buscar o perfil e mostrar o nome em maiúsculas”. O TypeScript não acusa nenhum erro. Marque onde os tipos foram calados.',
+          file: 'perfil.ts',
+          language: 'ts',
+          lines: [
+            { kind: 'add', text: 'type Perfil = { nome: string; apelido?: string };' },
+            { text: '' },
+            {
+              kind: 'add',
+              text: 'export async function nomeDoPerfil(id: number): Promise<string> {',
+            },
+            {
+              kind: 'add',
+              text: '  const resposta = await fetch(`/api/perfis/${id}`);',
+              fine: 'Certa: `id` é número, então não há texto estranho entrando no endereço.',
+            },
+            {
+              kind: 'add',
+              text: '  const perfil = (await resposta.json()) as Perfil;',
+              issue:
+                '`as` não confere nada: só promete. Se a API responder um erro, `perfil.nome` será `undefined`. Confira `resposta.ok` e o formato.',
+            },
+            {
+              kind: 'add',
+              text: '  return perfil.apelido!.toUpperCase() || perfil.nome.toUpperCase();',
+              issue:
+                'O `!` jura que o apelido existe, mas o tipo diz que é opcional. Sem apelido, quebra antes de chegar ao `||`. Use `(perfil.apelido ?? perfil.nome).toUpperCase()`.',
+            },
+            { kind: 'add', text: '}' },
+          ],
+          explanation:
+            '`as`, `!` e `any` desligam o alarme em vez de apagar o fogo. Num diff, procure os três primeiro.',
+        },
       ],
     },
   ],

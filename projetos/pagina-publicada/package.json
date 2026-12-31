@@ -1,0 +1,9 @@
+{
+  "name": "pagina-publicada",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node --test"
+  }
+}

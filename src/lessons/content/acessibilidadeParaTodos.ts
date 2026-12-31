@@ -467,6 +467,43 @@ export const content: LessonContent = {
           title: 'Erros que aparecem em quase todo projeto iniciante',
           text: '`outline: none` sem substituto. Botões feitos com `<div>` ou `<span>`. Texto do campo escrito só no `placeholder`, que some ao digitar. Links com o texto “clique aqui”, que não dizem para onde vão. Avisos que dependem só da cor.',
         },
+        {
+          type: 'review',
+          title: 'Formulário de contato novo',
+          context:
+            'A tela ficou idêntica ao desenho aprovado. Marque o que impediria alguém de usar com teclado ou leitor de tela.',
+          file: 'contato.html',
+          language: 'html',
+          lines: [
+            { kind: 'add', text: '<form>' },
+            {
+              kind: 'add',
+              text: '  <input type="email" placeholder="Seu e-mail">',
+              issue:
+                'Falta o rótulo. O `placeholder` some quando a pessoa digita e nem sempre é lido. Use `<label>`.',
+            },
+            { kind: 'add', text: '  <label for="msg">Mensagem</label>' },
+            {
+              kind: 'add',
+              text: '  <textarea id="msg"></textarea>',
+              fine: 'Certa: o `id` casa com o `for` do rótulo acima.',
+            },
+            {
+              kind: 'add',
+              text: '  <div class="botao" onclick="enviar()">Enviar</div>',
+              issue:
+                'Uma `div` não recebe foco nem responde ao Enter. Use `<button type="submit">`.',
+            },
+            {
+              kind: 'add',
+              text: '  <img src="/selo.png" alt="">',
+              fine: 'Certa se o selo for só enfeite: `alt` vazio faz o leitor de tela pular a imagem.',
+            },
+            { kind: 'add', text: '</form>' },
+          ],
+          explanation:
+            'Os dois problemas não aparecem numa captura de tela. Aparecem em dez segundos usando só a tecla Tab.',
+        },
       ],
     },
   ],

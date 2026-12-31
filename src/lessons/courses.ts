@@ -22,7 +22,12 @@ export const courses: Course[] = [
     modules: [
       {
         title: 'Comece com o pé no chão',
-        lessonIds: ['como-a-web-funciona', 'seu-kit-de-trabalho', 'ia-assistente-de-estudos'],
+        lessonIds: [
+          'primeira-vaga-hoje',
+          'como-a-web-funciona',
+          'seu-kit-de-trabalho',
+          'ia-assistente-de-estudos',
+        ],
       },
       {
         title: 'Sua primeira página',
@@ -56,7 +61,12 @@ export const courses: Course[] = [
       },
       {
         title: 'Ler e consertar',
-        lessonIds: ['testes-de-interface'],
+        lessonIds: [
+          'ler-codigo-de-outra-pessoa',
+          'depurar-com-metodo',
+          'testes-que-seguram-a-correcao',
+          'testes-de-interface',
+        ],
       },
       {
         title: 'IA: programação em parceria',
@@ -78,12 +88,17 @@ export const courses: Course[] = [
           'node-e-express',
           'sql-consultas',
           'sql-tabelas-e-relacoes',
+          'login-e-permissoes-com-node',
           'integracao-front-e-api',
         ],
       },
       {
         title: 'Publicar com segurança',
         lessonIds: ['ci-e-publicacao'],
+      },
+      {
+        title: 'Do pedido ao diff',
+        lessonIds: ['especificar-uma-tarefa', 'revisar-codigo-gerado'],
       },
       {
         title: 'IA: agentes, regras e verificação',
@@ -94,12 +109,14 @@ export const courses: Course[] = [
         lessonIds: [
           'carreira-e-ia',
           'curriculo-vaga-e-apresentacao',
+          'entrevista-com-e-sem-ia',
           'ia-treinar-explicacao',
           'desafio-tecnico-e-conversa',
         ],
       },
     ],
     groups: {
+      'primeira-vaga-hoje': 'primeiraVaga.como-se-entra-na-area',
       'como-a-web-funciona': 'curriculum.internet-e-http',
       'seu-kit-de-trabalho': 'curriculum.internet-e-http',
       'ia-assistente-de-estudos': 'aiLearning.seu-assistente-de-estudos',
@@ -119,6 +136,9 @@ export const courses: Course[] = [
       'ia-contexto-e-dados-protegidos': 'aiLearning.contexto-util-e-dados-protegidos',
       'ferramentas-npm-e-vite': 'primeiraVaga.projeto-na-sua-maquina',
       'typescript-tipos-que-protegem': 'curriculum.typescript',
+      'ler-codigo-de-outra-pessoa': 'primeiraVaga.ler-codigo',
+      'depurar-com-metodo': 'primeiraVaga.depurar',
+      'testes-que-seguram-a-correcao': 'primeiraVaga.testes',
       'testes-de-interface': 'primeiraVaga.testes',
       'ia-planejar-implementar-revisar': 'aiLearning.planejar-implementar-e-revisar',
       'ia-depuracao-com-evidencias': 'aiLearning.depuracao-com-evidencias',
@@ -130,12 +150,16 @@ export const courses: Course[] = [
       'node-e-express': 'primeiraVaga.api-com-node',
       'sql-consultas': 'curriculum.sql-e-postgresql',
       'sql-tabelas-e-relacoes': 'curriculum.sql-e-postgresql',
+      'login-e-permissoes-com-node': 'primeiraVaga.login-e-permissoes',
       'integracao-front-e-api': 'primeiraVaga.tela-e-api',
       'ci-e-publicacao': 'curriculum.ci-e-publicacao',
+      'especificar-uma-tarefa': 'primeiraVaga.especificar',
+      'revisar-codigo-gerado': 'primeiraVaga.revisar',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
       'curriculo-vaga-e-apresentacao': 'primeiraVaga.curriculo-e-vaga',
+      'entrevista-com-e-sem-ia': 'primeiraVaga.entrevista',
       'ia-treinar-explicacao': 'primeiraVaga.entrevista',
       'desafio-tecnico-e-conversa': 'primeiraVaga.entrevista',
     },
@@ -200,7 +224,11 @@ export const courses: Course[] = [
       },
       {
         title: 'IA: agentes, regras e verificação',
-        lessonIds: ['ia-instrucoes-e-escopo-do-agente', 'ia-validar-trabalho-gerado'],
+        lessonIds: [
+          'ia-instrucoes-e-escopo-do-agente',
+          'revisar-codigo-gerado',
+          'ia-validar-trabalho-gerado',
+        ],
       },
       {
         title: 'Preparação para oportunidades',
@@ -234,6 +262,7 @@ export const courses: Course[] = [
       'testes-de-interface': 'frontend.testes-de-interface',
       'desempenho-e-seguranca': 'frontend.desempenho-e-seguranca-web',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
+      'revisar-codigo-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
     },
@@ -284,7 +313,11 @@ export const courses: Course[] = [
       },
       {
         title: 'IA: agentes, regras e verificação',
-        lessonIds: ['ia-instrucoes-e-escopo-do-agente', 'ia-validar-trabalho-gerado'],
+        lessonIds: [
+          'ia-instrucoes-e-escopo-do-agente',
+          'revisar-codigo-gerado',
+          'ia-validar-trabalho-gerado',
+        ],
       },
       {
         title: 'Preparação para oportunidades',
@@ -313,6 +346,7 @@ export const courses: Course[] = [
       'ia-planejar-implementar-revisar': 'aiLearning.planejar-implementar-e-revisar',
       'ia-depuracao-com-evidencias': 'aiLearning.depuracao-com-evidencias',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
+      'revisar-codigo-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
     },
@@ -360,7 +394,11 @@ export const courses: Course[] = [
       },
       {
         title: 'IA: agentes, regras e verificação',
-        lessonIds: ['ia-instrucoes-e-escopo-do-agente', 'ia-validar-trabalho-gerado'],
+        lessonIds: [
+          'ia-instrucoes-e-escopo-do-agente',
+          'revisar-codigo-gerado',
+          'ia-validar-trabalho-gerado',
+        ],
       },
       {
         title: 'Preparação para oportunidades',
@@ -388,6 +426,7 @@ export const courses: Course[] = [
       'observabilidade-e-incidentes': 'backend.containers-e-observabilidade',
       'ci-e-publicacao': 'curriculum.ci-e-publicacao',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
+      'revisar-codigo-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
     },
@@ -451,6 +490,7 @@ export const courses: Course[] = [
       {
         title: 'Acesso, inclusão e testes',
         lessonIds: [
+          'login-e-permissoes-com-node',
           'autenticacao-e-autorizacao',
           'acessibilidade-para-todos',
           'playwright-para-web',
@@ -462,7 +502,11 @@ export const courses: Course[] = [
       },
       {
         title: 'IA: agentes, regras e verificação',
-        lessonIds: ['ia-instrucoes-e-escopo-do-agente', 'ia-validar-trabalho-gerado'],
+        lessonIds: [
+          'ia-instrucoes-e-escopo-do-agente',
+          'revisar-codigo-gerado',
+          'ia-validar-trabalho-gerado',
+        ],
       },
       {
         title: 'Preparação para oportunidades',
@@ -498,12 +542,14 @@ export const courses: Course[] = [
       'integracao-front-e-api': 'fullstack.integracao-http',
       'ia-planejar-implementar-revisar': 'aiLearning.planejar-implementar-e-revisar',
       'ia-depuracao-com-evidencias': 'aiLearning.depuracao-com-evidencias',
+      'login-e-permissoes-com-node': 'fullstack.sessoes-e-permissoes',
       'autenticacao-e-autorizacao': 'fullstack.sessoes-e-permissoes',
       'acessibilidade-para-todos': 'curriculum.acessibilidade',
       'playwright-para-web': 'fullstack.testes-de-ponta-a-ponta',
       'ci-e-publicacao': 'curriculum.ci-e-publicacao',
       'observabilidade-e-incidentes': 'fullstack.configuracao-e-monitoramento',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
+      'revisar-codigo-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
     },
@@ -559,7 +605,11 @@ export const courses: Course[] = [
       },
       {
         title: 'IA: agentes, regras e verificação',
-        lessonIds: ['ia-instrucoes-e-escopo-do-agente', 'ia-validar-trabalho-gerado'],
+        lessonIds: [
+          'ia-instrucoes-e-escopo-do-agente',
+          'revisar-codigo-gerado',
+          'ia-validar-trabalho-gerado',
+        ],
       },
       {
         title: 'Preparação para oportunidades',
@@ -586,6 +636,7 @@ export const courses: Course[] = [
       'ia-planejar-implementar-revisar': 'aiLearning.planejar-implementar-e-revisar',
       'ia-depuracao-com-evidencias': 'aiLearning.depuracao-com-evidencias',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
+      'revisar-codigo-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
     },
@@ -635,7 +686,11 @@ export const courses: Course[] = [
       },
       {
         title: 'IA: agentes, regras e verificação',
-        lessonIds: ['ia-instrucoes-e-escopo-do-agente', 'ia-validar-trabalho-gerado'],
+        lessonIds: [
+          'ia-instrucoes-e-escopo-do-agente',
+          'revisar-codigo-gerado',
+          'ia-validar-trabalho-gerado',
+        ],
       },
       {
         title: 'Preparação para oportunidades',
@@ -665,6 +720,7 @@ export const courses: Course[] = [
       'ci-e-publicacao': 'dataEngineering.containers-ci-e-nuvem',
       'conceitos-de-nuvem': 'dataEngineering.containers-ci-e-nuvem',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
+      'revisar-codigo-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
     },
@@ -713,7 +769,11 @@ export const courses: Course[] = [
       },
       {
         title: 'IA: agentes, regras e verificação',
-        lessonIds: ['ia-instrucoes-e-escopo-do-agente', 'ia-validar-trabalho-gerado'],
+        lessonIds: [
+          'ia-instrucoes-e-escopo-do-agente',
+          'revisar-codigo-gerado',
+          'ia-validar-trabalho-gerado',
+        ],
       },
       {
         title: 'Preparação para oportunidades',
@@ -742,6 +802,7 @@ export const courses: Course[] = [
       'ia-planejar-implementar-revisar': 'aiLearning.planejar-implementar-e-revisar',
       'ia-depuracao-com-evidencias': 'aiLearning.depuracao-com-evidencias',
       'ia-instrucoes-e-escopo-do-agente': 'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
+      'revisar-codigo-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'ia-validar-trabalho-gerado': 'aiLearning.validar-trabalho-gerado-por-ia',
       'carreira-e-ia': 'curriculum.portfolio-e-candidatura',
     },
@@ -756,7 +817,12 @@ export const courses: Course[] = [
       },
       {
         title: 'Exercícios próximos ao trabalho',
-        lessonIds: ['codigo-depuracao-e-revisao', 'http-dados-e-seguranca-na-entrevista'],
+        lessonIds: [
+          'ler-codigo-de-outra-pessoa',
+          'depurar-com-metodo',
+          'codigo-depuracao-e-revisao',
+          'http-dados-e-seguranca-na-entrevista',
+        ],
       },
       {
         title: 'Algoritmos essenciais',
@@ -776,12 +842,14 @@ export const courses: Course[] = [
       },
       {
         title: 'Processo seletivo e acompanhamento',
-        lessonIds: ['desafio-tecnico-e-conversa'],
+        lessonIds: ['entrevista-com-e-sem-ia', 'desafio-tecnico-e-conversa'],
       },
     ],
     groups: {
       'curriculo-vaga-e-apresentacao': 'entrevistas.curriculo-vaga-e-apresentacao',
       'ia-assistente-de-estudos': 'aiLearning.seu-assistente-de-estudos',
+      'ler-codigo-de-outra-pessoa': 'entrevistas.codigo-depuracao-e-revisao',
+      'depurar-com-metodo': 'entrevistas.codigo-depuracao-e-revisao',
       'codigo-depuracao-e-revisao': 'entrevistas.codigo-depuracao-e-revisao',
       'http-dados-e-seguranca-na-entrevista': 'entrevistas.http-dados-e-seguranca',
       'arrays-mapas-e-complexidade': 'entrevistas.arrays-mapas-e-complexidade',
@@ -791,6 +859,7 @@ export const courses: Course[] = [
       'ia-treinar-explicacao': 'aiLearning.treine-explicacao-e-raciocinio',
       'revise-a-carreira-escolhida': 'entrevistas.revise-a-carreira-escolhida',
       'carreira-e-ia': 'curriculum.ia-no-fluxo-de-trabalho',
+      'entrevista-com-e-sem-ia': 'entrevistas.desafio-tecnico-e-conversa-com-a-equipe',
       'desafio-tecnico-e-conversa': 'entrevistas.desafio-tecnico-e-conversa-com-a-equipe',
     },
   },

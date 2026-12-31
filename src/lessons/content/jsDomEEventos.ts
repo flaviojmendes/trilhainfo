@@ -744,6 +744,73 @@ renderizar(frutas);
           answer:
             '`defer` diz ao navegador: “baixe o script agora, mas só execute depois de montar a página inteira”. Quando o código roda, a árvore já está completa e o `querySelector` encontra tudo. O guia Scripts: normal, async e defer mostra essa linha do tempo em detalhe.',
         },
+        {
+          type: 'playground',
+          title: 'O item novo não responde',
+          task: 'Clique nos itens que já estavam na lista, adicione um novo e clique nele. Descubra por que só o novo ignora você.',
+          report: {
+            steps: 'Adicionar “Leite” e clicar nele.',
+            expected: 'O item fica riscado, como os outros.',
+            observed: 'Nada acontece.',
+          },
+          html: `<button id="adicionar" type="button">Adicionar Leite</button>
+<ul id="lista">
+  <li><button type="button">Arroz</button></li>
+  <li><button type="button">Feijão</button></li>
+</ul>`,
+          css: `body { font-family: sans-serif; padding: 12px; }
+.feito { text-decoration: line-through; opacity: 0.6; }`,
+          js: `const lista = document.querySelector('#lista');
+
+document.querySelectorAll('#lista button').forEach((botao) => {
+  botao.addEventListener('click', () => botao.classList.toggle('feito'));
+});
+
+document.querySelector('#adicionar').addEventListener('click', () => {
+  const item = document.createElement('li');
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.textContent = 'Leite';
+  item.append(botao);
+  lista.append(item);
+});`,
+          checks: [
+            {
+              label: 'O item adicionado também fica riscado ao clicar',
+              test: "document.querySelector('#adicionar').click(); const novo = document.querySelector('#lista li:last-child button'); novo.click(); return novo.classList.contains('feito');",
+            },
+            {
+              label: 'Os itens antigos riscam uma vez só por clique',
+              test: "const antigo = document.querySelector('#lista li button'); antigo.click(); return antigo.classList.contains('feito');",
+            },
+            {
+              label: 'Clicar fora dos itens não risca a lista',
+              test: "document.querySelector('#lista').click(); return !document.querySelector('#lista').classList.contains('feito');",
+            },
+          ],
+          hints: [
+            'Em que momento o `querySelectorAll` roda? O “Leite” já existia?',
+            'O clique num item também chega à lista que o contém. Um único ouvinte na lista vale para todos, inclusive os futuros.',
+            "Use `lista.addEventListener('click', (evento) => { const botao = evento.target.closest('button'); if (botao) ... })` e apague o `forEach`.",
+          ],
+          solution: {
+            js: `const lista = document.querySelector('#lista');
+
+lista.addEventListener('click', (evento) => {
+  const botao = evento.target.closest('button');
+  if (botao) botao.classList.toggle('feito');
+});
+
+document.querySelector('#adicionar').addEventListener('click', () => {
+  const item = document.createElement('li');
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.textContent = 'Leite';
+  item.append(botao);
+  lista.append(item);
+});`,
+          },
+        },
       ],
     },
   ],

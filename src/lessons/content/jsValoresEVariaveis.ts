@@ -493,6 +493,17 @@ export const content: LessonContent = {
           explanation:
             'Dentro das crases, tudo é texto, menos o que está em `${ }`: ali o JavaScript coloca o valor da variável. Sem o `$` e as chaves, apareceria a palavra “produto”.',
         },
+        {
+          type: 'predict',
+          language: 'js',
+          prompt: 'O preço veio de um campo de texto. O que aparece?',
+          code: `const preco = '8';
+console.log(preco + 2);
+console.log(preco * 2);`,
+          answer: '82\n16',
+          explanation:
+            'Com texto, `+` junta: `"8" + 2` vira `"82"`. Já `*` só existe para números, então o JavaScript converte e dá 16. Converta você, com `Number(preco)`, e não dependa disso.',
+        },
       ],
     },
     {
@@ -583,6 +594,17 @@ export const content: LessonContent = {
           tone: 'tip',
           title: 'Quando der erro, leia a mensagem',
           text: 'Os tropeços mais comuns do começo: esquecer as aspas de um texto (`ReferenceError: Ana is not defined`), escrever `Nome` em vez de `nome`, usar vírgula como decimal (`3,5`) e somar um número com um texto. O console diz a linha e o motivo: ele é seu aliado, não um castigo.',
+        },
+        {
+          type: 'predict',
+          language: 'js',
+          code: `const idade = 18;
+console.log(idade > 18);
+console.log(idade >= 18);
+console.log(idade === '18');`,
+          answer: 'false\ntrue\nfalse',
+          explanation:
+            '18 não é maior que 18, mas é maior **ou igual**. E `===` compara também o tipo: número 18 e texto "18" são diferentes.',
         },
       ],
     },

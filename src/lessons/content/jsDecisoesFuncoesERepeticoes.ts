@@ -500,6 +500,19 @@ export const content: LessonContent = {
           title: 'O laço infinito',
           text: 'Se a condição nunca fica falsa, o laço nunca para. Esquecer o `i++` ou escrever `i >= 0` com `i` crescendo trava a aba do navegador. Se acontecer, feche a aba, corrija a condição e tente de novo. Acontece com todo mundo.',
         },
+        {
+          type: 'predict',
+          language: 'js',
+          prompt: 'Acompanhe o valor de `soma` volta por volta.',
+          code: `let soma = 0;
+for (let i = 1; i < 4; i++) {
+  soma = soma + i;
+}
+console.log(soma);`,
+          answer: '6',
+          explanation:
+            'O laço roda com `i` valendo 1, 2 e 3. Quando `i` chega a 4, `4 < 4` é falso e ele para. 1 + 2 + 3 = 6.',
+        },
       ],
     },
     {
@@ -571,6 +584,45 @@ export const content: LessonContent = {
           ],
           solution: {
             js: 'function classificarIdade(idade) {\n  if (idade < 12) {\n    return "criança";\n  } else if (idade < 18) {\n    return "adolescente";\n  } else {\n    return "adulto";\n  }\n}\n\nconst idades = [5, 15, 30];\n\nfor (const idade of idades) {\n  console.log(idade, classificarIdade(idade));\n}\n',
+          },
+        },
+        {
+          type: 'playground',
+          title: 'A faixa que nunca é alcançada',
+          task: 'Leia as condições de cima para baixo, como o JavaScript faz, e mude só a ordem ou os limites.',
+          report: {
+            steps: 'Consultar o frete de um pedido de 12 kg.',
+            expected: 'R$ 45',
+            observed: 'R$ 15, o mesmo de um pacote de 2 kg.',
+          },
+          js: `function frete(peso) {
+  if (peso > 0) return 15;
+  if (peso > 5) return 25;
+  if (peso > 10) return 45;
+  return 0;
+}
+
+console.log(frete(12));`,
+          checks: [
+            { label: '12 kg custa 45', test: 'return frete(12) === 45;' },
+            { label: '7 kg custa 25', test: 'return frete(7) === 25;' },
+            { label: '2 kg custa 15', test: 'return frete(2) === 15;' },
+            { label: 'Pedido sem peso custa 0', test: 'return frete(0) === 0;' },
+          ],
+          hints: [
+            '`return` encerra a função. Com 12, qual é a primeira condição verdadeira?',
+            'A condição mais ampla está em primeiro lugar e engole as outras.',
+            'Comece pela mais exigente: primeiro `> 10`, depois `> 5`, por fim `> 0`.',
+          ],
+          solution: {
+            js: `function frete(peso) {
+  if (peso > 10) return 45;
+  if (peso > 5) return 25;
+  if (peso > 0) return 15;
+  return 0;
+}
+
+console.log(frete(12));`,
           },
         },
       ],

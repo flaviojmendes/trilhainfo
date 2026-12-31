@@ -80,6 +80,42 @@ export const content: LessonContent = {
             { label: 'Mostra Maior: 33', test: "'Maior: 33' in __saida__" },
           ],
         },
+        {
+          type: 'python',
+          title: 'A limpeza que pula gente',
+          task: 'Corrija a função sem mudar a lista que ela recebe.',
+          report: {
+            steps: 'Limpar a lista `["", "", "Ana", ""]`.',
+            expected: "`['Ana']`",
+            observed: "`['', 'Ana']`: um nome vazio sobrevive.",
+          },
+          code: `def limpar(nomes):
+    for nome in nomes:
+        if nome == "":
+            nomes.remove(nome)
+    return nomes
+
+
+print(limpar(["", "", "Ana", ""]))`,
+          checks: [
+            { label: 'Sobra só Ana', test: 'limpar(["", "", "Ana", ""]) == ["Ana"]' },
+            { label: 'Uma lista só de vazios fica vazia', test: 'limpar(["", "", "", ""]) == []' },
+            {
+              label: 'A lista recebida continua igual',
+              test: '(lambda original: (limpar(original), len(original))[1])(["", "Ana"]) == 2',
+            },
+          ],
+          hints: [
+            'Imprima `nomes` dentro do laço. O que acontece com as posições quando um item sai no meio do caminho?',
+            'Remover enquanto percorre faz o laço pular o vizinho. Em vez de tirar da lista antiga, monte uma nova.',
+            'Uma linha basta: `return [nome for nome in nomes if nome != ""]`.',
+          ],
+          solution: `def limpar(nomes):
+    return [nome for nome in nomes if nome != ""]
+
+
+print(limpar(["", "", "Ana", ""]))`,
+        },
       ],
     },
     {

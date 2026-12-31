@@ -2,12 +2,13 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { catalogPlugin } from './scripts/catalogPlugin';
 import { socialPlugin } from './scripts/socialPlugin';
+import { projectsPlugin } from './scripts/projectsPlugin';
 import { apiDevPlugin } from './scripts/apiDevPlugin';
 
 // https://vitejs.dev/config/
 export default defineConfig({
   envDir: process.env.TRILHA_ENV_DIR,
-  plugins: [react(), catalogPlugin(), socialPlugin(), apiDevPlugin()],
+  plugins: [react(), catalogPlugin(), socialPlugin(), projectsPlugin(), apiDevPlugin()],
   // Only reached through lazy chunks (editor colors and developer mode), so the dev server would
   // find them too late.
   optimizeDeps: {
