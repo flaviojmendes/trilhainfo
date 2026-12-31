@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Linux e terminal',
     summary:
       'Ande pelo sistema de arquivos de um servidor, leia permissões, investigue logs com pipes e controle processos pelo terminal.',
-    minutes: 16,
+    minutes: 40,
     groupIds: ['devops.linux-e-terminal'],
     objectives: [
       'Navegar pelo sistema de arquivos com caminhos absolutos e relativos, reconhecendo /etc, /home e /var/log',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Redes e diagnóstico',
     summary:
       'Entenda IP, portas, DNS e firewall e siga um roteiro de comandos para descobrir em que ponto uma conexão falha.',
-    minutes: 15,
+    minutes: 30,
     groupIds: ['devops.redes-e-diagnostico'],
     objectives: [
       'Explicar IP, porta, localhost, DNS, TCP, UDP e firewall com exemplos do dia a dia',
@@ -41,7 +41,7 @@ export const lessons: LessonMeta[] = [
     title: 'Shell scripts e automação',
     summary:
       'Transforme tarefas repetidas em scripts Bash seguros, agende com cron e saiba quando a tarefa pede Python.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['devops.shell-e-python'],
     objectives: [
       'Escrever um script Bash com shebang, variáveis, argumentos, if e for',
@@ -57,8 +57,9 @@ export const lessons: LessonMeta[] = [
     title: 'Docker e Compose',
     summary:
       'Empacote uma aplicação em imagem, rode e investigue containers e suba aplicação e banco juntos com Docker Compose.',
-    minutes: 16,
+    minutes: 40,
     groupIds: [
+      'fullstack.configuracao-e-monitoramento',
       'devops.docker-e-compose',
       'backend.containers-e-observabilidade',
       'dataEngineering.containers-ci-e-nuvem',

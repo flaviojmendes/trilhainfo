@@ -8,7 +8,7 @@ export const homeQuestions = [
   {
     question: 'Como começar a aprender programação do zero?',
     answer:
-      'Escolha uma trilha de acordo com seu objetivo. Na trilha Frontend, comece pelos fundamentos da web, HTML, CSS e JavaScript. Siga as aulas, pratique os conceitos e construa os projetos propostos antes de avançar.',
+      'Comece pela trilha Primeira vaga em dev. Ela parte do zero e segue uma única ordem: base da web e JavaScript, ler e consertar código, construir uma aplicação completa, revisar código gerado por IA e se preparar para processos seletivos. Cada etapa termina em um projeto. A trilha não garante contratação: ela mostra o que treinar e como provar o que você sabe.',
   },
   {
     question: 'Preciso pagar ou criar uma conta para estudar?',

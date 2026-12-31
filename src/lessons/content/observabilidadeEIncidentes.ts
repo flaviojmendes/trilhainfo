@@ -114,6 +114,83 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Contando erros a partir dos logs',
+          javascript: {
+            task: 'Cada linha é um log em JSON. Conte quantas requisições tiveram erro de servidor (status 500 ou mais), calcule a `taxa` de erro (erros dividido pelo total) e preencha `errosPorRota` com quantos erros cada rota teve.',
+            hints: [
+              'Qual comparação deixa o 500 entrar e o 404 de fora?',
+              'Dentro do mesmo `if (evento.status >= 500)`, some em `erros` e em `errosPorRota`, usando `(errosPorRota[evento.rota] ?? 0) + 1`.',
+              'A `taxa` se calcula uma vez, depois do laço: `erros / linhas.length`.',
+            ],
+            code: `const linhas = [
+  '{"nivel": "info", "rota": "/pedidos", "status": 200, "ms": 120}',
+  '{"nivel": "info", "rota": "/pedidos", "status": 201, "ms": 180}',
+  '{"nivel": "error", "rota": "/pagamento", "status": 502, "ms": 3000}',
+  '{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 45}',
+  '{"nivel": "error", "rota": "/pagamento", "status": 504, "ms": 5000}',
+  '{"nivel": "warn", "rota": "/pedidos", "status": 404, "ms": 30}',
+  '{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 50}',
+  '{"nivel": "error", "rota": "/pagamento", "status": 500, "ms": 900}',
+];
+
+let erros = 0;
+const errosPorRota = {};
+
+for (const linha of linhas) {
+  const evento = JSON.parse(linha);
+  // se evento.status for 500 ou mais:
+  //   some 1 em erros e 1 na rota do evento
+}
+
+const taxa = 0;
+
+console.log(\`Erros 5xx: \${erros} de \${linhas.length} (\${(taxa * 100).toFixed(1)}%)\`);
+console.log('Por rota:', errosPorRota);`,
+            solution: `const linhas = [
+  '{"nivel": "info", "rota": "/pedidos", "status": 200, "ms": 120}',
+  '{"nivel": "info", "rota": "/pedidos", "status": 201, "ms": 180}',
+  '{"nivel": "error", "rota": "/pagamento", "status": 502, "ms": 3000}',
+  '{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 45}',
+  '{"nivel": "error", "rota": "/pagamento", "status": 504, "ms": 5000}',
+  '{"nivel": "warn", "rota": "/pedidos", "status": 404, "ms": 30}',
+  '{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 50}',
+  '{"nivel": "error", "rota": "/pagamento", "status": 500, "ms": 900}',
+];
+
+let erros = 0;
+const errosPorRota = {};
+
+for (const linha of linhas) {
+  const evento = JSON.parse(linha);
+  if (evento.status >= 500) {
+    erros += 1;
+    errosPorRota[evento.rota] = (errosPorRota[evento.rota] ?? 0) + 1;
+  }
+}
+
+const taxa = erros / linhas.length;
+
+console.log(\`Erros 5xx: \${erros} de \${linhas.length} (\${(taxa * 100).toFixed(1)}%)\`);
+console.log('Por rota:', errosPorRota);`,
+            checks: [
+              {
+                label: 'Conta só os erros de servidor (o 404 não entra)',
+                test: 'return erros === 3;',
+              },
+              {
+                label: 'A taxa de erro é erros dividido pelo total de linhas',
+                test: 'return taxa === 0.375;',
+              },
+              {
+                label: 'Os erros estão agrupados por rota',
+                test: 'return JSON.stringify(errosPorRota) === \'{"/pagamento":3}\';',
+              },
+            ],
+          },
+          hints: [
+            'Qual comparação deixa o 500 entrar e o 404 de fora?',
+            'Dentro do mesmo `if evento["status"] >= 500`, some em `erros` e em `erros_por_rota`, usando `.get(rota, 0) + 1`.',
+            'A `taxa` se calcula uma vez, depois do laço: `erros / len(linhas)`.',
+          ],
           task: 'Cada linha é um log em JSON. Conte quantas requisições tiveram erro de servidor (status 500 ou mais), calcule a `taxa` de erro (erros dividido pelo total) e preencha `erros_por_rota` com quantos erros cada rota teve.',
           code: 'import json\n\nlinhas = [\n    \'{"nivel": "info", "rota": "/pedidos", "status": 200, "ms": 120}\',\n    \'{"nivel": "info", "rota": "/pedidos", "status": 201, "ms": 180}\',\n    \'{"nivel": "error", "rota": "/pagamento", "status": 502, "ms": 3000}\',\n    \'{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 45}\',\n    \'{"nivel": "error", "rota": "/pagamento", "status": 504, "ms": 5000}\',\n    \'{"nivel": "warn", "rota": "/pedidos", "status": 404, "ms": 30}\',\n    \'{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 50}\',\n    \'{"nivel": "error", "rota": "/pagamento", "status": 500, "ms": 900}\',\n]\n\nerros = 0\nerros_por_rota = {}\n\nfor linha in linhas:\n    evento = json.loads(linha)\n    # se evento["status"] for 500 ou mais:\n    #   some 1 em erros e 1 na rota do evento\n    pass\n\ntaxa = 0\n\nprint(f"Erros 5xx: {erros} de {len(linhas)} ({taxa:.1%})")\nprint("Por rota:", erros_por_rota)\n',
           solution:
@@ -279,6 +356,56 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Calculando o orçamento de erros do mês',
+          javascript: {
+            task: 'O checkout recebeu 1.200.000 requisições no mês e 1.500 falharam. A meta é 99,9%. Calcule o `sli`, o `orcamento` (quantas falhas a meta permite), o `gasto` (que porcentagem do orçamento já foi usada) e diga em `dentroDoSlo` se a meta foi cumprida.',
+            hints: [
+              'O SLI fala do que deu certo; o orçamento fala do que pode dar errado. Comece pelo número de requisições boas.',
+              '`orcamento = total * (1 - slo)`. O `gasto` compara as falhas reais com esse número, em porcentagem.',
+            ],
+            code: `const total = 1_200_000;
+const falhas = 1_500;
+const slo = 0.999;
+
+const sli = 0; // fração de requisições boas
+const orcamento = 0; // total x (1 - slo)
+const gasto = 0; // falhas / orcamento x 100
+const dentroDoSlo = true;
+
+console.log(\`SLI: \${(sli * 100).toFixed(3)}%\`);
+console.log(\`Orçamento: \${orcamento.toFixed(0)} falhas | gasto: \${gasto.toFixed(0)}%\`);
+console.log('Dentro do SLO?', dentroDoSlo);`,
+            solution: `const total = 1_200_000;
+const falhas = 1_500;
+const slo = 0.999;
+
+const sli = (total - falhas) / total;
+const orcamento = total * (1 - slo);
+const gasto = (falhas / orcamento) * 100;
+const dentroDoSlo = sli >= slo;
+
+console.log(\`SLI: \${(sli * 100).toFixed(3)}%\`);
+console.log(\`Orçamento: \${orcamento.toFixed(0)} falhas | gasto: \${gasto.toFixed(0)}%\`);
+console.log('Dentro do SLO?', dentroDoSlo);`,
+            checks: [
+              {
+                label: 'O SLI é a fração de requisições boas',
+                test: 'return Number(sli.toFixed(5)) === 0.99875;',
+              },
+              {
+                label: 'O orçamento permite 1.200 falhas no mês',
+                test: 'return Math.round(orcamento) === 1200;',
+              },
+              {
+                label: 'O gasto mostra que o orçamento estourou (125%)',
+                test: 'return Math.round(gasto) === 125;',
+              },
+              { label: 'A meta não foi cumprida', test: 'return dentroDoSlo === false;' },
+            ],
+          },
+          hints: [
+            'O SLI fala do que deu certo; o orçamento fala do que pode dar errado. Comece pelo número de requisições boas.',
+            '`orcamento = total * (1 - slo)`. O `gasto` compara as falhas reais com esse número, em porcentagem.',
+          ],
           task: 'O checkout recebeu 1.200.000 requisições no mês e 1.500 falharam. A meta é 99,9%. Calcule o `sli`, o `orcamento` (quantas falhas a meta permite), o `gasto` (que porcentagem do orçamento já foi usada) e diga em `dentro_do_slo` se a meta foi cumprida.',
           code: 'total = 1_200_000\nfalhas = 1_500\nslo = 0.999\n\nsli = 0             # fração de requisições boas\norcamento = 0       # total x (1 - slo)\ngasto = 0           # falhas / orcamento x 100\ndentro_do_slo = True\n\nprint(f"SLI: {sli:.3%}")\nprint(f"Orçamento: {orcamento:.0f} falhas | gasto: {gasto:.0f}%")\nprint("Dentro do SLO?", dentro_do_slo)\n',
           solution:

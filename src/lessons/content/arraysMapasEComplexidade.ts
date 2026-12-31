@@ -173,6 +173,63 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Deduplicar a lista do mutirão',
+          javascript: {
+            task: 'A planilha de inscrições do mutirão tem e-mails repetidos. Escreva `removerRepetidos(itens)` que mantém a **primeira aparição** de cada item, na ordem original, percorrendo a lista uma vez e guardando o que já viu num `Set`. A versão atual acerta a resposta, mas o `includes` percorre `resultado` a cada volta: é `O(n²)`.',
+            hints: [
+              'Duas estruturas, dois trabalhos: o `Set` responde se já viu, a lista guarda a ordem.',
+              'Crie `const vistos = new Set()`. Para cada item que não está em `vistos` (`!vistos.has(item)`): `vistos.add(item)` e `resultado.push(item)`.',
+            ],
+            code: `function removerRepetidos(itens) {
+  const resultado = [];
+  for (const item of itens) {
+    if (!resultado.includes(item)) {
+      resultado.push(item);
+    }
+  }
+  return resultado;
+}
+
+console.log(removerRepetidos([3, 1, 3, 2, 1])); // esperado: [3, 1, 2]`,
+            solution: `function removerRepetidos(itens) {
+  const vistos = new Set();
+  const resultado = [];
+  for (const item of itens) {
+    if (!vistos.has(item)) {
+      vistos.add(item);
+      resultado.push(item);
+    }
+  }
+  return resultado;
+}
+
+console.log(removerRepetidos([3, 1, 3, 2, 1])); // esperado: [3, 1, 2]`,
+            checks: [
+              {
+                label: 'Mantém a ordem da primeira aparição',
+                test: "return removerRepetidos([3, 1, 3, 2, 1]).join(', ') === '3, 1, 2';",
+              },
+              {
+                label: 'Lista sem repetidos volta igual',
+                test: "return removerRepetidos([5, 4]).join(', ') === '5, 4';",
+              },
+              {
+                label: 'Funciona com e-mails',
+                test: "return removerRepetidos(['bia@x.com', 'ana@x.com', 'bia@x.com']).join(', ') === 'bia@x.com, ana@x.com';",
+              },
+              {
+                label: 'Lista vazia devolve lista vazia',
+                test: 'return removerRepetidos([]).length === 0;',
+              },
+              {
+                label: 'Usa um Set e não procura mais na lista a cada volta',
+                test: "const codigo = removerRepetidos.toString(); return codigo.includes('new Set(') && !codigo.includes('.includes(') && !codigo.includes('.indexOf(');",
+              },
+            ],
+          },
+          hints: [
+            'Duas estruturas, dois trabalhos: o `set` responde se já viu, a lista guarda a ordem.',
+            'Para cada item que não está em `vistos`: `vistos.add(item)` e `resultado.append(item)`.',
+          ],
           task: 'A planilha de inscrições do mutirão tem e-mails repetidos. Escreva `remover_repetidos(itens)` que mantém a **primeira aparição** de cada item, na ordem original, guardando o que já viu num `set` (crie com `set()`). O atalho `list(set(itens))` perde a ordem.',
           code: 'def remover_repetidos(itens):\n    return list(set(itens))\n\n\nprint(remover_repetidos([3, 1, 3, 2, 1]))  # esperado: [3, 1, 2]',
           solution:
@@ -207,6 +264,65 @@ export const content: LessonContent = {
         {
           type: 'trace',
           caption: 'Contando votos com um dicionário. Observe a memória mudar a cada volta.',
+          javascript: {
+            code: "const votos = ['frango', 'atum', 'frango'];\nconst contagem = new Map();\nfor (const voto of votos) {\n  contagem.set(voto, (contagem.get(voto) ?? 0) + 1);\n}\nconsole.log(contagem.get('frango'), contagem.get('atum'));",
+            steps: [
+              {
+                line: 1,
+                note: 'A lista de votos é criada.',
+                memory: [['votos', "['frango', 'atum', 'frango']"]],
+              },
+              {
+                line: 2,
+                note: 'O `Map` começa vazio: ninguém tem votos ainda. Ele é o dicionário do JavaScript.',
+                memory: [
+                  ['votos', "['frango', 'atum', 'frango']"],
+                  ['contagem', 'Map {}'],
+                ],
+              },
+              {
+                line: 3,
+                note: "Primeira volta: `voto` recebe `'frango'`.",
+                memory: [
+                  ['votos', "['frango', 'atum', 'frango']"],
+                  ['contagem', 'Map {}'],
+                  ['voto', "'frango'"],
+                ],
+              },
+              {
+                line: 4,
+                note: "`contagem.get('frango')` devolve `undefined`, porque a chave ainda não existe, e o `?? 0` troca isso por 0. Somando 1, fica 1.",
+                memory: [
+                  ['votos', "['frango', 'atum', 'frango']"],
+                  ['contagem', "Map { 'frango' => 1 }"],
+                  ['voto', "'frango'"],
+                ],
+              },
+              {
+                line: 4,
+                note: "Segunda volta, com `'atum'`: mesma ideia, nova chave com 1.",
+                memory: [
+                  ['votos', "['frango', 'atum', 'frango']"],
+                  ['contagem', "Map { 'frango' => 1, 'atum' => 1 }"],
+                  ['voto', "'atum'"],
+                ],
+              },
+              {
+                line: 4,
+                note: "Terceira volta: agora `get` encontra `'frango'` com 1 e soma mais 1. Cada voto custou um acesso `O(1)` ao `Map`.",
+                memory: [
+                  ['votos', "['frango', 'atum', 'frango']"],
+                  ['contagem', "Map { 'frango' => 2, 'atum' => 1 }"],
+                  ['voto', "'frango'"],
+                ],
+              },
+              {
+                line: 6,
+                note: 'Uma passada só pela lista: `O(n)` de tempo e, no pior caso, `O(n)` de espaço, se todos os votos forem diferentes.',
+                output: '2 1',
+              },
+            ],
+          },
           code: 'votos = ["frango", "atum", "frango"]\ncontagem = {}\nfor voto in votos:\n    contagem[voto] = contagem.get(voto, 0) + 1\nprint(contagem)',
           steps: [
             {
@@ -294,6 +410,76 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'A apuração do sabor de pizza',
+          javascript: {
+            task: 'A turma votou no sabor da pizza da confraternização. Corrija `contar(votos)` para devolver um objeto com quantos votos cada sabor teve e `maisVotado(votos)` para devolver o vencedor. Em empate, vence o que apareceu primeiro; se ninguém votou, devolva `null`.',
+            hints: [
+              'Se todo sabor termina com 1, o que acontece na segunda vez que ele aparece?',
+              '`(contagem[voto] ?? 0) + 1` soma ao que já existe. Em `maisVotado`, só troque o vencedor quando a contagem for **maior**: no empate, fica quem veio antes.',
+            ],
+            code: `function contar(votos) {
+  const contagem = {};
+  for (const voto of votos) {
+    contagem[voto] = 1;
+  }
+  return contagem;
+}
+
+function maisVotado(votos) {
+  const contagem = contar(votos);
+  let vencedor = null;
+  for (const sabor of Object.keys(contagem)) {
+    if (vencedor === null || contagem[sabor] >= contagem[vencedor]) {
+      vencedor = sabor;
+    }
+  }
+  return vencedor;
+}
+
+console.log(contar(['calabresa', 'mussarela', 'calabresa']));`,
+            solution: `function contar(votos) {
+  const contagem = {};
+  for (const voto of votos) {
+    contagem[voto] = (contagem[voto] ?? 0) + 1;
+  }
+  return contagem;
+}
+
+function maisVotado(votos) {
+  const contagem = contar(votos);
+  let vencedor = null;
+  for (const sabor of Object.keys(contagem)) {
+    if (vencedor === null || contagem[sabor] > contagem[vencedor]) {
+      vencedor = sabor;
+    }
+  }
+  return vencedor;
+}
+
+console.log(contar(['calabresa', 'mussarela', 'calabresa']));`,
+            checks: [
+              {
+                label: 'Conta os votos repetidos',
+                test: "const c = contar(['calabresa', 'mussarela', 'calabresa']); return c.calabresa === 2 && c.mussarela === 1;",
+              },
+              {
+                label: 'Encontra o sabor mais votado',
+                test: "return maisVotado(['frango', 'calabresa', 'calabresa']) === 'calabresa';",
+              },
+              {
+                label: 'Em empate, vence quem apareceu primeiro',
+                test: "return maisVotado(['frango', 'atum', 'atum', 'frango']) === 'frango';",
+              },
+              { label: 'Sem votos, devolve null', test: 'return maisVotado([]) === null;' },
+              {
+                label: 'Contar uma lista vazia devolve um objeto vazio',
+                test: 'return Object.keys(contar([])).length === 0;',
+              },
+            ],
+          },
+          hints: [
+            'Se todo sabor termina com 1, o que acontece na segunda vez que ele aparece?',
+            '`contagem.get(voto, 0) + 1` soma ao que já existe. Em `mais_votado`, trate a lista vazia antes de procurar o maior.',
+          ],
           task: 'A turma votou no sabor da pizza da confraternização. Corrija `contar(votos)` para devolver quantos votos cada sabor teve e `mais_votado(votos)` para devolver o vencedor. Em empate, vence o que apareceu primeiro; se ninguém votou, devolva `None`.',
           code: 'def contar(votos):\n    contagem = {}\n    for voto in votos:\n        contagem[voto] = 1\n    return contagem\n\n\ndef mais_votado(votos):\n    contagem = contar(votos)\n    return max(contagem, key=contagem.get)\n\n\nprint(contar(["calabresa", "mussarela", "calabresa"]))',
           solution:
@@ -336,6 +522,76 @@ export const content: LessonContent = {
           type: 'trace',
           caption:
             'Procurando dois preços que somam 100. Repare que a pergunta vem antes de guardar.',
+          javascript: {
+            code: 'function doisSomam(precos, alvo) {\n  const vistos = new Map();\n  for (let i = 0; i < precos.length; i++) {\n    const falta = alvo - precos[i];\n    if (vistos.has(falta)) {\n      return [vistos.get(falta), i];\n    }\n    vistos.set(precos[i], i);\n  }\n  return null;\n}\n\nconsole.log(doisSomam([30, 50, 70], 100));',
+            steps: [
+              {
+                line: 1,
+                note: 'O JavaScript guarda a função. Nada dentro dela roda ainda.',
+                memory: [['doisSomam', 'função']],
+              },
+              { line: 13, note: 'A chamada: preços 30, 50 e 70, alvo 100.' },
+              {
+                line: 2,
+                note: 'O `Map` chamado `vistos` vai guardar cada preço já visitado e a posição dele.',
+                memory: [
+                  ['precos', '[30, 50, 70]'],
+                  ['alvo', '100'],
+                  ['vistos', 'Map {}'],
+                ],
+              },
+              {
+                line: 4,
+                note: 'Posição 0, preço 30. Para fechar 100, falta 70.',
+                memory: [
+                  ['precos', '[30, 50, 70]'],
+                  ['alvo', '100'],
+                  ['vistos', 'Map {}'],
+                  ['i', '0'],
+                  ['falta', '70'],
+                ],
+              },
+              {
+                line: 8,
+                note: 'Nenhum 70 visto ainda. Guardamos o 30 e seguimos.',
+                memory: [
+                  ['precos', '[30, 50, 70]'],
+                  ['alvo', '100'],
+                  ['vistos', 'Map { 30 => 0 }'],
+                  ['i', '0'],
+                  ['falta', '70'],
+                ],
+              },
+              {
+                line: 8,
+                note: 'Posição 1, preço 50, falta 50. O 50 ainda não está em `vistos` (ele mesmo não conta), então é guardado.',
+                memory: [
+                  ['precos', '[30, 50, 70]'],
+                  ['alvo', '100'],
+                  ['vistos', 'Map { 30 => 0, 50 => 1 }'],
+                  ['i', '1'],
+                  ['falta', '50'],
+                ],
+              },
+              {
+                line: 5,
+                note: 'Posição 2, preço 70, falta 30. E o 30 está em `vistos`, na posição 0.',
+                memory: [
+                  ['precos', '[30, 50, 70]'],
+                  ['alvo', '100'],
+                  ['vistos', 'Map { 30 => 0, 50 => 1 }'],
+                  ['i', '2'],
+                  ['falta', '30'],
+                ],
+              },
+              {
+                line: 13,
+                note: 'A função devolve as posições 0 e 2. Três visitas, nenhum laço aninhado: `O(n)` de tempo.',
+                memory: [['doisSomam', 'função']],
+                output: '[0, 2]',
+              },
+            ],
+          },
           code: 'def dois_somam(precos, alvo):\n    vistos = {}\n    for i, preco in enumerate(precos):\n        falta = alvo - preco\n        if falta in vistos:\n            return (vistos[falta], i)\n        vistos[preco] = i\n    return None\n\nprint(dois_somam([30, 50, 70], 100))',
           steps: [
             {
@@ -443,6 +699,62 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Conserte o vale-presente',
+          javascript: {
+            task: 'Esta versão às vezes usa o **mesmo produto duas vezes**: com o preço 50 e alvo 100, ela responde `[0, 0]`. Descubra a causa comparando com o rastreamento acima e corrija. A função devolve as duas posições, a menor primeiro, ou `null` se não houver par.',
+            hints: [
+              'Siga o código com `[50]` e alvo 100. No momento da busca, o próprio 50 já está no mapa?',
+              'Procure o complemento primeiro e só depois guarde o preço atual. Basta trocar a ordem de duas partes do laço.',
+            ],
+            code: `function doisSomam(precos, alvo) {
+  const vistos = new Map();
+  for (let i = 0; i < precos.length; i++) {
+    vistos.set(precos[i], i);
+    const falta = alvo - precos[i];
+    if (vistos.has(falta)) {
+      return [vistos.get(falta), i];
+    }
+  }
+  return null;
+}
+
+console.log(doisSomam([30, 50, 70], 100)); // esperado: [0, 2]`,
+            solution: `function doisSomam(precos, alvo) {
+  const vistos = new Map();
+  for (let i = 0; i < precos.length; i++) {
+    const falta = alvo - precos[i];
+    if (vistos.has(falta)) {
+      return [vistos.get(falta), i];
+    }
+    vistos.set(precos[i], i);
+  }
+  return null;
+}
+
+console.log(doisSomam([30, 50, 70], 100)); // esperado: [0, 2]`,
+            checks: [
+              {
+                label: 'Encontra 30 + 70 = 100',
+                test: "return String(doisSomam([30, 50, 70], 100)) === '0,2';",
+              },
+              {
+                label: 'Preços repetidos funcionam: 50 + 50',
+                test: "return String(doisSomam([50, 20, 50], 100)) === '0,2';",
+              },
+              {
+                label: 'Não usa o mesmo produto duas vezes',
+                test: 'return doisSomam([50], 100) === null;',
+              },
+              {
+                label: 'Sem par possível, devolve null',
+                test: 'return doisSomam([10, 20], 100) === null;',
+              },
+              { label: 'Lista vazia devolve null', test: 'return doisSomam([], 100) === null;' },
+            ],
+          },
+          hints: [
+            'Siga o código com `[50]` e alvo 100. No momento da busca, o próprio 50 já está no dicionário?',
+            'Procure o complemento primeiro e só depois guarde o preço atual. Basta trocar a ordem de duas partes do laço.',
+          ],
           task: 'Esta versão às vezes usa o **mesmo produto duas vezes**: com o preço 50 e alvo 100, ela responde `(0, 0)`. Descubra a causa comparando com o rastreamento acima e corrija. A função devolve as duas posições, a menor primeiro, ou `None` se não houver par.',
           code: 'def dois_somam(precos, alvo):\n    vistos = {}\n    for i, preco in enumerate(precos):\n        vistos[preco] = i\n        falta = alvo - preco\n        if falta in vistos:\n            return (vistos[falta], i)\n    return None\n\n\nprint(dois_somam([30, 50, 70], 100))  # esperado: (0, 2)',
           solution:
@@ -538,6 +850,81 @@ export const content: LessonContent = {
           type: 'trace',
           caption:
             'Maior soma de vendas em 2 dias seguidos. Cada deslize custa uma soma e uma subtração, não uma soma inteira.',
+          javascript: {
+            code: 'const vendas = [100, 200, 300, 50];\nconst k = 2;\nlet soma = vendas[0] + vendas[1];\nlet melhor = soma;\nfor (let i = k; i < vendas.length; i++) {\n  soma += vendas[i] - vendas[i - k];\n  melhor = Math.max(melhor, soma);\n}\nconsole.log(melhor);',
+            steps: [
+              {
+                line: 1,
+                note: 'Vendas de quatro dias.',
+                memory: [['vendas', '[100, 200, 300, 50]']],
+              },
+              {
+                line: 2,
+                note: 'A janela tem 2 dias.',
+                memory: [
+                  ['vendas', '[100, 200, 300, 50]'],
+                  ['k', '2'],
+                ],
+              },
+              {
+                line: 3,
+                note: 'A primeira janela, dias 0 e 1: 100 + 200 = 300.',
+                memory: [
+                  ['vendas', '[100, 200, 300, 50]'],
+                  ['k', '2'],
+                  ['soma', '300'],
+                ],
+              },
+              {
+                line: 4,
+                note: 'Por enquanto, a melhor janela é a primeira.',
+                memory: [
+                  ['vendas', '[100, 200, 300, 50]'],
+                  ['k', '2'],
+                  ['soma', '300'],
+                  ['melhor', '300'],
+                ],
+              },
+              {
+                line: 6,
+                note: 'Desliza: entra `vendas[2]` (300), sai `vendas[0]` (100). A soma vira 500, sem somar a janela de novo.',
+                memory: [
+                  ['vendas', '[100, 200, 300, 50]'],
+                  ['k', '2'],
+                  ['soma', '500'],
+                  ['melhor', '300'],
+                  ['i', '2'],
+                ],
+              },
+              {
+                line: 7,
+                note: '500 é maior que 300: nova melhor janela.',
+                memory: [
+                  ['vendas', '[100, 200, 300, 50]'],
+                  ['k', '2'],
+                  ['soma', '500'],
+                  ['melhor', '500'],
+                  ['i', '2'],
+                ],
+              },
+              {
+                line: 6,
+                note: 'Desliza de novo: entra 50, sai 200. A soma cai para 350.',
+                memory: [
+                  ['vendas', '[100, 200, 300, 50]'],
+                  ['k', '2'],
+                  ['soma', '350'],
+                  ['melhor', '500'],
+                  ['i', '3'],
+                ],
+              },
+              {
+                line: 9,
+                note: 'O laço acabou. Tempo `O(n)`, não importa o tamanho da janela.',
+                output: '500',
+              },
+            ],
+          },
           code: 'vendas = [100, 200, 300, 50]\nk = 2\nsoma = sum(vendas[:k])\nmelhor = soma\nfor i in range(k, len(vendas)):\n    soma += vendas[i] - vendas[i - k]\n    melhor = max(melhor, soma)\nprint(melhor)',
           steps: [
             {
@@ -615,6 +1002,67 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'A melhor sequência de vendas',
+          javascript: {
+            task: 'Complete `maiorSomaJanela(vendas, k)` deslizando a janela dentro do laço. Trate os limites: se `k` for menor ou igual a zero, ou maior que a quantidade de dias (inclusive lista vazia), devolva `null`. Não some a janela inteira de novo a cada volta.',
+            hints: [
+              'Ao andar um dia, a janela perde o dia que ficou para trás e ganha o que entrou. O resto da soma continua igual.',
+              'No laço: `soma += vendas[i] - vendas[i - k]` e depois `melhor = Math.max(melhor, soma)`.',
+              'Antes de tudo, os limites: `if (k <= 0 || k > vendas.length) return null;`. A lista vazia já cai aí.',
+            ],
+            code: `function maiorSomaJanela(vendas, k) {
+  let soma = vendas.slice(0, k).reduce((total, valor) => total + valor, 0);
+  let melhor = soma;
+  for (let i = k; i < vendas.length; i++) {
+    // entra vendas[i], sai vendas[i - k]
+  }
+  return melhor;
+}
+
+console.log(maiorSomaJanela([100, 200, 300, 50], 2)); // esperado: 500`,
+            solution: `function maiorSomaJanela(vendas, k) {
+  if (k <= 0 || k > vendas.length) return null;
+  let soma = vendas.slice(0, k).reduce((total, valor) => total + valor, 0);
+  let melhor = soma;
+  for (let i = k; i < vendas.length; i++) {
+    soma += vendas[i] - vendas[i - k];
+    melhor = Math.max(melhor, soma);
+  }
+  return melhor;
+}
+
+console.log(maiorSomaJanela([100, 200, 300, 50], 2)); // esperado: 500`,
+            checks: [
+              {
+                label: 'Acha a melhor janela de 2 dias',
+                test: 'return maiorSomaJanela([100, 200, 300, 50], 2) === 500;',
+              },
+              {
+                label: 'Acha a melhor janela de 3 dias',
+                test: 'return maiorSomaJanela([5, 1, 2, 9, 1], 3) === 12;',
+              },
+              {
+                label: 'Funciona com valores negativos (prejuízo)',
+                test: 'return maiorSomaJanela([-3, -1, -2], 2) === -3;',
+              },
+              {
+                label: 'Lista vazia devolve null',
+                test: 'return maiorSomaJanela([], 2) === null;',
+              },
+              {
+                label: 'Janela maior que a lista devolve null',
+                test: 'return maiorSomaJanela([10, 20], 5) === null;',
+              },
+              {
+                label: 'Soma a primeira janela só uma vez, antes do laço',
+                test: "return maiorSomaJanela.toString().split('.reduce(').length <= 2 && maiorSomaJanela([1, 2, 3], 1) === 3;",
+              },
+            ],
+          },
+          hints: [
+            'Ao andar um dia, a janela perde o dia que ficou para trás e ganha o que entrou. O resto da soma continua igual.',
+            'No laço: `soma += vendas[i] - vendas[i - k]` e depois `melhor = max(melhor, soma)`.',
+            'Antes de tudo, os limites: `if k <= 0 or k > len(vendas): return None`. A lista vazia já cai aí.',
+          ],
           task: 'Complete `maior_soma_janela(vendas, k)` deslizando a janela dentro do laço. Trate os limites: se `k` for menor ou igual a zero, ou maior que a quantidade de dias (inclusive lista vazia), devolva `None`. Não some a janela inteira de novo a cada volta.',
           code: 'def maior_soma_janela(vendas, k):\n    soma = sum(vendas[:k])\n    melhor = soma\n    for i in range(k, len(vendas)):\n        # entra vendas[i], sai vendas[i - k]\n        pass\n    return melhor\n\n\nprint(maior_soma_janela([100, 200, 300, 50], 2))  # esperado: 500',
           solution:

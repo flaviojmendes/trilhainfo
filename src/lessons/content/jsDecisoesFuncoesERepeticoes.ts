@@ -110,7 +110,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Às vezes uma pergunta só não basta. Para entrar no ônibus, você precisa ter um cartão **e** ter saldo. Para pagar meia-entrada no cinema, basta ser estudante **ou** ter mais de 60 anos. O JavaScript tem três **operadores lógicos** para isso.',
+          text: 'Às vezes uma pergunta só não basta. Para entrar no ônibus, você precisa ter um cartão **e** ter saldo. Para pagar meia-entrada no cinema, basta ser estudante **ou** ter 60 anos ou mais. O JavaScript tem três **operadores lógicos** para isso.',
         },
         {
           type: 'table',
@@ -127,7 +127,7 @@ export const content: LessonContent = {
           language: 'javascript',
           code: 'const ehEstudante = false;\nconst idade = 65;\n\nif (ehEstudante || idade >= 60) {\n  console.log("Meia-entrada");\n} else {\n  console.log("Inteira");\n}',
           output: 'Meia-entrada',
-          caption: 'Não é estudante, mas tem mais de 60: com `||`, um lado verdadeiro basta.',
+          caption: 'Não é estudante, mas já fez 60: com `||`, um lado verdadeiro basta.',
         },
         {
           type: 'classify',
@@ -500,6 +500,19 @@ export const content: LessonContent = {
           title: 'O laço infinito',
           text: 'Se a condição nunca fica falsa, o laço nunca para. Esquecer o `i++` ou escrever `i >= 0` com `i` crescendo trava a aba do navegador. Se acontecer, feche a aba, corrija a condição e tente de novo. Acontece com todo mundo.',
         },
+        {
+          type: 'predict',
+          language: 'js',
+          prompt: 'Acompanhe o valor de `soma` volta por volta.',
+          code: `let soma = 0;
+for (let i = 1; i < 4; i++) {
+  soma = soma + i;
+}
+console.log(soma);`,
+          answer: '6',
+          explanation:
+            'O laço roda com `i` valendo 1, 2 e 3. Quando `i` chega a 4, `4 < 4` é falso e ele para. 1 + 2 + 3 = 6.',
+        },
       ],
     },
     {
@@ -544,6 +557,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Classificar idades',
+          hints: [
+            'A ordem dos testes importa: se a pessoa não tem menos de 12, o próximo `else if` já sabe disso e só precisa testar o limite de cima.',
+            '`return` devolve o valor e encerra a função. `console.log` dentro dela só mostra, não devolve.',
+            'No laço, chame a função para cada item: `for (const idade of idades) { console.log(classificarIdade(idade)); }`.',
+          ],
           task: 'Complete a função `classificarIdade(idade)` para devolver `"criança"` para menos de 12 anos, `"adolescente"` de 12 a 17 e `"adulto"` a partir de 18. Depois use `for...of` para mostrar no console a classificação de cada idade da lista.',
           js: 'function classificarIdade(idade) {\n  // Use if, else if e else, e devolva o texto com return\n}\n\nconst idades = [5, 15, 30];\n\n// Use for...of para mostrar cada idade e sua classificação\n',
           checks: [
@@ -566,6 +584,45 @@ export const content: LessonContent = {
           ],
           solution: {
             js: 'function classificarIdade(idade) {\n  if (idade < 12) {\n    return "criança";\n  } else if (idade < 18) {\n    return "adolescente";\n  } else {\n    return "adulto";\n  }\n}\n\nconst idades = [5, 15, 30];\n\nfor (const idade of idades) {\n  console.log(idade, classificarIdade(idade));\n}\n',
+          },
+        },
+        {
+          type: 'playground',
+          title: 'A faixa que nunca é alcançada',
+          task: 'Leia as condições de cima para baixo, como o JavaScript faz, e mude só a ordem ou os limites.',
+          report: {
+            steps: 'Consultar o frete de um pedido de 12 kg.',
+            expected: 'R$ 45',
+            observed: 'R$ 15, o mesmo de um pacote de 2 kg.',
+          },
+          js: `function frete(peso) {
+  if (peso > 0) return 15;
+  if (peso > 5) return 25;
+  if (peso > 10) return 45;
+  return 0;
+}
+
+console.log(frete(12));`,
+          checks: [
+            { label: '12 kg custa 45', test: 'return frete(12) === 45;' },
+            { label: '7 kg custa 25', test: 'return frete(7) === 25;' },
+            { label: '2 kg custa 15', test: 'return frete(2) === 15;' },
+            { label: 'Pedido sem peso custa 0', test: 'return frete(0) === 0;' },
+          ],
+          hints: [
+            '`return` encerra a função. Com 12, qual é a primeira condição verdadeira?',
+            'A condição mais ampla está em primeiro lugar e engole as outras.',
+            'Comece pela mais exigente: primeiro `> 10`, depois `> 5`, por fim `> 0`.',
+          ],
+          solution: {
+            js: `function frete(peso) {
+  if (peso > 10) return 45;
+  if (peso > 5) return 25;
+  if (peso > 0) return 15;
+  return 0;
+}
+
+console.log(frete(12));`,
           },
         },
       ],

@@ -377,7 +377,7 @@ export const content: LessonContent = {
         {
           type: 'quiz',
           question:
-            'Qual destes projetos mostra melhor que você está pronto para uma vaga de engenharia de dados?',
+            'Qual destes projetos mostra melhor o seu preparo para uma vaga de engenharia de dados?',
           options: [
             {
               text: 'Um pipeline que baixa dados do DATASUS, valida, carrega num banco e tem um README explicando como rodar',
@@ -396,6 +396,18 @@ export const content: LessonContent = {
                 'É um bom começo para análise, mas pulou a parte da engenharia: buscar o dado na fonte, lidar com sujeira e automatizar a carga.',
             },
           ],
+        },
+        {
+          type: 'explain',
+          prompt:
+            'Descreva um projeto de dados seu, ou um que gostaria de fazer, em três frases, como numa entrevista.',
+          points: [
+            'Começa pela pergunta que os dados respondem, não pela ferramenta',
+            'Diz de onde vêm os dados e um problema de qualidade que apareceu',
+            'Diz o que alguém decidiu ou decidiria com o resultado',
+          ],
+          model:
+            'Eu queria saber em que horário os ônibus da minha linha mais atrasam. Juntei três meses de dados abertos da prefeitura e descobri que 4% dos registros vinham duplicados, então criei uma regra para tratar isso. O resultado mostra que sair 15 minutos antes evita o pior horário.',
         },
       ],
     },

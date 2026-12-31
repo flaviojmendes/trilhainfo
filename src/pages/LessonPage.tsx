@@ -2,12 +2,15 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import MainLayout from '../components/layouts/MainLayout';
 import { LessonView } from '../components/Lesson/LessonView';
 import { findLesson, lessonPlace } from '../lessons';
+import { readRhythm } from '../lessons/progress';
 
 export default function LessonPage() {
   const { lesson: id } = useParams();
   const [params] = useSearchParams();
   const lesson = findLesson(id);
-  const place = lesson ? lessonPlace(lesson.id, params.get('trilha')) : undefined;
+  // Without a trail in the address, stay in the one being studied when it has the lesson.
+  const trail = params.get('trilha') || readRhythm().current?.courseId;
+  const place = lesson ? lessonPlace(lesson.id, trail) : undefined;
 
   return (
     <MainLayout>

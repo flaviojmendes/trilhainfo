@@ -22,7 +22,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Na aula Componentes e estado você viu a ideia central: a tela é calculada a partir dos dados, **interface = função(estado)**. Lá, você mesmo escreveu a função `render()` que apagava e redesenhava a lista. O React é uma biblioteca que faz esse trabalho por você, e de um jeito eficiente.',
+          text: 'Com o DOM, você escreveu à mão cada mudança: apagar a lista, criar os itens, encaixar de novo. O React parte de outra ideia: a tela é calculada a partir dos dados, **interface = função(estado)**. Você diz como a tela deve ficar, e a biblioteca descobre o que mudar.',
         },
         {
           type: 'analogy',
@@ -236,6 +236,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Seu primeiro componente',
+          hints: [
+            'Um componente é uma função com nome em maiúscula que devolve JSX. Crie-a fora de `App`.',
+            'A prop chega dentro de um objeto. `function Saudacao({ nome })` já separa o `nome`, que entra no JSX entre chaves.',
+          ],
           framework: 'react',
           task: 'Crie o componente `Saudacao`. Ele recebe a prop `nome` e devolve `<p className="saudacao">Olá, {nome}!</p>`. Depois use `<Saudacao />` duas vezes dentro de `App`: uma para Ana e outra para Bruno.',
           html: '<div id="root"></div>',
@@ -553,6 +557,11 @@ root.render(<App />);`,
         {
           type: 'playground',
           title: 'Cardápio da padaria',
+          hints: [
+            'Trate a lista vazia primeiro, com um `return` antecipado. O resto do componente pode supor que há produtos.',
+            '`{produtos.map((produto) => <li key={produto.id}>...</li>)}`: a `key` vai no elemento de fora.',
+            'Para mostrar algo só às vezes: `{produto.estoque === 0 && <span className="esgotado">Esgotado</span>}`.',
+          ],
           framework: 'react',
           task: 'Complete `Cardapio`. Use `map` para criar um `<li>` por produto, com `key={produto.id}`, o nome e o preço. Quando o estoque for zero, mostre dentro do `<li>` um `<span className="esgotado">Esgotado</span>`. Se a lista vier vazia, o componente deve mostrar `<p>Nada no cardápio hoje.</p>`.',
           html: '<div id="root"></div>',

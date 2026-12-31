@@ -117,6 +117,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Veja o ataque acontecer e neutralize-o',
+          hints: [
+            'Encontre onde o texto digitado termina para o banco. Uma aspa solta fecha o texto e o resto vira comando.',
+            'Dentro de um texto SQL, duas aspas simples seguidas valem uma aspa. Dobre cada aspa digitada e mantenha as que abrem e fecham.',
+          ],
           task: "A consulta abaixo é o que o código acima montou para a Ana (`usuario_id = 1`). Rode e veja que aparecem despesas de outras pessoas. Depois corrija tratando o texto digitado como **dado**: dentro de um texto SQL, cada aspa simples precisa ser escrita duas vezes. A busca deve ficar `descricao = ''' OR ''1''=''1'`. Uma descrição com esse texto estranho não existe, então a resposta certa é não mostrar nada.",
           setup:
             "CREATE TABLE despesas (\n  id INTEGER PRIMARY KEY,\n  usuario_id INTEGER NOT NULL,\n  descricao TEXT NOT NULL,\n  valor REAL NOT NULL\n);\nINSERT INTO despesas VALUES\n  (1, 1, 'Mercado do mês', 412.9),\n  (2, 1, 'Passagem de ônibus', 4.4),\n  (3, 2, 'Aluguel', 1500),\n  (4, 2, 'Farmácia', 87.3),\n  (5, 3, 'Plano de saúde', 320);",
@@ -167,6 +171,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Troque a concatenação por parâmetros',
+          hints: [
+            'O SQL deve ser sempre o mesmo texto, não importa o que a pessoa digitou. Os valores viajam em outra caixa.',
+            'Troque cada valor por `?`, sem aspas em volta, e devolva a tupla na mesma ordem dos marcadores: `(usuario_id, texto)`.',
+          ],
           task: 'A função `montar_busca` devolve o SQL e os parâmetros que seriam entregues ao driver (aqui, um driver que usa `?` como marcador, como o do SQLite). Reescreva para que o SQL tenha um `?` no lugar de cada valor e a tupla `parametros` leve `usuario_id` e `texto`, nessa ordem.',
           code: "def montar_busca(usuario_id, texto):\n    sql = f\"SELECT id, descricao, valor FROM despesas WHERE usuario_id = {usuario_id} AND descricao = '{texto}'\"\n    parametros = ()\n    return sql, parametros\n\n\nsql, parametros = montar_busca(1, \"' OR '1'='1\")\nprint(sql)\nprint(parametros)",
           solution:
@@ -251,6 +259,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Troque N+1 consultas por uma só',
+          hints: [
+            'Qual coluna de `despesas` diz a categoria? Ela é a ponte para `categorias`.',
+            '`JOIN categorias c ON c.id = d.categoria_id`. No `SELECT`, use `c.nome` no lugar do número.',
+          ],
           task: 'Hoje o código busca as despesas e depois faz uma consulta por categoria. Escreva **uma única consulta** com `JOIN` que traga, para cada despesa, a descrição, o valor e o **nome** da categoria.',
           setup:
             "CREATE TABLE categorias (id INTEGER PRIMARY KEY, nome TEXT NOT NULL);\nCREATE TABLE despesas (\n  id INTEGER PRIMARY KEY,\n  descricao TEXT NOT NULL,\n  valor REAL NOT NULL,\n  categoria_id INTEGER NOT NULL REFERENCES categorias(id)\n);\nINSERT INTO categorias VALUES (1, 'mercado'), (2, 'transporte'), (3, 'moradia'), (4, 'lazer');\nINSERT INTO despesas VALUES\n  (1, 'Feira de domingo', 52.3, 1),\n  (2, 'Passagem de ônibus', 4.4, 2),\n  (3, 'Aluguel', 1500, 3),\n  (4, 'Cinema', 32, 4),\n  (5, 'Padaria', 18.5, 1),\n  (6, 'Metrô', 5, 2);",
@@ -297,6 +309,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Teste um rollback',
+          hints: [
+            'A sequência é: abrir, alterar, alterar, olhar, desfazer, olhar de novo.',
+            'Cada comando termina com ponto e vírgula. `ROLLBACK;` fica entre os dois `SELECT`.',
+          ],
           task: 'Comece uma transação com `BEGIN`, faça as duas atualizações da transferência de R$ 50 da Ana para o Bruno e mostre os saldos com um `SELECT`. Agora imagine que o servidor detectou um problema antes de confirmar: desfaça tudo com `ROLLBACK` e termine com outro `SELECT nome, saldo FROM contas;` para provar que nada mudou.',
           setup:
             "CREATE TABLE contas (\n  nome TEXT PRIMARY KEY,\n  saldo REAL NOT NULL CHECK (saldo >= 0)\n);\nINSERT INTO contas VALUES ('Ana', 100), ('Bruno', 20);",

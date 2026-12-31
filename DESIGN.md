@@ -8,15 +8,15 @@ Interface de produto para estudar por períodos longos, inclusive à noite e em 
 
 | Papel                  | Cor       |
 | ---------------------- | --------- |
-| Fundo                  | `#171316` |
-| Superfície ativa       | `#211B20` |
-| Painel de navegação    | `#1B161A` |
-| Texto                  | `#FDFDFD` |
-| Texto secundário       | `#C5B9C1` |
-| Linha                  | `#493B44` |
-| Acento legível e foco  | `#FF83C5` |
-| Marca e ação principal | `#E1047B` |
-| Desenvolvimento com IA | `#91E4C6` |
+| Fundo                  | `#101218` |
+| Superfície ativa       | `#1B202C` |
+| Painel de navegação    | `#151821` |
+| Texto                  | `#F2F4F8` |
+| Texto secundário       | `#A6B0C3` |
+| Linha                  | `#323B4F` |
+| Acento legível e foco  | `#FF8AB5` |
+| Marca e ação principal | `#F23D7F` |
+| Desenvolvimento com IA | `#6EE7C8` |
 
 Tokens do site estão em `src/site.css`; os do espaço de estudo, em `src/components/LearningWorkspace/workspace.css`. A cor de marca existente continua em `tailwind.config.js`. Um ruído sutil fixo quebra a superfície plana sem interceptar ponteiro.
 
@@ -27,6 +27,8 @@ Títulos em Bricolage Grotesque (700, tracking negativo); interface e texto corr
 ## Components
 
 Controles de visualização e profundidade usam botões com `aria-pressed`; o seletor de visualização tem ícone, texto e um indicador que desliza entre as opções. O progresso geral aparece como anel com porcentagem e um `progress` acessível. Referências são links reais em linhas com checkbox separado de estudo. Práticas possuem conclusão própria, exibida como pílula. Ferramentas de estudo, referências extras e prompts usam expansões nativas.
+
+Quando um exemplo ou exercício existe em Python e em JavaScript, um grupo de opções (`LanguageSwitch`) alterna os dois. A linguagem inicial é a que a trilha já ensinou; a escolha da pessoa vale para todas as aulas, e resolver em uma das duas conclui o exercício.
 
 ## Layout
 

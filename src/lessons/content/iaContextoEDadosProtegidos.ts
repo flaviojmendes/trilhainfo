@@ -112,7 +112,7 @@ Esperado: importar a função e imprimir o total.`,
       blocks: [
         {
           type: 'text',
-          text: 'Existem dois modos bem diferentes de usar IA com código. No **chat**, você cola trechos e conversa: nada muda no seu projeto até você copiar algo. Num **agente**, como os modos de agente do Cursor, do Claude Code ou do Codex, a ferramenta pode ler arquivos, **editar** o projeto e até **executar** comandos no seu computador.',
+          text: 'Existem dois modos bem diferentes de usar IA com código. No **chat**, você cola trechos e conversa: nada muda no seu projeto até você copiar algo. Num **agente**, como os modos de agente do Grok Build (antigo Cursor), do Claude Code ou do Codex, a ferramenta pode ler arquivos, **editar** o projeto e até **executar** comandos no seu computador.',
         },
         {
           type: 'flow',
@@ -396,8 +396,8 @@ Esperado: importar a função e imprimir o total.`,
   },
   sources: [
     {
-      title: 'Cursor: prompts e contexto (inglês)',
-      url: 'https://cursor.com/docs/agent/prompting',
+      title: 'Grok Build, antigo Cursor: prompts e contexto (inglês)',
+      url: 'https://docs.grok.com/build/agents-window/agent/prompting',
     },
     {
       title: 'GitHub: uso responsável de sugestões de IA',

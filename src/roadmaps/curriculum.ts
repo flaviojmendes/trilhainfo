@@ -1,5 +1,5 @@
 import { Level, Link, RoadmapItem } from '../entity/RoadmapModel';
-import { resources as r } from './resources';
+import { resources as r, starterLink } from './resources';
 
 export function topic(
   label: string,
@@ -19,12 +19,22 @@ export function topic(
   };
 }
 
+const starterStep = (id: string, starter: string) => ({
+  id: `${id}.starter`,
+  label: 'Comece pelo código inicial',
+  description:
+    'Baixe, abra a pasta no editor e leia o README. Não há nada para instalar além do Node 22.13 ou mais novo. Rode `npm test`: a lista do que falhar é o seu ponto de partida.',
+  links: [starterLink(starter)],
+});
+
 export function project(
   label: string,
   description: string,
   criteria: string,
   links: Link[],
   id: string,
+  /** Folder in `projetos/`: code to start from, with tests that say what is missing. */
+  starter?: string,
 ): Level {
   return {
     id: `${id}.stage`,
@@ -37,6 +47,7 @@ export function project(
         label,
         description,
         children: [
+          ...(starter ? [starterStep(id, starter)] : []),
           { id: `${id}.criteria`, label: 'Critérios de conclusão', description: criteria, links },
         ],
       },

@@ -60,7 +60,9 @@ describe('Aula', () => {
     expect(screen.getByRole('heading', { name: /Fechamento/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Concluir aula' }));
 
-    expect(screen.getByText(/Aula concluída,|Aula concluída\./)).toBeInTheDocument();
+    expect(document.activeElement).toHaveTextContent('Aula concluída');
+    expect(screen.getByText('Saiu do lugar.')).toBeInTheDocument();
+    expect(screen.getByText(/a prova está na missão/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Próxima aula: Seu kit de trabalho/ })).toHaveAttribute(
       'href',
       '/aula/seu-kit-de-trabalho?trilha=frontend',

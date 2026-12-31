@@ -1,9 +1,26 @@
+import { Observation } from '../../lessons/observe';
+
 export const pyodideBase = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
 const timeLimit = 8000;
+
+/** Evaluates both sides of a goal written as one `==`, so a failed goal can show what happened. */
+export const observeSource = `
+def __observar__(teste, escopo):
+    import ast
+    corpo = ast.parse(teste.strip(), mode='eval').body
+    if not (isinstance(corpo, ast.Compare) and len(corpo.ops) == 1 and isinstance(corpo.ops[0], ast.Eq)):
+        return None
+    lados = [corpo.left, corpo.comparators[0]]
+    if isinstance(lados[1], ast.Constant) and isinstance(lados[1].value, bool):
+        return None
+    valores = [repr(eval(compile(ast.Expression(lado), '<objetivo>', 'eval'), escopo)) for lado in lados]
+    return [valor if len(valor) <= 120 else valor[:117] + '…' for valor in valores]
+`;
 
 const workerSource = `
 importScripts(${JSON.stringify(`${pyodideBase}pyodide.js`)});
 const ready = loadPyodide({ indexURL: ${JSON.stringify(pyodideBase)} }).then((py) => {
+  py.runPython(${JSON.stringify(observeSource)});
   py.setStdin({ stdin: () => { throw new Error('input() não funciona aqui: escreva o valor direto no código.'); } });
   return py;
 });
@@ -33,8 +50,20 @@ self.onmessage = async (event) => {
       return false;
     }
   });
+  const observed = tests.map((test, index) => {
+    if (error || checks[index]) return null;
+    try {
+      const sides = py.globals.get('__observar__')(test, scope);
+      if (!sides) return null;
+      const [got, expected] = sides.toJs();
+      sides.destroy();
+      return { got, expected };
+    } catch (failure) {
+      return null;
+    }
+  });
   scope.destroy();
-  self.postMessage({ type: 'done', id, output, error, checks });
+  self.postMessage({ type: 'done', id, output, error, checks, observed });
 };
 `;
 
@@ -42,6 +71,7 @@ export interface PythonRun {
   output: string;
   error: string | null;
   checks: boolean[];
+  observed: Array<Observation | null>;
 }
 
 type Listener = (message: { type: string; id?: number; [key: string]: unknown }) => void;
@@ -93,6 +123,7 @@ export async function runPython(
         error:
           'O código passou de 8 segundos e foi interrompido. Um laço que nunca termina (while sem condição de parada) é a causa mais comum.',
         checks: tests.map(() => false),
+        observed: [],
       });
     }, timeLimit);
     const listener: Listener = (message) => {
@@ -105,6 +136,7 @@ export async function runPython(
           output: String(message.output),
           error: message.error ? explainPythonError(String(message.error)) : null,
           checks: (message.checks as boolean[]) || [],
+          observed: (message.observed as PythonRun['observed']) || [],
         });
       }
     };

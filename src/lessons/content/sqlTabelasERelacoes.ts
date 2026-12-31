@@ -122,6 +122,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'A tabela de produtos',
+          hints: [
+            'As regras vêm depois do tipo, na mesma linha da coluna: `nome TEXT ...`.',
+            'Obrigatório é `NOT NULL`. Sem repetição é `UNIQUE`. Não ponha vírgula depois da última coluna.',
+          ],
           task: 'Complete o `CREATE TABLE`: `nome` e `preco` devem ser obrigatórios, e `codigo` não pode se repetir entre produtos.',
           setup: '-- banco vazio: a tabela é você que cria',
           query:
@@ -172,6 +176,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Produto novo na vitrine',
+          hints: [
+            'Rode e olhe a coluna `estoque`: o que o banco colocou onde você não informou nada?',
+            'A lista de colunas e a lista de valores precisam ter o mesmo tamanho e a mesma ordem. Acrescente `estoque` numa e `80` na outra.',
+          ],
           task: 'Cadastre o produto `Pão de queijo`, com preço `1.5` e estoque `80`. A consulta inicial esquece o estoque: veja o que o banco grava quando falta um valor.',
           setup: padaria,
           query:
@@ -198,6 +206,11 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'O reajuste que saiu do controle',
+          hints: [
+            'Quantas linhas mudaram ao rodar? Um `UPDATE` sem filtro atinge a tabela inteira.',
+            "Diga qual linha: `WHERE nome = 'Café 500g'`. Copie o nome exatamente como aparece na tabela.",
+            "O `DELETE` tem o mesmo risco: `DELETE FROM produtos WHERE nome = 'Bolo de milho';`.",
+          ],
           task: 'O café subiu para `21.9` e o bolo de milho saiu do cardápio. A consulta inicial tem o erro mais perigoso do SQL: rode, veja o estrago, e corrija para mudar **só** o café. Depois, apague o `Bolo de milho`.',
           setup: padaria,
           query: 'UPDATE produtos SET preco = 21.9;\n\nSELECT * FROM produtos;',
@@ -275,6 +288,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Pedidos que apontam para clientes',
+          hints: [
+            'Uma coluna aceita várias regras em sequência: o tipo, se é obrigatória e para onde aponta.',
+            '`REFERENCES` recebe a tabela e, entre parênteses, a coluna: `REFERENCES clientes (id)`. Antes dela, `NOT NULL`.',
+          ],
           task: 'A tabela `clientes` já existe. Crie `pedidos` de forma que `cliente_id` seja obrigatório e uma chave estrangeira para `clientes (id)`, usando `REFERENCES`.',
           setup: clientes,
           query:
@@ -389,6 +406,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Quem fez cada pedido?',
+          hints: [
+            'Descubra qual coluna existe nas duas tabelas com o mesmo significado. É ela que vai no `ON`.',
+            '`FROM pedidos p INNER JOIN clientes c ON c.id = p.cliente_id`. Depois troque o número pelo nome no `SELECT`: `c.nome`.',
+          ],
           task: 'A consulta mostra só o número do cliente. Junte com `clientes` para mostrar o `id` do pedido, o **nome** do cliente e o `valor`. Dica: `c.nome` quer dizer “a coluna nome da tabela apelidada de c”.',
           setup: loja,
           query: 'SELECT id, cliente_id, valor\nFROM pedidos;',
@@ -408,6 +429,11 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Pedidos por cliente, inclusive zero',
+          hints: [
+            'O `INNER JOIN` só mantém quem tem par dos dois lados. A Carla não tem pedido.',
+            '`LEFT JOIN` mantém todas as linhas da tabela da esquerda, a do `FROM`.',
+            'Se a Carla aparecer com 1, você contou a linha dela. Conte `COUNT(p.id)`, que ignora `NULL`, e não `COUNT(*)`.',
+          ],
           task: 'O time de marketing quer **todos** os clientes com a quantidade de pedidos de cada um, para mandar um cupom a quem nunca comprou. A consulta inicial esquece a Carla. Troque o tipo de JOIN e confira se a Carla aparece com 0.',
           setup: loja,
           query:
@@ -435,6 +461,45 @@ export const content: LessonContent = {
           title: 'A armadilha do COUNT(*) no LEFT JOIN',
           text: 'Com `LEFT JOIN`, a Carla vira uma linha com as colunas de pedido em `NULL`. `COUNT(*)` conta essa linha e diz que ela tem **1** pedido. `COUNT(p.id)` conta só valores não nulos e devolve o correto: 0.',
         },
+        {
+          type: 'sql',
+          title: 'O frete que se multiplica',
+          task: 'Cada pedido tem um frete só, mas pode ter vários itens. Rode, veja o resultado e corrija a consulta para devolver uma linha com `produtos` e `fretes`.',
+          report: {
+            steps: 'Fechar o caixa do dia: dois pedidos, com frete de 10 e de 20.',
+            expected: 'produtos 90, fretes 30',
+            observed: 'produtos 90, fretes 40',
+          },
+          setup: `CREATE TABLE pedidos (id INTEGER PRIMARY KEY, frete INTEGER);
+CREATE TABLE itens (pedido_id INTEGER, valor INTEGER);
+INSERT INTO pedidos VALUES (1, 10), (2, 20);
+INSERT INTO itens VALUES (1, 25), (1, 15), (2, 50);`,
+          query: `SELECT SUM(i.valor) AS produtos, SUM(p.frete) AS fretes
+FROM pedidos p
+JOIN itens i ON i.pedido_id = p.id;`,
+          checks: [
+            {
+              label: 'Os produtos somam 90',
+              test: "return result.rows[0][result.columns.indexOf('produtos')] === 90;",
+            },
+            {
+              label: 'Os fretes somam 30',
+              test: "return result.rows[0][result.columns.indexOf('fretes')] === 30;",
+            },
+            {
+              label: 'Continua certo quando um pedido ganha mais um item',
+              test: "run('INSERT INTO itens VALUES (1, 5)'); const novo = run(query); return novo.rows[0][novo.columns.indexOf('fretes')] === 30;",
+            },
+          ],
+          hints: [
+            'Tire o `SUM` e veja as linhas: `SELECT p.id, p.frete, i.valor FROM ...`. Quantas vezes o frete do pedido 1 aparece?',
+            'O `JOIN` repete o pedido uma vez por item. Some cada coisa na tabela em que ela existe uma vez só.',
+            'Duas subconsultas resolvem: `SELECT (SELECT SUM(valor) FROM itens) AS produtos, (SELECT SUM(frete) FROM pedidos) AS fretes;`',
+          ],
+          solution: `SELECT
+  (SELECT SUM(valor) FROM itens) AS produtos,
+  (SELECT SUM(frete) FROM pedidos) AS fretes;`,
+        },
       ],
     },
     {
@@ -453,6 +518,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Do scan ao índice',
+          hints: [
+            'O `CREATE INDEX` precisa vir antes do `EXPLAIN`, separado por ponto e vírgula.',
+            'O nome do índice é escolha sua; a tabela e a coluna, não: `CREATE INDEX idx_pedidos_cliente ON pedidos (cliente_id);`.',
+          ],
           task: 'Rode e leia a coluna `detail`: `SCAN pedidos` quer dizer que o banco leu tudo. Antes do `EXPLAIN`, crie um índice na coluna `cliente_id` com `CREATE INDEX nome_do_indice ON pedidos (cliente_id);` e rode de novo.',
           setup: loja,
           query: 'EXPLAIN QUERY PLAN\nSELECT * FROM pedidos WHERE cliente_id = 2;',
@@ -503,6 +572,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Um Pix que não some no caminho',
+          hints: [
+            'Some os dois saldos depois de rodar. O total deveria ser o mesmo de antes.',
+            "Falta o crédito: um segundo `UPDATE` que soma 50 em `'Bruno'`. `BEGIN;` abre antes do primeiro e `COMMIT;` fecha depois do segundo.",
+          ],
           task: 'A consulta inicial só tira o dinheiro da Ana. Faça a transferência completa de 50 da Ana para o Bruno, dentro de uma transação com `BEGIN;` e `COMMIT;`.',
           setup: contas,
           query:

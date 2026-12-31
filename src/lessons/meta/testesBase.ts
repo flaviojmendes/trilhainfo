@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Fundamentos de teste',
     summary:
       'Por que testar, a diferença entre erro, defeito e falha, os sete princípios, níveis e tipos de teste e como escrever um caso de teste.',
-    minutes: 15,
+    minutes: 25,
     groupIds: ['test.fundamentos-de-teste'],
     objectives: [
       'Diferenciar erro, defeito e falha em situações reais',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Técnicas de teste e riscos',
     summary:
       'Partição de equivalência, valor-limite, tabela de decisão e transição de estados para escolher poucos testes que revelam muito, e risco para decidir o que vem primeiro.',
-    minutes: 15,
+    minutes: 20,
     groupIds: ['test.tecnicas-e-riscos'],
     objectives: [
       'Dividir as entradas de uma regra em partições de equivalência, incluindo as inválidas',
@@ -42,7 +42,7 @@ export const lessons: LessonMeta[] = [
     title: 'Teste exploratório e relato de bugs',
     summary:
       'Como planejar e conduzir uma sessão exploratória com charter, timebox e heurísticas, e relatar o que encontrou de um jeito reproduzível e sem culpa.',
-    minutes: 16,
+    minutes: 20,
     groupIds: ['test.testes-exploratorios-e-relato-de-bugs'],
     objectives: [
       'Escrever um charter com alvo, recursos e informação buscada, com timebox definido',

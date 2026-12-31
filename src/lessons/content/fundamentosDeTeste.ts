@@ -106,6 +106,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Da falha ao defeito',
+          hints: [
+            'Some à mão: preço × quantidade de cada linha. O total mostrado bate com a soma só dos preços?',
+            'O defeito está na linha que acumula dentro do laço. Falta multiplicar por `item.quantidade`.',
+          ],
           task: 'Olhe a página: some de cabeça os valores de cada linha e compare com o total mostrado. Eles batem? Depois encontre, na função `calcularTotal`, a linha que esquece a quantidade de cada item e corrija. Dica: o valor de uma linha é `item.preco * item.quantidade`.',
           html: `<main>
   <h1>Padaria Pão Quente</h1>
@@ -578,7 +582,7 @@ Resultado [[esperado|Esperado]]: aparece "E-mail ou senha incorretos" e a pessoa
   sources: [
     {
       title: 'BSTQB: syllabus e materiais de estudo',
-      url: 'https://bstqb.org.br/b9/sobre/syllabus',
+      url: 'https://bstqb.qa/material-de-apoio-ao-estudo',
     },
     { title: 'Glossário oficial do ISTQB', url: 'https://glossary.istqb.org/' },
   ],

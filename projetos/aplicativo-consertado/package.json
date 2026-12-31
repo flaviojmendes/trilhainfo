@@ -1,0 +1,10 @@
+{
+  "name": "aplicativo-consertado",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node --test test/contas.js",
+    "conferir": "node --test conferencia/relatos.js"
+  }
+}

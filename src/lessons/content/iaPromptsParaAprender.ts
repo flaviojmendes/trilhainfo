@@ -14,7 +14,7 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'Na aula anterior você viu que a IA gera a continuação mais provável do seu texto. Se o texto é vago, a continuação provável é uma resposta genérica, feita para “qualquer pessoa”. Quanto mais específico o pedido, mais a resposta serve para **você**.',
+          text: 'A IA gera a continuação mais provável do seu texto. Se o texto é vago, a continuação provável é uma resposta genérica, feita para “qualquer pessoa”. Quanto mais específico o pedido, mais a resposta serve para **você**.',
         },
         {
           type: 'codeTabs',
@@ -148,7 +148,7 @@ e explique o conceito por trás em poucas linhas.`,
           prompt: 'Cada trecho de pedido abaixo é principalmente qual peça?',
           buckets: ['Contexto', 'Tarefa', 'Formato', 'Restrições'],
           items: [
-            { text: 'Uso Node 22 e o erro aparece ao rodar `npm start`', bucket: 0 },
+            { text: 'Uso Node 26 e o erro aparece ao rodar `npm start`', bucket: 0 },
             { text: 'Já tentei apagar a pasta `node_modules` e instalar de novo', bucket: 0 },
             { text: 'Liste três hipóteses para esse erro', bucket: 1 },
             { text: 'Explique o que esta consulta SQL faz', bucket: 1 },
@@ -405,11 +405,11 @@ Depois proponha uma variação do exercício. Aguarde minha [[tentativa|resposta
   sources: [
     {
       title: 'OpenAI: prompting para tarefas de código (inglês)',
-      url: 'https://developers.openai.com/codex/prompting/',
+      url: 'https://learn.chatgpt.com/docs/prompting',
     },
     {
-      title: 'Cursor: prompts e contexto (inglês)',
-      url: 'https://cursor.com/docs/agent/prompting',
+      title: 'Grok Build, antigo Cursor: prompts e contexto (inglês)',
+      url: 'https://docs.grok.com/build/agents-window/agent/prompting',
     },
     {
       title: 'Claude Code: boas práticas (inglês)',

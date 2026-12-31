@@ -196,6 +196,10 @@ console.log(fila.senha, fila.guiche);`,
         {
           type: 'playground',
           title: 'Placar do jogo da várzea',
+          hints: [
+            'O botão já envia a ação com esse nome. O reducer só não sabe o que fazer com ela.',
+            'Copie o caso `ponto_casa` e mude o time. Devolva um objeto novo: `{ ...estado, visitante: estado.visitante + 1 }`.',
+          ],
           framework: 'react',
           task: 'Os botões já enviam as ações. Falta o reducer saber tratá-las: crie os casos `ponto_visitante` (soma 1 no visitante) e `zerar` (volta os dois para 0). Clique nos botões e veja o placar mudar.',
           html: '<div id="root"></div>',
@@ -335,7 +339,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<Placar />);`,
         },
         {
           type: 'text',
-          text: 'Como o reducer é só uma função, você testa sem renderizar nada: chama com um estado e uma ação e confere o retorno. Na aula de testes você usou o Vitest com a tela; aqui ele fica ainda mais simples.',
+          text: 'Como o reducer é só uma função, você testa sem renderizar nada: chama com um estado e uma ação e confere o retorno. Testar uma tela pede montar o componente; aqui basta o Vitest e um `expect`.',
         },
         {
           type: 'terminal',
@@ -629,6 +633,11 @@ function Avatar() {
         {
           type: 'playground',
           title: 'O carrinho da padaria',
+          hints: [
+            'O cabeçalho não recebe props: ele pega os dados do contexto com `useContext(CarrinhoContext)`.',
+            'Quantidade é `itens.length`. Total é uma soma com `reduce`, começando em 0.',
+            "Esvaziar é um caso do reducer que devolve `[]`, disparado por `dispatch({ type: 'esvaziar' })`.",
+          ],
           framework: 'react',
           task: 'A vitrine já adiciona produtos, mas o cabeçalho mostra números fixos. No `Cabecalho`, leia `itens` e `dispatch` com `useContext`, mostre a quantidade em `#contador` e a soma dos preços em `#total`. Depois crie a ação `esvaziar` no reducer e ligue o botão **Esvaziar**.',
           html: '<div id="root"></div>',

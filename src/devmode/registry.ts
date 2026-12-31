@@ -55,9 +55,10 @@ const github = 'https://api.github.com/repos/flaviojmendes/trilhainfo';
 export const registry: Record<DevComponentId, DevEntry> = {
   hero: {
     summary:
-      'A primeira dobra da página inicial: título, chamada para escolher uma trilha e um desenho da jornada.',
+      'A primeira dobra da página inicial: título, chamada para descobrir por onde começar e um desenho da jornada.',
     notes: [
       'O desenho da trilha é um SVG estático dentro de `HeroTrail`, marcado com `aria-hidden` porque é decoração. O texto ao lado carrega o conteúdo.',
+      'Só aparece para quem ainda não abriu nenhuma aula. Depois disso a página inicial abre direto na sessão de hoje (`TodaySession`).',
       'O botão "Continuar" só aparece se houver progresso salvo neste navegador. `latestSnapshot()` lê a chave `trilha-progress:v1` do `localStorage` uma única vez, no `useState`.',
       'O traço sob a palavra "caminho" é um `path` com `pathLength={1}`: assim o CSS anima `stroke-dashoffset` de 1 a 0 sem conhecer o comprimento real da curva.',
       'Nenhuma chamada de rede: o conteúdo vem do bundle e do próprio navegador.',

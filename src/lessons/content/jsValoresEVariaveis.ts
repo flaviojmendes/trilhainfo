@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'O carrinho que soma o total sozinho, o aviso de “senha fraca” que aparece enquanto você digita, o Pix que calcula o troco: tudo isso é JavaScript. Até aqui, suas páginas mostravam coisas; a partir de agora, elas vão fazer coisas. E a boa notícia é que programar começa com ideias que você já usa no dia a dia: guardar um valor, fazer uma conta, comparar dois números.',
+  hook: 'O carrinho que soma o total sozinho, o aviso de “senha fraca” que aparece enquanto você digita, o caixa que calcula o troco: tudo isso é JavaScript. Até aqui, suas páginas mostravam coisas; a partir de agora, elas vão fazer coisas. E a boa notícia é que programar começa com ideias que você já usa no dia a dia: guardar um valor, fazer uma conta, comparar dois números.',
   sections: [
     {
       id: 'o-que-e-programar',
@@ -64,7 +64,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Um programa trabalha escondido. Para ver o que está acontecendo lá dentro, você pede para ele escrever no **console**, aquela aba das ferramentas de desenvolvimento que você abriu na aula do kit. O comando é `console.log()`: o que você colocar entre os parênteses aparece lá.',
+          text: 'Um programa trabalha escondido. Para ver o que está acontecendo lá dentro, você pede para ele escrever no **console**, uma aba das ferramentas de desenvolvimento do navegador (`F12`). Nos exercícios daqui, ele aparece ao lado do código. O comando é `console.log()`: o que você colocar entre os parênteses aparece lá.',
         },
         {
           type: 'code',
@@ -103,6 +103,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Suas primeiras linhas de código',
+          hints: [
+            'Copie o formato da linha que já está lá e troque só o que vai entre os parênteses.',
+            'Com aspas, `"7 * 8"` é um texto e aparece igual. Sem aspas, é uma conta, e o JavaScript mostra o resultado.',
+          ],
           task: 'Este exercício só tem JavaScript: o que importa é o console. Escreva mais duas linhas com `console.log`: uma com o seu nome entre aspas e outra com a conta `7 * 8` (o `*` é a multiplicação), sem aspas.',
           js: 'console.log("Olá, Trilha Info");\n\n// Escreva suas linhas aqui embaixo\n',
           checks: [
@@ -489,6 +493,17 @@ export const content: LessonContent = {
           explanation:
             'Dentro das crases, tudo é texto, menos o que está em `${ }`: ali o JavaScript coloca o valor da variável. Sem o `$` e as chaves, apareceria a palavra “produto”.',
         },
+        {
+          type: 'predict',
+          language: 'js',
+          prompt: 'O preço veio de um campo de texto. O que aparece?',
+          code: `const preco = '8';
+console.log(preco + 2);
+console.log(preco * 2);`,
+          answer: '82\n16',
+          explanation:
+            'Com texto, `+` junta: `"8" + 2` vira `"82"`. Já `*` só existe para números, então o JavaScript converte e dá 16. Converta você, com `Number(preco)`, e não dependa disso.',
+        },
       ],
     },
     {
@@ -545,6 +560,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'O total com desconto',
+          hints: [
+            'Crie as variáveis na ordem da conta: o `desconto` precisa do `subtotal` pronto, e o `total` precisa dos dois.',
+            'Use os nomes que já existem no código em vez de repetir os números: `precoCaderno * quantidade`.',
+            'Para misturar texto e valor, use crases e `${ }`: ``console.log(`Total: R$ ${total}`)``.',
+          ],
           task: 'Uma papelaria vende 4 cadernos de R$ 15 com 10% de desconto. Crie as variáveis `subtotal` (preço vezes quantidade), `desconto` (`subtotal * percentualDesconto / 100`) e `total` (subtotal menos desconto). Depois mostre no console uma frase com o total, por exemplo `Total: R$ 54`.',
           js: 'const precoCaderno = 15;\nconst quantidade = 4;\nconst percentualDesconto = 10;\n\n// 1. Crie a variável subtotal\n\n// 2. Crie a variável desconto\n\n// 3. Crie a variável total\n\n// 4. Mostre o total no console\n',
           checks: [
@@ -574,6 +594,17 @@ export const content: LessonContent = {
           tone: 'tip',
           title: 'Quando der erro, leia a mensagem',
           text: 'Os tropeços mais comuns do começo: esquecer as aspas de um texto (`ReferenceError: Ana is not defined`), escrever `Nome` em vez de `nome`, usar vírgula como decimal (`3,5`) e somar um número com um texto. O console diz a linha e o motivo: ele é seu aliado, não um castigo.',
+        },
+        {
+          type: 'predict',
+          language: 'js',
+          code: `const idade = 18;
+console.log(idade > 18);
+console.log(idade >= 18);
+console.log(idade === '18');`,
+          answer: 'false\ntrue\nfalse',
+          explanation:
+            '18 não é maior que 18, mas é maior **ou igual**. E `===` compara também o tipo: número 18 e texto "18" são diferentes.',
         },
       ],
     },

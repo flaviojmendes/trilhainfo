@@ -10,7 +10,7 @@ export const data: Level[] = withAILearning(
       label: 'Base para operar sistemas',
       description:
         'DevOps envolve desenvolvimento e operação. Para começar, pratique Linux, redes, Git e uma aplicação simples; suporte, infraestrutura e desenvolvimento também podem ser portas de entrada.',
-      items: [git, web],
+      items: [web, git],
     },
     {
       id: 'devops.linux-e-redes-na-pratica',

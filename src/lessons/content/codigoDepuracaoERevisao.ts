@@ -37,7 +37,7 @@ export const content: LessonContent = {
             },
             {
               title: 'Testar',
-              text: 'Rode seus exemplos, à mão ou no editor. Mostre que você mesmo procura o erro. Termine comentando o que melhoraria com mais tempo.',
+              text: 'Rode seus exemplos, à mão ou no editor. Mostre que você procura o erro sem esperar alguém apontar. Termine comentando o que melhoraria com mais tempo.',
             },
           ],
         },
@@ -103,7 +103,7 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'No Python, quando algo quebra aparece um **traceback**: o caminho que o programa percorreu até o erro. Com nervosismo, a tendência é ignorar esse texto e sair mexendo no código. Ler com calma economiza minutos preciosos.',
+          text: 'No Python, quando algo quebra aparece um **traceback**: o caminho que o programa percorreu até o erro. Com nervosismo, a tendência é ignorar esse texto e sair mexendo no código. Ler com calma economiza minutos preciosos. Em JavaScript o nome é **stack trace** e a ordem é a contrária: o erro vem na primeira linha e, logo abaixo, o arquivo e a linha onde ele aconteceu.',
         },
         {
           type: 'anatomy',
@@ -171,6 +171,52 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Conserte a contagem de aprovações',
+          javascript: {
+            task: 'A regra da escola: aprova quem tira **7 ou mais**. A função abaixo roda sem erro, mas conta errado. Use `console.log` dentro do laço para ver cada nota visitada, encontre os dois bugs e corrija. Depois apague os logs de investigação.',
+            hints: [
+              'Mostre cada nota dentro do laço. Alguma nota da lista não aparece?',
+              'O primeiro defeito está em onde o laço começa: a posição 0 existe. `for (const nota of notas)` visita todas.',
+              'O segundo está no limite: "7 ou mais" inclui o 7. Compare `>` com `>=`.',
+            ],
+            code: `function contarAprovados(notas, minimo = 7) {
+  let aprovados = 0;
+  for (let i = 1; i < notas.length; i++) {
+    if (notas[i] > minimo) {
+      aprovados += 1;
+    }
+  }
+  return aprovados;
+}
+
+console.log(contarAprovados([7, 5, 9])); // esperado: 2`,
+            solution: `function contarAprovados(notas, minimo = 7) {
+  let aprovados = 0;
+  for (const nota of notas) {
+    if (nota >= minimo) {
+      aprovados += 1;
+    }
+  }
+  return aprovados;
+}
+
+console.log(contarAprovados([7, 5, 9])); // esperado: 2`,
+            checks: [
+              {
+                label: 'Quem tirou exatamente 7 conta como aprovado',
+                test: 'return contarAprovados([7, 5, 9]) === 2;',
+              },
+              {
+                label: 'A primeira nota da lista não é pulada',
+                test: 'return contarAprovados([8]) === 1;',
+              },
+              { label: 'Lista vazia devolve zero', test: 'return contarAprovados([]) === 0;' },
+            ],
+          },
+          hints: [
+            'Imprima cada nota dentro do laço. Alguma nota da lista não aparece?',
+            'O primeiro defeito está em onde o laço começa: a posição 0 existe. `for nota in notas` visita todas.',
+            'O segundo está no limite: "7 ou mais" inclui o 7. Compare `>` com `>=`.',
+          ],
           task: 'A regra da escola: aprova quem tira **7 ou mais**. A função abaixo roda sem erro, mas conta errado. Use `print` dentro do laço para ver cada nota visitada, encontre os dois bugs e corrija. Depois apague os prints de investigação.',
           code: 'def contar_aprovados(notas, minimo=7):\n    aprovados = 0\n    for i in range(1, len(notas)):\n        if notas[i] > minimo:\n            aprovados += 1\n    return aprovados\n\n\nprint(contar_aprovados([7, 5, 9]))  # esperado: 2',
           solution:
@@ -197,7 +243,41 @@ export const content: LessonContent = {
         {
           type: 'trace',
           caption:
-            'A função deveria dizer se a lista tem algum número negativo. Com `[3, -1]` ela responde `False`. Siga a execução e encontre o momento exato do erro.',
+            'A função deveria dizer se a lista tem algum número negativo. Com `[3, -1]` ela responde que não tem. Siga a execução e encontre o momento exato do erro.',
+          javascript: {
+            code: 'function temNegativo(valores) {\n  for (const v of valores) {\n    if (v < 0) {\n      return true;\n    } else {\n      return false;\n    }\n  }\n  return false;\n}\n\nconsole.log(temNegativo([3, -1]));',
+            steps: [
+              {
+                line: 1,
+                note: 'O JavaScript guarda a função. Nada dentro dela roda ainda.',
+                memory: [['temNegativo', 'função']],
+              },
+              {
+                line: 12,
+                note: 'A chamada com a reprodução mínima: só dois números, um positivo e um negativo.',
+              },
+              {
+                line: 2,
+                note: 'Primeira volta do laço: `v` recebe `3`.',
+                memory: [
+                  ['temNegativo', 'função'],
+                  ['valores', '[3, -1]'],
+                  ['v', '3'],
+                ],
+              },
+              { line: 3, note: '`3 < 0` é falso, então a execução vai para o `else`.' },
+              {
+                line: 6,
+                note: 'Aqui está o bug: `return` encerra a função **na primeira volta**. O `-1` nunca é visitado. A pessoa que escreveu queria dizer “se nenhum for negativo”, mas isso só se sabe depois do laço inteiro.',
+              },
+              {
+                line: 12,
+                note: 'A função devolve `false` e o resultado aparece. Correção: apagar o `else` e deixar só o `return false` da linha 9, depois do laço.',
+                memory: [['temNegativo', 'função']],
+                output: 'false',
+              },
+            ],
+          },
           code: 'def tem_negativo(valores):\n    for v in valores:\n        if v < 0:\n            return True\n        else:\n            return False\n    return False\n\nprint(tem_negativo([3, -1]))',
           steps: [
             {
@@ -255,6 +335,50 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Corrija a reprodução mínima',
+          javascript: {
+            task: 'Conserte `temNegativo` para que ela olhe a lista inteira antes de concluir que não há negativos.',
+            hints: [
+              'Execute à mão com `[1, -2]`: em qual volta a função responde?',
+              'Achar um negativo permite responder na hora. Concluir que não há nenhum só é possível depois do laço: apague o `else` que responde cedo demais e deixe o `return false` do fim.',
+            ],
+            code: `function temNegativo(valores) {
+  for (const v of valores) {
+    if (v < 0) {
+      return true;
+    } else {
+      return false;
+    }
+  }
+  return false;
+}
+
+console.log(temNegativo([3, -1])); // esperado: true`,
+            solution: `function temNegativo(valores) {
+  for (const v of valores) {
+    if (v < 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
+console.log(temNegativo([3, -1])); // esperado: true`,
+            checks: [
+              {
+                label: 'Acha o negativo mesmo quando ele não é o primeiro',
+                test: 'return temNegativo([3, -1]) === true;',
+              },
+              {
+                label: 'Lista só com positivos devolve false',
+                test: 'return temNegativo([2, 4, 6]) === false;',
+              },
+              { label: 'Lista vazia devolve false', test: 'return temNegativo([]) === false;' },
+            ],
+          },
+          hints: [
+            'Execute à mão com `[1, -2]`: em qual volta a função responde?',
+            'Achar um negativo permite responder na hora. Concluir que não há nenhum só é possível depois do laço: apague o `else` que responde cedo demais e deixe o `return False` do fim.',
+          ],
           task: 'Conserte `tem_negativo` para que ela olhe a lista inteira antes de concluir que não há negativos.',
           code: 'def tem_negativo(valores):\n    for v in valores:\n        if v < 0:\n            return True\n        else:\n            return False\n    return False\n\n\nprint(tem_negativo([3, -1]))  # esperado: True',
           solution:
@@ -394,11 +518,84 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'Em Python, o jeito mais simples de escrever um teste é com `assert`: ele não faz nada se a condição for verdadeira e para o programa com `AssertionError` se for falsa. Em projetos reais, você usaria uma ferramenta como `pytest` (Python) ou Vitest (JavaScript), mas a ideia é a mesma.',
+          text: 'Em Python, o jeito mais simples de escrever um teste é com `assert`: ele não faz nada se a condição for verdadeira e para o programa com `AssertionError` se for falsa. Em JavaScript, uma função curta que lança um erro quando a condição é falsa faz o mesmo papel. Em projetos reais, você usaria uma ferramenta como `pytest` (Python) ou Vitest (JavaScript), mas a ideia é a mesma.',
         },
         {
           type: 'python',
           title: 'Conserte a divisão da conta e escreva a regressão',
+          javascript: {
+            task: 'A função divide a conta do restaurante entre as pessoas. Hoje ela perde os centavos e aceita zero ou menos pessoas. Faça ela devolver o valor com 2 casas e lançar um `RangeError` quando `pessoas` for menor ou igual a zero. No fim, escreva pelo menos dois `conferir(...)` e mostre `testes ok` no console.',
+            hints: [
+              'Trate o caso proibido na primeira linha da função, antes de dividir.',
+              "`if (pessoas <= 0) throw new RangeError('...');` e depois `return Math.round((total / pessoas) * 100) / 100;`.",
+              "Um `conferir` para a conta que não divide exato e outro para uma que divide. O `console.log('testes ok')` fica depois deles.",
+            ],
+            code: `function dividirConta(total, pessoas) {
+  return Math.floor(total / pessoas);
+}
+
+function conferir(condicao, mensagem) {
+  if (!condicao) throw new Error('Falhou: ' + mensagem);
+}
+
+function lancaRangeError(funcao) {
+  try {
+    funcao();
+  } catch (erro) {
+    return erro instanceof RangeError;
+  }
+  return false;
+}
+
+// Escreva aqui seus testes. O primeiro argumento é o que precisa ser verdade:
+// conferir(dividirConta(50, 2) === 25, 'divide certinho');
+// No fim: console.log('testes ok')`,
+            solution: `function dividirConta(total, pessoas) {
+  if (pessoas <= 0) throw new RangeError('pessoas precisa ser maior que zero');
+  return Math.round((total / pessoas) * 100) / 100;
+}
+
+function conferir(condicao, mensagem) {
+  if (!condicao) throw new Error('Falhou: ' + mensagem);
+}
+
+function lancaRangeError(funcao) {
+  try {
+    funcao();
+  } catch (erro) {
+    return erro instanceof RangeError;
+  }
+  return false;
+}
+
+conferir(dividirConta(100, 3) === 33.33, 'mantém os centavos');
+conferir(dividirConta(50, 2) === 25, 'divide certinho');
+conferir(lancaRangeError(() => dividirConta(10, 0)), 'recusa zero pessoas');
+console.log('testes ok');`,
+            checks: [
+              {
+                label: 'R$ 100 para 3 pessoas dá 33.33',
+                test: 'return dividirConta(100, 3) === 33.33;',
+              },
+              {
+                label: 'Zero pessoas lança RangeError',
+                test: 'return lancaRangeError(() => dividirConta(10, 0));',
+              },
+              {
+                label: 'Número negativo de pessoas lança RangeError',
+                test: 'return lancaRangeError(() => dividirConta(10, -2));',
+              },
+              {
+                label: 'Seus testes rodaram até o fim e mostraram "testes ok"',
+                test: "return window.__trilhaLogs.some((linha) => linha.includes('testes ok'));",
+              },
+            ],
+          },
+          hints: [
+            'Trate o caso proibido na primeira linha da função, antes de dividir.',
+            '`if pessoas <= 0: raise ValueError("...")` e depois `return round(total / pessoas, 2)`.',
+            'Um `assert` para a conta que não divide exato e outro para uma que divide. O `print("testes ok")` fica depois deles.',
+          ],
           task: 'A função divide a conta do restaurante entre as pessoas. Hoje ela perde os centavos e aceita zero ou menos pessoas. Faça ela devolver o valor com 2 casas (use `round`) e levantar `ValueError` quando `pessoas` for menor ou igual a zero. No fim, escreva pelo menos dois `assert` e imprima `testes ok`.',
           code: 'def dividir_conta(total, pessoas):\n    return total // pessoas\n\n\ndef levanta_valueerror(funcao, *args):\n    try:\n        funcao(*args)\n    except ValueError:\n        return True\n    except Exception:\n        return False\n    return False\n\n\n# Escreva aqui seus testes com assert\n# e, no fim, print("testes ok")',
           solution:
@@ -489,7 +686,7 @@ export const content: LessonContent = {
   ],
   mission: {
     title: 'Corrija um bug de verdade e explique o diff',
-    text: 'Pegue um projeto seu (ou um exercício antigo) e trate-o como uma entrevista: encontre ou provoque um bug, corrija com método e grave você mesmo explicando, como se alguém estivesse assistindo.',
+    text: 'Pegue um projeto seu (ou um exercício antigo) e trate-o como uma entrevista: encontre ou provoque um bug, corrija com método e grave a sua explicação, como se alguém estivesse assistindo.',
     steps: [
       'Escolha uma função do seu projeto e escreva três exemplos de entrada e saída, incluindo um caso de borda',
       'Encontre um caso em que ela falha e reduza até uma reprodução mínima',

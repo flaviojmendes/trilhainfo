@@ -89,12 +89,12 @@ export default function Hero() {
                 <span className="home-button-badge">{resume[1].percent}%</span>
               </Link>
             )}
-            <a className={`home-button ${resume ? '' : 'home-button-primary'}`} href="#trilhas">
-              Escolher uma trilha <PiArrowRight aria-hidden="true" />
+            <a className={`home-button ${resume ? '' : 'home-button-primary'}`} href="#comecar">
+              Descobrir por onde começar <PiArrowRight aria-hidden="true" />
             </a>
-            <Link className="home-button" to="/aulas">
-              Aulas de Frontend do zero
-            </Link>
+            <a className="home-button" href="#trilhas">
+              Ver todas as trilhas
+            </a>
           </div>
           <dl className="home-facts">
             <div>

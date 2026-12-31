@@ -10,7 +10,7 @@ export const data: Level[] = withAILearning(
       label: 'Fundamentos de desenvolvimento',
       description:
         'Comece por lógica, Git e HTTP. HTML e CSS básicos ajudam a entender o cliente, mas dominar frontend não é pré-requisito para backend.',
-      items: [git, web],
+      items: [web, git],
     },
     {
       id: 'backend.escolha-uma-linguagem-e-uma-stack',

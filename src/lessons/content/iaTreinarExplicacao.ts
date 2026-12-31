@@ -61,7 +61,7 @@ Onde a comparação falha: a caixa não "lembra" o valor antigo.`,
       blocks: [
         {
           type: 'text',
-          text: 'Muitas equipes de programação têm um costume curioso: explicar o código, linha por linha, para um **pato de borracha** de brinquedo em cima da mesa. Parece piada, mas funciona. Ao narrar o que cada linha deveria fazer, você mesmo percebe onde a realidade é diferente.',
+          text: 'Muitas equipes de programação têm um costume curioso: explicar o código, linha por linha, para um **pato de borracha** de brinquedo em cima da mesa. Parece piada, mas funciona. Ao narrar o que cada linha deveria fazer, você percebe onde a realidade é diferente.',
         },
         {
           type: 'text',
@@ -357,7 +357,7 @@ No final, liste os pontos que eu errei para eu [[revisar|estudar]] depois.`,
   sources: [
     {
       title: 'OpenAI: prompting para tarefas de código (inglês)',
-      url: 'https://developers.openai.com/codex/prompting/',
+      url: 'https://learn.chatgpt.com/docs/prompting',
     },
     {
       title: 'Claude Code: boas práticas (inglês)',

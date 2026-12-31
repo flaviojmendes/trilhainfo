@@ -4,6 +4,7 @@ import { IconType } from 'react-icons';
 import {
   PiArrowRight,
   PiAtom,
+  PiBriefcase,
   PiBug,
   PiChatsCircle,
   PiDatabase,
@@ -18,6 +19,7 @@ import { curriculumReviewLabel } from '../../roadmaps/guides';
 import { mainRoadmapsData } from './mainRoadmapsData';
 
 const icons: Record<string, IconType> = {
+  'primeira-vaga': PiBriefcase,
   frontend: PiLayout,
   backend: PiDatabase,
   fullstack: PiStack,
@@ -116,6 +118,7 @@ export default function MainRoadmaps() {
     );
   }
 
+  const start = mainRoadmapsData.filter((roadmap) => roadmap.group === 'start');
   const careers = mainRoadmapsData.filter((roadmap) => roadmap.group === 'career');
   const complements = mainRoadmapsData.filter((roadmap) => roadmap.group === 'complement');
 
@@ -123,17 +126,21 @@ export default function MainRoadmaps() {
     <section id="trilhas" className="home-section" aria-labelledby="trilhas-title">
       <header className="home-section-head">
         <p className="home-eyebrow">Trilhas revisadas em {curriculumReviewLabel}</p>
-        <h2 id="trilhas-title">Escolha seu caminho de aprendizado</h2>
+        <h2 id="trilhas-title">Todas as trilhas</h2>
         <p>
-          Comece por uma carreira. Cada trilha é dividida em trechos que terminam em um projeto para
-          o portfólio, com prática de IA ao longo do caminho.
+          Na dúvida, comece pela primeira. As outras aprofundam uma área. Todas são divididas em
+          trechos que terminam em um projeto para o portfólio, com prática de IA pelo caminho.
         </p>
       </header>
-      <h3 className="home-group-title">Carreiras</h3>
-      <ul className="roadmap-grid">{careers.map(card)}</ul>
+      <h3 className="home-group-title">Comece aqui</h3>
+      <ul className="roadmap-grid roadmap-grid-start">{start.map(card)}</ul>
+      <h3 className="home-group-title">Especialize-se em uma área</h3>
+      <ul className="roadmap-grid">
+        {careers.map((roadmap, index) => card(roadmap, start.length + index))}
+      </ul>
       <h3 className="home-group-title">Para complementar sua formação</h3>
       <ul className="roadmap-grid roadmap-grid-compact">
-        {complements.map((roadmap, index) => card(roadmap, careers.length + index))}
+        {complements.map((roadmap, index) => card(roadmap, start.length + careers.length + index))}
       </ul>
     </section>
   );

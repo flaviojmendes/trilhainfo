@@ -105,15 +105,15 @@ export const content: LessonContent = {
             },
             { text: '\n    steps:\n' },
             {
-              text: '      - uses: actions/checkout@v4',
+              text: '      - uses: actions/checkout@v7',
               label: 'uses',
               note: '`uses` chama uma **action**: um passo pronto, escrito por outra pessoa. `checkout` baixa o código do repositório para o runner. Sem ele, a máquina está vazia. O `@v4` fixa a versão.',
             },
             { text: '\n' },
             {
-              text: '      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm',
+              text: '      - uses: actions/setup-node@v7\n        with:\n          node-version: 26\n          cache: npm',
               label: 'with',
-              note: '`with` passa opções para a action. Aqui: instale o Node 22 e guarde em cache as dependências do npm entre execuções.',
+              note: '`with` passa opções para a action. Aqui: instale o Node 26 e guarde em cache as dependências do npm entre execuções.',
             },
             { text: '\n' },
             {
@@ -135,7 +135,7 @@ export const content: LessonContent = {
             'Complete o workflow: ele deve rodar em pull requests, numa máquina Ubuntu, baixar o código e instalar as dependências travadas.',
           language: 'yaml',
           template:
-            'name: CI\non: [[pull_request]]\njobs:\n  testes:\n    runs-on: [[ubuntu-latest]]\n    steps:\n      - uses: actions/[[checkout]]@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - [[run]]: npm [[ci]]\n      - run: npm test',
+            'name: CI\non: [[pull_request]]\njobs:\n  testes:\n    runs-on: [[ubuntu-latest]]\n    steps:\n      - uses: actions/[[checkout]]@v7\n      - uses: actions/setup-node@v7\n        with:\n          node-version: 26\n      - [[run]]: npm [[ci]]\n      - run: npm test',
           explanation:
             '`on` diz quando, `runs-on` diz onde, `uses` chama passos prontos e `run` executa comandos. Com essas quatro palavras você lê a maioria dos workflows que vai encontrar.',
         },
@@ -325,6 +325,49 @@ export const content: LessonContent = {
           ],
           explanation:
             'A regra: configuração que descreve o projeto vai no repositório; qualquer coisa que dá acesso a algo vai em segredo. O `.env.example` é um bom meio-termo: documenta o que é preciso sem entregar valores.',
+        },
+        {
+          type: 'review',
+          title: 'Publicação automática',
+          context:
+            'Pedido: “publicar o site quando algo entrar na `main`, depois dos testes”. Marque o que você não deixaria passar.',
+          file: '.github/workflows/publicar.yml',
+          language: 'yaml',
+          lines: [
+            { kind: 'add', text: 'on:' },
+            {
+              kind: 'add',
+              text: '  pull_request:',
+              issue:
+                'Publica a cada pull request, antes de ser aprovado. O pedido era `push` na `main`.',
+            },
+            { kind: 'add', text: 'jobs:' },
+            { kind: 'add', text: '  publicar:' },
+            { kind: 'add', text: '    runs-on: ubuntu-latest' },
+            { kind: 'add', text: '    steps:' },
+            { kind: 'add', text: '      - uses: actions/checkout@v7' },
+            {
+              kind: 'add',
+              text: '      - run: npm ci',
+              fine: 'Certa: `npm ci` instala exatamente o que está no lockfile.',
+            },
+            {
+              kind: 'add',
+              text: '      - run: npm test || true',
+              issue:
+                '`|| true` transforma qualquer falha em sucesso. O site sai mesmo com teste quebrado.',
+            },
+            { kind: 'add', text: '      - run: npm run publicar' },
+            { kind: 'add', text: '        env:' },
+            {
+              kind: 'add',
+              text: '          TOKEN: ghp_8Kd2exemplo91',
+              issue:
+                'Segredo escrito no arquivo fica no histórico do Git para sempre. Use `${{ secrets.TOKEN }}` e troque o que vazou.',
+            },
+          ],
+          explanation:
+            'O workflow ficaria verde sempre, o que é pior do que não ter workflow: dá confiança sem conferir nada.',
         },
       ],
     },

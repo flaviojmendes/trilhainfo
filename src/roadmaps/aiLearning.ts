@@ -15,9 +15,25 @@ interface AIPractice {
   context: string;
   verification: string;
   challenge: string;
+  /** What the AI may do in each project, when it differs from the usual progression. */
+  stages?: string[];
 }
 
 const practices: Record<Specialty, AIPractice> = {
+  'primeira-vaga': {
+    task: 'aprender com o projeto sem entregar a parte que quero saber fazer',
+    context: 'trecho do meu código, o que eu esperava, o que aconteceu e o que já tentei',
+    verification:
+      'eu executei o resultado, sei explicar cada linha aceita e registrei uma sugestão que recusei',
+    challenge: 'Feche a conversa e refaça de memória a parte que mais dependeu da IA.',
+    stages: [
+      'Só explique conceitos e faça perguntas. Não escreva código por mim.',
+      'Sugira até três hipóteses e como testar cada uma. Não diga a correção antes de eu confirmar a causa.',
+      'Trabalhe comigo um trecho por vez e espere eu testar antes de seguir.',
+      'Implemente a partir da minha especificação, liste o que você supôs e espere a minha revisão do diff.',
+      'Faça o papel de quem entrevista: uma pergunta por vez e feedback só depois da resposta.',
+    ],
+  },
   frontend: {
     task: 'revisar um componente de interface e propor uma melhoria pequena de semântica, responsividade ou tratamento de erro',
     context: 'arquivos da interface que já existirem, comportamento esperado e problema observado',
@@ -108,7 +124,7 @@ const aiStart: RoadmapItem = {
       id: 'aiLearning.escolha-uma-ferramenta',
       label: 'Escolha uma ferramenta',
       description:
-        'Experimente uma opção neste momento. Para concluir esta etapa, basta abrir um exercício em uma ferramenta e localizar como conversar, fornecer contexto e revisar uma mudança.\n\nCursor: abra um projeto no editor, converse sobre um arquivo e forneça trechos ou arquivos como contexto. Peça uma alteração pequena, examine o diff e execute o exemplo.\n\nClaude: use o chat com trechos fornecidos por você, ou Claude Code para trabalhar no projeto por terminal ou integrações de editor, se já tiver acesso. Siga o quickstart e peça uma explicação do repositório antes da primeira mudança.\n\nCodex: consulte o quickstart e escolha a superfície disponível para sua conta, como aplicativo, editor ou terminal. Peça que explique o projeto e como executar o exercício; depois experimente uma mudança pequena.\n\nSe ainda não tiver acesso a uma IA, siga os exercícios de programação e retome estas práticas quando uma opção estiver disponível.',
+        'Experimente uma opção neste momento. Para concluir esta etapa, basta abrir um exercício em uma ferramenta e localizar como conversar, fornecer contexto e revisar uma mudança.\n\nGrok Build (antigo Cursor): abra um projeto no editor, converse sobre um arquivo e forneça trechos ou arquivos como contexto. Peça uma alteração pequena, examine o diff e execute o exemplo.\n\nClaude: use o chat com trechos fornecidos por você, ou Claude Code para trabalhar no projeto por terminal ou integrações de editor, se já tiver acesso. Siga o quickstart e peça uma explicação do repositório antes da primeira mudança.\n\nCodex: consulte o quickstart e escolha a superfície disponível para sua conta, como aplicativo, editor ou terminal. Peça que explique o projeto e como executar o exercício; depois experimente uma mudança pequena.\n\nSe ainda não tiver acesso a uma IA, siga os exercícios de programação e retome estas práticas quando uma opção estiver disponível.',
       links: [r.cursor, r.cursorPrompts, r.claude, r.claudePractices, r.codex, r.codexPrompts],
     },
     {
@@ -197,7 +213,7 @@ const agents: Level = {
   items: [
     topic(
       'Instruções do projeto e escopo do agente',
-      'Documente como rodar, testar e organizar o projeto. Pratique regras do Cursor, CLAUDE.md ou AGENTS.md conforme a ferramenta escolhida. Defina arquivos, tarefa, limites e permissões. Comece com uma branch e uma alteração pequena; deixe MCP, múltiplos agentes e automações amplas para aprofundamento.',
+      'Documente como rodar, testar e organizar o projeto. Pratique regras do Grok Build (antigo Cursor), CLAUDE.md ou AGENTS.md conforme a ferramenta escolhida. Defina arquivos, tarefa, limites e permissões. Comece com uma branch e uma alteração pequena; deixe MCP, múltiplos agentes e automações amplas para aprofundamento.',
       [r.cursorRules, r.claudePractices, r.codexRules],
       'Escreva instruções curtas com comandos reais do projeto. Peça uma alteração pequena e confira que as instruções foram usadas e que o diff respeita o escopo.',
       'aiLearning.instrucoes-do-projeto-e-escopo-do-agente',
@@ -237,14 +253,15 @@ Se eu pedir uma dica, dê uma pista curta. No final, proponha uma lacuna concret
 
 function projectPractice(level: Level, specialty: Specialty, index: number, total: number): Level {
   const practice = practices[specialty];
-  const stage =
-    specialty === 'entrevistas'
-      ? 'Conduza a simulação com uma pergunta por vez e feedback após minha resposta.'
-      : index === 0
-      ? 'Planeje e explique o primeiro recorte antes de implementar.'
-      : index === total - 1
-      ? 'Delegue uma tarefa pequena e revise o diff e a evidência de execução.'
-      : 'Implemente em parceria uma etapa pequena e compare com sua própria solução.';
+  const stage = practice.stages
+    ? practice.stages[index]
+    : specialty === 'entrevistas'
+    ? 'Conduza a simulação com uma pergunta por vez e feedback após minha resposta.'
+    : index === 0
+    ? 'Planeje e explique o primeiro recorte antes de implementar.'
+    : index === total - 1
+    ? 'Delegue uma tarefa pequena e revise o diff e a evidência de execução.'
+    : 'Implemente em parceria uma etapa pequena e compare com sua própria solução.';
   const prompt = `Projeto: ${level.items[0].label}.
 Objetivo: ${practice.task}.
 Contexto: [${practice.context}].
@@ -288,6 +305,8 @@ export function withAILearning(levels: Level[], specialty: Specialty): Level[] {
   const isProject = (level: Level) =>
     level.kind === 'project' || (!level.kind && level.label?.startsWith('Projeto: '));
   const projectCount = levels.filter(isProject).length;
+  // Agents come right before the project that delegates work.
+  const agentsAt = specialty === 'primeira-vaga' ? projectCount - 2 : projectCount - 1;
   let projectIndex = 0;
   return levels.flatMap((level, index) => {
     if (!isProject(level)) {
@@ -300,7 +319,7 @@ export function withAILearning(levels: Level[], specialty: Specialty): Level[] {
       before.push(interviewAI);
     } else {
       if (projectIndex === 1) before.push(pairing);
-      if (projectIndex === projectCount - 1) before.push(agents);
+      if (projectIndex === agentsAt) before.push(agents);
     }
     const updated = projectPractice(level, specialty, projectIndex, projectCount);
     projectIndex++;

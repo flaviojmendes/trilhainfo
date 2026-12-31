@@ -49,7 +49,7 @@ export const content: GuideContent = {
           type: 'code',
           language: 'dockerfile',
           caption: 'API em Node.js',
-          code: '# Imagem base pequena, com versão fixa\nFROM node:22-alpine\n\nWORKDIR /app\n\n# Copie só os manifestos primeiro: a instalação fica em cache\nCOPY package.json package-lock.json ./\nRUN npm ci --omit=dev\n\n# Depois, o código\nCOPY . .\n\n# Não rode como root\nUSER node\n\nEXPOSE 3000\nCMD ["node", "server.js"]',
+          code: '# Imagem base pequena, com versão fixa\nFROM node:26-alpine\n\nWORKDIR /app\n\n# Copie só os manifestos primeiro: a instalação fica em cache\nCOPY package.json package-lock.json ./\nRUN npm ci --omit=dev\n\n# Depois, o código\nCOPY . .\n\n# Não rode como root\nUSER node\n\nEXPOSE 3000\nCMD ["node", "server.js"]',
         },
         {
           type: 'code',

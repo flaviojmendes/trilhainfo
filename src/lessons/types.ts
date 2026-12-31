@@ -34,7 +34,71 @@ export type LessonActivity =
       /** Code with blanks written as `[[resposta]]` or `[[resposta|alternativa]]`. */
       template: string;
       explanation: string;
+    }
+  | {
+      /** The learner writes what the code prints before running it in their head. */
+      type: 'predict';
+      prompt?: string;
+      language: string;
+      code: string;
+      /** Accepted outputs; spaces and quotes around each line are ignored. */
+      answer: string | string[];
+      explanation: string;
+    }
+  | {
+      /** A pull request to review: some added lines have problems, others only look odd. */
+      type: 'review';
+      title: string;
+      /** What the change should do and who wrote it. */
+      context: string;
+      file: string;
+      language: string;
+      lines: Array<{
+        kind?: 'add' | 'del';
+        text: string;
+        /** The problem in this line. Exactly the lines with `issue` must be flagged. */
+        issue?: string;
+        /** Why a suspicious line is fine, shown when it is flagged by mistake. */
+        fine?: string;
+      }>;
+      explanation: string;
+    }
+  | {
+      /** An explanation in the learner's own words, compared with the points it should cover. */
+      type: 'explain';
+      prompt: string;
+      points: string[];
+      model: string;
     };
+
+/** Help and context shared by the exercises that run code. */
+export interface PracticeSupport {
+  /** From a nudge to almost the answer. Shown one at a time, before the solution. */
+  hints?: string[];
+  /** Turns the exercise into a repair: the starter code has a bug described like a real report. */
+  report?: { steps?: string; expected: string; observed: string };
+}
+
+interface TraceCode {
+  code: string;
+  /**
+   * `line` is 1-based. `memory` is the full snapshot after the line runs; when omitted the
+   * previous snapshot is kept. `output` is the text printed by that step.
+   */
+  steps: Array<{
+    line: number;
+    note: string;
+    memory?: Array<[string, string]>;
+    output?: string;
+  }>;
+}
+
+export interface JavascriptVariant extends PracticeSupport {
+  task?: string;
+  code: string;
+  solution: string;
+  checks: Array<{ label: string; test: string }>;
+}
 
 export type LessonVisual =
   | { type: 'analogy'; title: string; text: string }
@@ -58,22 +122,13 @@ export type LessonVisual =
         tone?: 'ok' | 'error';
       }>;
     }
-  | {
+  | ({
       type: 'trace';
       caption: string;
-      code: string;
-      /**
-       * `line` is 1-based. `memory` is the full snapshot after the line runs; when omitted the
-       * previous snapshot is kept. `output` is the text printed by that step.
-       */
-      steps: Array<{
-        line: number;
-        note: string;
-        memory?: Array<[string, string]>;
-        output?: string;
-      }>;
-    }
-  | {
+      /** The same walkthrough in JavaScript, for who does not read Python. */
+      javascript?: TraceCode;
+    } & TraceCode)
+  | ({
       type: 'playground';
       title: string;
       task?: string;
@@ -94,7 +149,7 @@ export type LessonVisual =
        * `React` and `ReactDOM`. Checks should wait (about 300 ms) for the first render.
        */
       framework?: 'react';
-    }
+    } & PracticeSupport)
   | {
       /**
        * A guided terminal: each step asks for one command in plain language, accepts any of the
@@ -116,7 +171,7 @@ export type LessonVisual =
         prompt?: string;
       }>;
     }
-  | {
+  | ({
       /**
        * SQLite in the browser. `setup` runs before every execution, so each run starts from the
        * same data. Each `checks[].test` is the body of a function `(result, run, query)`: `result`
@@ -130,8 +185,8 @@ export type LessonVisual =
       query: string;
       solution?: string;
       checks?: Array<{ label: string; test: string }>;
-    }
-  | {
+    } & PracticeSupport)
+  | ({
       /**
        * Python 3 (Pyodide) in the browser. Each `checks[].test` is a Python expression evaluated
        * after the learner's code, in the same namespace; `__saida__` holds everything printed and
@@ -143,7 +198,12 @@ export type LessonVisual =
       code: string;
       solution?: string;
       checks?: Array<{ label: string; test: string }>;
-    }
+      /**
+       * The same exercise in JavaScript, required when the lesson is also in a trail that does not
+       * teach Python. Solving either one is enough. Its `checks` follow the `playground` rules.
+       */
+      javascript?: JavascriptVariant;
+    } & PracticeSupport)
   | { type: 'boxModel' }
   | { type: 'layoutLab'; mode: 'flex' | 'grid' }
   | { type: 'specificity'; pairs: Array<[string, string]> }
@@ -201,8 +261,45 @@ export interface LessonMeta {
   load: () => Promise<{ content: LessonContent }>;
 }
 
-export const activityTypes = ['quiz', 'order', 'classify', 'fill'] as const;
+export const activityTypes = [
+  'quiz',
+  'order',
+  'classify',
+  'fill',
+  'predict',
+  'review',
+  'explain',
+] as const;
 
 export function isActivity(block: LessonBlock): block is LessonActivity {
   return (activityTypes as readonly string[]).includes(block.type);
+}
+
+export type Lab = Extract<LessonBlock, { type: 'playground' | 'terminal' | 'sql' | 'python' }>;
+
+/** Exercises with a goal the page can verify by running something. */
+export function isLab(block: LessonBlock): block is Lab {
+  if (block.type === 'terminal') return true;
+  return (
+    (block.type === 'playground' || block.type === 'sql' || block.type === 'python') &&
+    !!block.checks?.length
+  );
+}
+
+/** The JavaScript version of a Python exercise, as the playground that runs it. */
+export function javascriptLab(
+  block: LessonBlock,
+): Extract<LessonBlock, { type: 'playground' }> | undefined {
+  if (block.type !== 'python' || !block.javascript) return undefined;
+  const { task = block.task, code, solution, checks, hints, report } = block.javascript;
+  return {
+    type: 'playground',
+    title: block.title,
+    task,
+    js: code,
+    solution: { js: solution },
+    checks,
+    hints,
+    report: report || block.report,
+  };
 }

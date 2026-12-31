@@ -14,6 +14,7 @@ const links = [
   { label: 'Trilhas', href: '/#trilhas' },
   { label: 'Aulas', to: '/aulas' },
   { label: 'Guias', to: '/guias' },
+  { label: 'Meu progresso', to: '/progresso' },
 ];
 
 export default function MobileMenu() {

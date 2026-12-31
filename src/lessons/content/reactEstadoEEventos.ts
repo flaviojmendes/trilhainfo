@@ -74,6 +74,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Contador de copos de água',
+          hints: [
+            'O React só redesenha quando o estado muda. Uma variável `let` muda sem avisar ninguém.',
+            '`const [copos, setCopos] = useState(0)`. No clique, chame `setCopos(copos + 1)`.',
+          ],
           framework: 'react',
           task: 'Clique em **+1 copo** e repare: o console mostra o número subindo, a tela não. Troque a variável `let` por `useState` e chame `setCopos` no clique. Depois crie um botão **Zerar** que volta o total para 0.',
           html: '<div id="root"></div>',
@@ -342,6 +346,88 @@ function curtir() { setCurtidas(curtidas + 1); }
           explanation:
             'Nos três últimos casos o conteúdo até mudou, mas o objeto é o mesmo, então o React pula a renderização. Repare que `reverse` e `sort` modificam o original: copie com `[...itens]` antes.',
         },
+        {
+          type: 'playground',
+          title: 'Paguei, mas a tela não sabe',
+          task: 'O dado muda e a tela não. Corrija `pagar` sem mexer no resto do componente.',
+          report: {
+            steps: 'Clicar em “Pagar Luz”.',
+            expected: 'A linha mostra “Luz: paga”.',
+            observed: 'O console diz que foi paga, a tela continua em aberto.',
+          },
+          framework: 'react',
+          html: '<div id="root"></div>',
+          js: `const { useState } = React;
+
+function Contas() {
+  const [contas, setContas] = useState([
+    { id: 1, nome: 'Luz', paga: false },
+    { id: 2, nome: 'Água', paga: false },
+  ]);
+
+  function pagar(id) {
+    const conta = contas.find((c) => c.id === id);
+    conta.paga = true;
+    console.log(conta.nome, 'paga:', conta.paga);
+    setContas(contas);
+  }
+
+  return (
+    <ul>
+      {contas.map((c) => (
+        <li key={c.id}>
+          <span>{c.nome}: {c.paga ? 'paga' : 'em aberto'}</span>{' '}
+          <button onClick={() => pagar(c.id)}>Pagar {c.nome}</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Contas />);`,
+          checks: [
+            {
+              label: 'Pagar a luz atualiza a tela, e só a linha dela',
+              test: "document.querySelectorAll('button')[0].click(); await new Promise((ok) => setTimeout(ok, 60)); return [...document.querySelectorAll('span')].map((s) => s.textContent).join(', ') === 'Luz: paga, Água: em aberto';",
+            },
+            {
+              label: 'Pagar a água depois mantém a luz paga',
+              test: "await new Promise((ok) => setTimeout(ok, 150)); document.querySelectorAll('button')[0].click(); await new Promise((ok) => setTimeout(ok, 40)); document.querySelectorAll('button')[1].click(); await new Promise((ok) => setTimeout(ok, 60)); return [...document.querySelectorAll('span')].every((s) => s.textContent.endsWith(': paga'));",
+            },
+          ],
+          hints: [
+            'O React compara a lista antiga com a nova. `setContas(contas)` entrega qual das duas?',
+            'Mudar `conta.paga` altera o objeto antigo. Você precisa de um array novo com um objeto novo no lugar daquele.',
+            '`setContas(contas.map((c) => (c.id === id ? { ...c, paga: true } : c)));`',
+          ],
+          solution: {
+            js: `const { useState } = React;
+
+function Contas() {
+  const [contas, setContas] = useState([
+    { id: 1, nome: 'Luz', paga: false },
+    { id: 2, nome: 'Água', paga: false },
+  ]);
+
+  function pagar(id) {
+    setContas(contas.map((c) => (c.id === id ? { ...c, paga: true } : c)));
+  }
+
+  return (
+    <ul>
+      {contas.map((c) => (
+        <li key={c.id}>
+          <span>{c.nome}: {c.paga ? 'paga' : 'em aberto'}</span>{' '}
+          <button onClick={() => pagar(c.id)}>Pagar {c.nome}</button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<Contas />);`,
+          },
+        },
       ],
     },
     {
@@ -393,6 +479,11 @@ function curtir() { setCurtidas(curtidas + 1); }
         {
           type: 'playground',
           title: 'Lista de compras',
+          hints: [
+            'Um campo controlado tem duas pontas: `value={texto}` mostra e `onChange` atualiza. Sem as duas, ele trava ou desobedece.',
+            'Não use `push`: o React compara referências e não percebe a mudança. Crie outro array: `[...itens, novo]`.',
+            'Remover é filtrar: `itens.filter((item) => item.id !== id)`.',
+          ],
           framework: 'react',
           task: 'Transforme o campo em controlado (crie o estado `texto`). No envio, se o texto sem espaços nas pontas não estiver vazio, crie um array **novo** com o item no fim e limpe o campo. Faça o **Remover** criar um array novo sem aquele item. Use `Date.now()` como id dos itens novos.',
           html: '<div id="root"></div>',
@@ -537,7 +628,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<ListaDeCompras />);
       blocks: [
         {
           type: 'text',
-          text: 'Na aula Componentes e estado você viu duas regras: o estado mora no **pai comum** de quem precisa dele, e o que dá para calcular **não vira estado**. Agora é hora de aplicar as duas em React, onde elas aparecem em quase todo componente.',
+          text: 'Duas regras evitam a maior parte dos bugs de estado. O estado mora no **pai comum** de quem precisa dele. E o que dá para calcular a partir de outro valor **não vira estado**.',
         },
         {
           type: 'code',
@@ -570,6 +661,11 @@ function BarraDeBusca({ valor, aoMudar }) {
         {
           type: 'playground',
           title: 'Busca e favoritos',
+          hints: [
+            'Quem precisa saber o texto da busca? O estado mora no pai comum de todos eles, `Loja`.',
+            '`BarraDeBusca` passa a receber `valor` e `aoMudar` por props, sem estado próprio.',
+            'O que dá para calcular não vira estado: apague `quantidade` e mostre `favoritos.length`.',
+          ],
           framework: 'react',
           task: 'Este código tem dois defeitos. A busca mora dentro de `BarraDeBusca`, então a lista não consegue filtrar: eleve o estado para `Loja` e passe valor e função por props. E o contador usa um estado espelho, `quantidade`, que não diminui ao desfavoritar: apague esse estado e mostre `favoritos.length`. A busca não deve diferenciar maiúsculas de minúsculas.',
           html: '<div id="root"></div>',

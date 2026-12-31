@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Testes de API',
     summary:
       'Como conferir status, corpo, cabeçalhos, erros e permissões de uma API com testes automatizados e isolados.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['test.testes-de-api'],
     objectives: [
       'Conferir status, cabeçalhos, campos e tipos de uma resposta HTTP',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Playwright para web',
     summary:
       'Como automatizar jornadas completas no navegador com Playwright, sem esperas fixas nem seletores frágeis, e investigar falhas pelo trace.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['test.playwright-para-web', 'fullstack.testes-de-ponta-a-ponta'],
     objectives: [
       'Explicar o que um teste de ponta a ponta prova e escolher quais jornadas merecem um',
@@ -42,7 +42,7 @@ export const lessons: LessonMeta[] = [
     title: 'Estratégia de cobertura e CI',
     summary:
       'Como decidir o que testar em cada nível, interpretar a cobertura sem se enganar e fazer a CI rodar a suíte com relatórios confiáveis.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['test.ci-e-estrategia-de-cobertura'],
     objectives: [
       'Comparar pirâmide e troféu de testes e reconhecer uma suíte desequilibrada',

@@ -8,8 +8,9 @@ export const lessons: LessonMeta[] = [
     title: 'CI e publicação',
     summary:
       'Como um robô confere cada mudança antes de ela seguir: workflows do GitHub Actions, leitura de falhas, segredos e publicação de um site.',
-    minutes: 15,
+    minutes: 25,
     groupIds: [
+      'devops.pipeline-de-entrega',
       'curriculum.ci-e-publicacao',
       'dataEngineering.containers-ci-e-nuvem',
       'test.ci-e-estrategia-de-cobertura',
@@ -29,7 +30,7 @@ export const lessons: LessonMeta[] = [
     title: 'Pipeline de entrega',
     summary:
       'Do commit à produção sem susto: etapas do pipeline, artefatos versionados, ambientes, estratégias de deploy, rollback e feature flags.',
-    minutes: 15,
+    minutes: 25,
     groupIds: ['devops.pipeline-de-entrega'],
     objectives: [
       'Diferenciar CI, entrega contínua e implantação contínua',
@@ -46,7 +47,7 @@ export const lessons: LessonMeta[] = [
     title: 'Conceitos de nuvem',
     summary:
       'O mapa da nuvem antes de abrir o console: modelos de serviço, regiões, peças básicas, IAM, responsabilidade compartilhada e custos.',
-    minutes: 16,
+    minutes: 20,
     groupIds: ['devops.conceitos-de-nuvem', 'dataEngineering.containers-ci-e-nuvem'],
     objectives: [
       'Classificar serviços como IaaS, PaaS, serverless ou SaaS',
@@ -63,7 +64,7 @@ export const lessons: LessonMeta[] = [
     title: 'Terraform e estado',
     summary:
       'Infraestrutura como código na prática: ler HCL, planejar, aplicar e destruir recursos, e cuidar do arquivo de estado.',
-    minutes: 16,
+    minutes: 20,
     groupIds: ['devops.terraform-e-estado'],
     objectives: [
       'Explicar o que é infraestrutura como código e o estilo declarativo',
@@ -80,7 +81,7 @@ export const lessons: LessonMeta[] = [
     title: 'Observabilidade e incidentes',
     summary:
       'Enxergar o sistema por dentro e reagir quando ele falha: logs, métricas, traces, SLOs, alertas úteis e relatos sem culpados.',
-    minutes: 16,
+    minutes: 30,
     groupIds: [
       'devops.observabilidade-e-incidentes',
       'backend.containers-e-observabilidade',

@@ -249,6 +249,10 @@ function App() {
         {
           type: 'playground',
           title: 'Relatório sob demanda',
+          hints: [
+            'O componente ainda não chegou quando o React tenta desenhá-lo. Alguém acima dele precisa dizer o que mostrar enquanto isso.',
+            '`<Suspense fallback={<p>Carregando relatório...</p>}>` fica em volta de `<Relatorio />`, dentro da condição.',
+          ],
           framework: 'react',
           task: 'Aqui o `import()` é simulado com uma espera de 0,8 segundo. Clique em **Abrir relatório** e veja o erro no console: um componente lazy precisa de um `Suspense` acima dele. Envolva o `<Relatorio />` num `Suspense` com um fallback que diga “Carregando relatório...”.',
           html: '<div id="root"></div>',
@@ -290,14 +294,14 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
 if (!abrir) return false;
 abrir.click();
 await esperar(60);
-return /carregando/i.test(texto(document.body)) && !document.querySelector('#relatorio');`),
+return /carregando/i.test(texto(document.querySelector('#root'))) && !document.querySelector('#relatorio');`),
             },
             {
               label: 'Depois de carregar, o relatório de vendas aparece',
               test: verificar(`const abrir = botao('Abrir relatório');
 if (abrir) abrir.click();
 await esperar(1300);
-return !!document.querySelector('#relatorio') && !/carregando/i.test(texto(document.body));`),
+return !!document.querySelector('#relatorio') && !/carregando/i.test(texto(document.querySelector('#root')));`),
             },
           ],
           solution: {
@@ -459,7 +463,7 @@ export function buscarProdutos() {
         },
         {
           type: 'text',
-          text: 'Para o carregamento, você já conhece o **Lighthouse** e as métricas da aula de desempenho e segurança. Para lentidão **depois** que a página abriu, como digitar e a tela engasgar, a ferramenta é o **Profiler** do React DevTools, uma extensão do navegador.',
+          text: 'Para o carregamento, use o **Lighthouse**, que já vem no Chrome e mede quanto o conteúdo principal demora a aparecer. Para lentidão **depois** que a página abriu, como digitar e a tela engasgar, a ferramenta é o **Profiler** do React DevTools, uma extensão do navegador.',
         },
         {
           type: 'steps',
@@ -531,6 +535,10 @@ export function buscarProdutos() {
         {
           type: 'playground',
           title: 'Contando renderizações',
+          hints: [
+            '`memo` pula a renderização quando as props são iguais às anteriores. Qual prop muda a cada letra digitada?',
+            'Uma função criada dentro do componente é outra função a cada renderização. `useCallback(fn, [])` devolve sempre a mesma.',
+          ],
           framework: 'react',
           task: 'Digite na anotação e veja no console: cada letra renderiza os cinco itens de novo, embora nada neles tenha mudado. Envolva `Item` em `memo`. Repare que ainda renderiza: a função `favoritar` nasce nova a cada vez. Estabilize-a com `useCallback`.',
           html: '<div id="root"></div>',
@@ -653,7 +661,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<Lista />);`,
         {
           type: 'reveal',
           question:
-            'Você eliminou dez renderizações por letra digitada. Esse app ficou perceptivelmente mais rápido?',
+            'Você eliminou cinco renderizações por letra digitada, uma por item. Esse app ficou perceptivelmente mais rápido?',
           answer:
             'Provavelmente não. Cinco itens simples renderizam em frações de milissegundo; ninguém nota a diferença. O exercício mostra o **mecanismo**. Na vida real, você só aplica `memo` quando o Profiler mostra um componente caro renderizando à toa, como uma tabela com centenas de linhas ou um gráfico.',
         },
@@ -661,7 +669,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<Lista />);`,
           type: 'callout',
           tone: 'warning',
           title: 'Erros comuns com memoização',
-          text: 'Espalhar `memo`, `useMemo` e `useCallback` em tudo “por garantia”: deixa o código mais difícil de ler e cada um tem seu próprio custo de comparação. Esquecer uma dependência no array: o valor guardado fica velho e aparece um bug estranho. E usar `memo` num filho mas passar um objeto ou função criado na hora, que anula o efeito.',
+          text: 'Espalhar `memo`, `useMemo` e `useCallback` em tudo “por garantia”: deixa o código mais difícil de ler e cada um tem seu próprio custo de comparação. Esquecer uma dependência no array: o valor guardado fica velho e aparece um bug estranho. E usar `memo` num filho mas passar um objeto ou função criado na hora, que anula o efeito. Em projetos novos, o **React Compiler** faz boa parte dessa memoização durante o build; entender o mecanismo continua valendo, porque você vai ler código escrito à mão e precisa saber o que o Profiler está mostrando.',
         },
         {
           type: 'quiz',

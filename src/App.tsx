@@ -17,6 +17,7 @@ const GuidesPage = lazy(() => import('./pages/GuidesPage'));
 const LessonPage = lazy(() => import('./pages/LessonPage'));
 const LessonsPage = lazy(() => import('./pages/LessonsPage'));
 const LessonCoursePage = lazy(() => import('./pages/LessonCoursePage'));
+const ProgressPage = lazy(() => import('./pages/ProgressPage'));
 const HorizontalRoadmapPage = lazy(() => import('./pages/HorizontalRoadmapPage'));
 
 const BlogPage = lazy(() => import('./pages/BlogPage'));
@@ -57,6 +58,7 @@ function App() {
           <Route path="/aulas" element={<LessonsPage />} />
           <Route path="/aulas/:trilha" element={<LessonCoursePage />} />
           <Route path="/aula/:lesson" element={<LessonPage />} />
+          <Route path="/progresso" element={<ProgressPage />} />
           <Route path="/blog/:title" element={<BlogPostPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route

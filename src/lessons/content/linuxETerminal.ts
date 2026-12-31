@@ -241,7 +241,7 @@ export const content: LessonContent = {
             {
               text: '`chmod 777 script.sh`, porque funciona e é mais rápido',
               feedback:
-                'Funciona, mas `777` deixa **qualquer** conta da máquina alterar o script. Alguém poderia trocar o conteúdo por um comando malicioso que você mesma executaria depois.',
+                'Funciona, mas `777` deixa **qualquer** conta da máquina alterar o script. Alguém poderia trocar o conteúdo por um comando malicioso que você executaria depois.',
             },
             {
               text: '`sudo ./script.sh`, porque o root ignora permissões',
@@ -366,6 +366,16 @@ export const content: LessonContent = {
             '# Só as linhas com WARN\n$ [[grep]] WARN app.log\n# Quantas são? (a saída do grep entra no contador de linhas)\n$ grep WARN app.log | [[wc -l]]\n# Criar avisos.txt com elas, substituindo o que houver\n$ grep WARN app.log [[>]] avisos.txt\n# Acrescentar os erros no final, sem apagar os avisos\n$ grep ERROR app.log [[>>]] avisos.txt',
           explanation:
             'Com `grep`, pipe e redirecionamento você responde a maioria das perguntas sobre um log: o que aconteceu, quantas vezes e quando.',
+        },
+        {
+          type: 'predict',
+          language: 'bash',
+          prompt:
+            'O arquivo `acesso.log` tem 5 linhas: três terminam em `200`, uma em `404` e uma em `500`. O que aparece?',
+          code: `grep -v " 200$" acesso.log | wc -l`,
+          answer: '2',
+          explanation:
+            '`grep -v` mostra o que **não** combina: sobram a linha do 404 e a do 500. O `|` entrega essas linhas ao `wc -l`, que conta 2.',
         },
       ],
     },

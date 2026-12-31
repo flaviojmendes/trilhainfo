@@ -151,8 +151,8 @@ export const content: GuideContent = {
   ],
   sources: [
     {
-      title: 'MDN: como os navegadores funcionam',
-      url: 'https://developer.mozilla.org/pt-BR/docs/Web/Performance/How_browsers_work',
+      title: 'MDN: como os navegadores funcionam (em inglês)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work',
     },
     {
       title: 'web.dev: caminho crítico de renderização',

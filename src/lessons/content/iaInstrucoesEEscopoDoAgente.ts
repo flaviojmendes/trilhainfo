@@ -21,7 +21,7 @@ export const content: LessonContent = {
           caption: 'O nome do arquivo muda conforme a ferramenta',
           head: ['Ferramenta', 'Onde ficam as instruções'],
           rows: [
-            ['Cursor', 'Regras em `.cursor/rules/`, e também lê `AGENTS.md`'],
+            ['Grok Build (antigo Cursor)', 'Regras em `.cursor/rules/`, e também lê `AGENTS.md`'],
             ['Claude Code', '`CLAUDE.md` na raiz do projeto'],
             ['Codex e várias outras', '`AGENTS.md` na raiz do projeto'],
           ],
@@ -307,7 +307,7 @@ Error: Failed to resolve import "currency-formatter-br" from "src/carrinho/Resum
             {
               text: 'Que era melhor ter aceitado, já que o pacote resolvia o problema',
               feedback:
-                'Cada dependência é código de terceiros para manter, atualizar e confiar. E nomes de pacote sugeridos por IA às vezes nem existem, ou são armadilhas, como você vai ver na próxima aula.',
+                'Cada dependência é código de terceiros para manter, atualizar e confiar. E nomes de pacote sugeridos por IA às vezes nem existem, ou são armadilhas, assunto da aula **Validar trabalho gerado por IA**.',
             },
           ],
         },
@@ -315,11 +315,11 @@ Error: Failed to resolve import "currency-formatter-br" from "src/carrinho/Resum
     },
   ],
   recap: [
-    'O arquivo de instruções (`AGENTS.md`, `CLAUDE.md` ou regras do Cursor) é lido no início de cada sessão e evita que o agente trabalhe às cegas.',
+    'O arquivo de instruções (`AGENTS.md`, `CLAUDE.md` ou regras do Grok Build) é lido no início de cada sessão e evita que o agente trabalhe às cegas.',
     'Boas instruções são curtas, concretas e verificáveis: comandos reais, organização, convenções, limites e definição de pronto.',
     'Configure permissões em três níveis: o que o agente faz sozinho, o que pergunta antes e o que nunca faz, como ler segredos ou fazer push na `main`.',
     'Cada tarefa tem objetivo, arquivos, limites e critério de pronto, e começa numa branch.',
-    'Ao final, confira `git status`, o diff e os testes você mesmo: passar nos testes não prova que o escopo foi respeitado.',
+    'Ao final, confira `git status`, o diff e os testes por conta própria: passar nos testes não prova que o escopo foi respeitado.',
   ],
   cards: [
     {
@@ -357,7 +357,7 @@ Error: Failed to resolve import "currency-formatter-br" from "src/carrinho/Resum
     title: 'Escreva as regras da casa e delegue uma tarefa',
     text: 'No repositório de laboratório da sua trilha, escreva o arquivo de instruções da ferramenta que você usa e delegue uma tarefa pequena ao agente. O objetivo é comprovar que as instruções foram seguidas, olhando o diff e o terminal.',
     steps: [
-      'Escreva um `AGENTS.md`, `CLAUDE.md` ou regra do Cursor com os comandos reais do projeto, a organização, os limites e a definição de pronto',
+      'Escreva um `AGENTS.md`, `CLAUDE.md` ou regra do Grok Build com os comandos reais do projeto, a organização, os limites e a definição de pronto',
       'Confira cada comando do arquivo rodando você mesmo no terminal',
       'Crie uma branch e peça uma tarefa com objetivo, arquivos permitidos, limites e critério de pronto',
       'Revise com `git status`, `git diff` e os testes, e verifique se o diff ficou dentro do escopo',
@@ -367,9 +367,12 @@ Error: Failed to resolve import "currency-formatter-br" from "src/carrinho/Resum
   sources: [
     {
       title: 'OpenAI: instruções de projeto com AGENTS.md (inglês)',
-      url: 'https://developers.openai.com/codex/guides/agents-md/',
+      url: 'https://learn.chatgpt.com/docs/agent-configuration/agents-md',
     },
-    { title: 'Cursor: regras do projeto (inglês)', url: 'https://cursor.com/docs/rules' },
+    {
+      title: 'Grok Build, antigo Cursor: regras do projeto (inglês)',
+      url: 'https://docs.grok.com/build/agents-window/rules',
+    },
     {
       title: 'Claude Code: boas práticas (inglês)',
       url: 'https://code.claude.com/docs/en/best-practices',

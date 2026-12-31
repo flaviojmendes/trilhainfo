@@ -10,7 +10,7 @@ export const content: LessonContent = {
         {
           type: 'analogy',
           title: 'O GPS que narra o caminho',
-          text: 'Um GPS que só dissesse “chegou” no final deixaria você nervoso o trajeto inteiro. O bom GPS avisa: “em 200 metros, vire à direita; trânsito à frente, recalculando”. Na entrevista técnica, você é o GPS: narrar o caminho deixa quem entrevista tranquilo, e permite que ela ajude quando você pegar a rua errada.',
+          text: 'Um GPS que só dissesse “chegou” no final deixaria qualquer pessoa aflita o trajeto inteiro. O bom GPS avisa: “em 200 metros, vire à direita; trânsito à frente, recalculando”. Na entrevista técnica, você é o GPS: narrar o caminho tranquiliza quem entrevista e permite que essa pessoa ajude quando você pegar a rua errada.',
         },
         {
           type: 'text',
@@ -111,6 +111,77 @@ export const content: LessonContent = {
         {
           type: 'trace',
           caption: 'Narrando um exemplo pequeno, passo a passo',
+          javascript: {
+            code: 'function primeiroRepetido(pedidos) {\n  const vistos = new Set();\n  for (const pedido of pedidos) {\n    if (vistos.has(pedido)) {\n      return pedido;\n    }\n    vistos.add(pedido);\n  }\n  return null;\n}\n\nconsole.log(primeiroRepetido([7, 2, 7]));',
+            steps: [
+              {
+                line: 12,
+                note: '“Vou testar com uma lista pequena, onde já sei a resposta: o 7 se repete.”',
+                memory: [['pedidos', '[7, 2, 7]']],
+              },
+              {
+                line: 2,
+                note: '“Preciso lembrar o que já vi. Um `Set` guarda valores sem repetição e responde rápido se um valor está lá.”',
+                memory: [
+                  ['pedidos', '[7, 2, 7]'],
+                  ['vistos', 'Set {}'],
+                ],
+              },
+              {
+                line: 3,
+                note: '“Primeiro pedido: 7.”',
+                memory: [
+                  ['pedidos', '[7, 2, 7]'],
+                  ['vistos', 'Set {}'],
+                  ['pedido', '7'],
+                ],
+              },
+              { line: 4, note: '“Já vi o 7? Ainda não.”' },
+              {
+                line: 7,
+                note: '“Então guardo o 7 como visto.”',
+                memory: [
+                  ['pedidos', '[7, 2, 7]'],
+                  ['vistos', 'Set { 7 }'],
+                  ['pedido', '7'],
+                ],
+              },
+              {
+                line: 3,
+                note: '“Próximo: 2.”',
+                memory: [
+                  ['pedidos', '[7, 2, 7]'],
+                  ['vistos', 'Set { 7 }'],
+                  ['pedido', '2'],
+                ],
+              },
+              {
+                line: 7,
+                note: '“Não tinha visto o 2. Guardo.”',
+                memory: [
+                  ['pedidos', '[7, 2, 7]'],
+                  ['vistos', 'Set { 7, 2 }'],
+                  ['pedido', '2'],
+                ],
+              },
+              {
+                line: 3,
+                note: '“Próximo: 7 de novo.”',
+                memory: [
+                  ['pedidos', '[7, 2, 7]'],
+                  ['vistos', 'Set { 7, 2 }'],
+                  ['pedido', '7'],
+                ],
+              },
+              { line: 4, note: '“Já vi o 7? Sim. Achei o primeiro repetido.”' },
+              { line: 5, note: '“Devolvo 7 e paro: não preciso olhar o resto da lista.”' },
+              {
+                line: 12,
+                note: '“Bateu com o que eu esperava. Agora testo a lista vazia e uma lista sem repetidos, que deve dar `null`.”',
+                output: '7',
+              },
+            ],
+          },
           code: `def primeiro_repetido(pedidos):
     vistos = set()
     for pedido in pedidos:
@@ -192,6 +263,71 @@ print(primeiro_repetido([7, 2, 7]))`,
         {
           type: 'python',
           title: 'Remova os duplicados e prove com testes',
+          javascript: {
+            task: 'A função abaixo ordena a lista antes de tirar os repetidos e perde a ordem de chegada. Corrija para manter a ordem da primeira aparição (a ideia de `vistos` do exemplo ajuda) e escreva pelo menos quatro casos em `casos`, incluindo a lista vazia, uma lista sem repetidos e uma com todos iguais.',
+            hints: [
+              'Um `Set` sabe responder "já vi?" sem mexer na lista. Uma lista nova guarda a ordem de chegada. Use os dois.',
+              'Para cada pedido: se `!vistos.has(pedido)`, anote nos dois. No fim, devolva a lista.',
+              'Cada caso é um par `[entrada, saída esperada]`: `[[], []],` cobre a lista vazia.',
+            ],
+            code: `function removerDuplicados(pedidos) {
+  const ordenados = [...pedidos].sort((a, b) => a - b);
+  return ordenados.filter((pedido, i) => pedido !== ordenados[i - 1]);
+}
+
+const casos = [
+  [[3, 1, 3, 2, 1], [3, 1, 2]],
+];
+
+for (const [entrada, esperado] of casos) {
+  const resultado = removerDuplicados(entrada);
+  const passou = JSON.stringify(resultado) === JSON.stringify(esperado);
+  console.log(passou ? 'ok' : 'FALHOU', entrada, '->', resultado, '| esperado:', esperado);
+}`,
+            solution: `function removerDuplicados(pedidos) {
+  const vistos = new Set();
+  const resultado = [];
+  for (const pedido of pedidos) {
+    if (!vistos.has(pedido)) {
+      vistos.add(pedido);
+      resultado.push(pedido);
+    }
+  }
+  return resultado;
+}
+
+const casos = [
+  [[3, 1, 3, 2, 1], [3, 1, 2]],
+  [[], []],
+  [[5, 6, 7], [5, 6, 7]],
+  [[4, 4, 4], [4]],
+];
+
+for (const [entrada, esperado] of casos) {
+  const resultado = removerDuplicados(entrada);
+  const passou = JSON.stringify(resultado) === JSON.stringify(esperado);
+  console.log(passou ? 'ok' : 'FALHOU', entrada, '->', resultado, '| esperado:', esperado);
+}`,
+            checks: [
+              {
+                label: 'Mantém a ordem da primeira aparição',
+                test: "return removerDuplicados([3, 1, 3, 2, 1]).join(', ') === '3, 1, 2' && removerDuplicados([9, 8, 9]).join(', ') === '9, 8';",
+              },
+              {
+                label: 'Há pelo menos quatro casos, incluindo a lista vazia',
+                test: 'return casos.length >= 4 && casos.some(([entrada]) => entrada.length === 0);',
+              },
+              {
+                label: 'Todos os casos passam',
+                test: 'return casos.every(([entrada, esperado]) => JSON.stringify(removerDuplicados(entrada)) === JSON.stringify(esperado));',
+              },
+            ],
+          },
+          hints: [
+            'Um `set` sabe responder "já vi?", mas não guarda ordem. Uma lista guarda. Use os dois.',
+            'Para cada pedido: se não está em `vistos`, anote nos dois. No fim, devolva a lista.',
+            'Cada caso é um par (entrada, saída esperada): `([], []),` cobre a lista vazia.',
+          ],
           task: 'A função abaixo usa `set` e perde a ordem de chegada. Corrija para manter a ordem da primeira aparição (a ideia de `vistos` do exemplo ajuda) e escreva pelo menos quatro casos em `casos`, incluindo a lista vazia, uma lista sem repetidos e uma com todos iguais.',
           code: `def remover_duplicados(pedidos):
     return list(set(pedidos))
@@ -357,7 +493,7 @@ for entrada, esperado in casos:
               text: '“Não estudei isso a fundo. Imagino que uma atualização possa sobrescrever a outra. Eu pesquisaria como o banco trata isso, talvez com transações ou travas.”',
               correct: true,
               feedback:
-                'Isso. Você foi honesta, raciocinou a partir do que sabe e disse onde buscaria. Ninguém espera que uma pessoa júnior conheça tudo; espera que ela saiba avançar.',
+                'Isso. Você disse a verdade, raciocinou a partir do que sabe e disse onde buscaria. Ninguém espera que uma pessoa júnior conheça tudo; espera que ela saiba avançar.',
             },
             {
               text: '“Isso nunca acontece na prática.”',
@@ -426,7 +562,7 @@ for entrada, esperado in casos:
     'Perguntas de esclarecimento e premissas declaradas evitam resolver o problema errado.',
     'Resolva um exemplo pequeno à mão, depois escreva a solução simples e teste vazio, repetição e limites.',
     'Para perguntas comportamentais, use STAR: situação, tarefa, ação em primeira pessoa e resultado.',
-    'Diante do “não sei”, seja honesta, raciocine a partir do que sabe e diga como descobriria.',
+    'Diante do “não sei”, diga a verdade, raciocine a partir do que sabe e diga como descobriria.',
   ],
   cards: [
     {

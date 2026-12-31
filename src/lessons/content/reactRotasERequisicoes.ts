@@ -273,6 +273,11 @@ function Pedido() {
         {
           type: 'playground',
           title: 'Catálogo com rotas',
+          hints: [
+            'Roteador é uma decisão: dado o caminho, qual tela? Trate o caso conhecido, depois o detalhe, e deixe o "não encontrada" para o fim.',
+            'O id que sai do `match` é texto. Converta com `Number(achou[1])` antes de comparar.',
+            'Dentro de `DetalheProduto`, `find` pode não achar nada. Nesse caso, devolva a tela de não encontrada.',
+          ],
           framework: 'react',
           task: 'Complete o roteador. Para caminhos como `/produtos/2`, mostre `DetalheProduto` com um `<h1>` com o nome, o preço e um `Link` **Voltar** para `/`. Para qualquer outro caminho, inclusive um id que não existe, mostre **Página não encontrada**. Dica: `caminho.match(/^\\/produtos\\/(\\d+)$/)` devolve o id na posição 1.',
           html: '<div id="root"></div>',
@@ -515,6 +520,11 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
         {
           type: 'playground',
           title: 'Pedidos por cliente',
+          hints: [
+            'Liste os estados possíveis da tela: carregando, erro, vazia e com dados. Só um aparece por vez.',
+            'No começo do efeito, ligue `carregando` e limpe `erro`. Senão o erro do cliente anterior continua na tela.',
+            '`.catch` trata a falha e `.finally` desliga o carregando nos dois casos.',
+          ],
           framework: 'react',
           task: 'Crie os estados `carregando` e `erro`. No efeito, ligue o carregando antes de buscar, trate a falha com `.catch` e desligue o carregando no `.finally`. Na tela, mostre **Carregando...** durante a busca; o erro num elemento com `role="alert"`, sem a lista; e **Nenhum pedido ainda.** quando a lista vier vazia.',
           html: '<div id="root"></div>',
@@ -735,6 +745,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(<Pedidos />);`,
         {
           type: 'playground',
           title: 'Ignorar a resposta atrasada',
+          hints: [
+            'As duas respostas chegam. A mais lenta chega por último e escreve por cima. Como avisar que ela não interessa mais?',
+            'Cada execução do efeito tem a sua própria variável `ignorar`. A limpeza roda antes da próxima execução e muda a da anterior.',
+          ],
           framework: 'react',
           task: 'Clique em **Ana** e logo depois em **Bruno**: a tela termina mostrando Ana. Dentro do efeito, crie `let ignorar = false`, só chame `setPerfil` se `ignorar` for falso e devolva uma limpeza que faz `ignorar = true`.',
           html: '<div id="root"></div>',
@@ -1036,8 +1050,8 @@ const { data: dados, isPending: carregando, error: erro } = useQuery({
       url: 'https://react.dev/learn/synchronizing-with-effects#fetching-data',
     },
     {
-      title: 'MDN: AbortController',
-      url: 'https://developer.mozilla.org/pt-BR/docs/Web/API/AbortController',
+      title: 'MDN: AbortController (em inglês)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/API/AbortController',
     },
     {
       title: 'TanStack Query: visão geral',

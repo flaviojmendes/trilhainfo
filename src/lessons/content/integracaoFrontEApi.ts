@@ -549,6 +549,11 @@ dist/assets/index-Dk3pL9aZ.js   146.80 kB │ gzip: 47.21 kB
         {
           type: 'playground',
           title: 'Um cadastro que não perde nada',
+          hints: [
+            'Divida em três momentos: antes da resposta, quando dá certo e quando falha. Escreva o que a tela mostra em cada um.',
+            'Antes do `await`, ponha na lista uma despesa provisória com um id temporário. É por esse id que você vai trocá-la ou tirá-la.',
+            'No sucesso, `map` troca a provisória pela que a API devolveu. Na falha, `filter` tira a provisória. O `finally` reativa o botão.',
+          ],
           framework: 'react',
           height: 320,
           task: 'A tela usa uma API falsa que se comporta como a de verdade: demora um pouco e recusa valores menores ou iguais a zero. Mantenha os campos `#descricao`, `#valor` e o botão, e faça a tela: desativar o botão enquanto salva, mostrar a despesa na lista na hora (otimista), e, se a API recusar, tirar a despesa da lista, mostrar a mensagem num elemento com `role="alert"` e manter o que foi digitado. Teste com o valor `-5`.',
@@ -845,7 +850,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
   ],
   mission: {
     title: 'Ligue o formulário de despesas à sua API',
-    text: 'Conecte o front React à API Node da aula anterior e faça o cadastro aguentar as falhas do mundo real.',
+    text: 'Conecte o front React à API de despesas que você fez em Node e faça o cadastro aguentar as falhas do mundo real.',
     steps: [
       'Configure o proxy `/api` no Vite e a variável `VITE_API_URL` em `.env.development` e `.env.production`',
       'Faça o formulário enviar um POST com JSON e mostrar a despesa criada na lista',

@@ -273,6 +273,11 @@ def test_devolve_o_pedido_da_pessoa_logada():
         {
           type: 'python',
           title: 'Escreva um teste que pegue APIs quebradas',
+          hints: [
+            'Veja no placar qual API quebrada ainda passa e pergunte: que linha a derrubaria?',
+            'Uma verificação por promessa do contrato: cabeçalho, presença de `total`, tipo de `total` e o pedido que não existe.',
+            "`isinstance(corpo['total'], (int, float))` pega o número que virou texto. Para o último caso, `api(999)['status'] == 404`.",
+          ],
           task: 'A API falsa devolve dicionários parecidos com respostas HTTP. Complete `testar(api)` com `assert` até ele **passar** com a API correta e **falhar** com cada uma das quatro versões com defeito. Confira também o pedido `999`, que deve voltar `404`. Rode e leia o placar no final.',
           code: `# Uma API falsa: devolve um dicionário no formato de uma resposta HTTP
 def api_correta(pedido_id):
@@ -457,6 +462,10 @@ for defeito in [api_sem_total, api_total_texto, api_html, api_erro_disfarcado]:
         {
           type: 'python',
           title: 'Teste quem pode ver o pedido',
+          hints: [
+            "São duas chamadas diferentes: uma sem token e outra com `'token-bruno'`.",
+            "Status certo não garante corpo certo. Depois do 403, verifique que `'total'` e `'cliente'` não estão no `body`.",
+          ],
           task: 'Complete `testar_acesso(api)`: sem token a resposta deve ser `401`; com o token do Bruno, o pedido da Ana deve voltar `403` **e sem nenhum dado do pedido** no corpo. O teste precisa passar com a API correta e pegar as três versões com defeito.',
           code: `CONTAS = {'token-ana': 'Ana', 'token-bruno': 'Bruno'}
 PEDIDOS = {1: {'id': 1, 'cliente': 'Ana', 'total': 59.9}}

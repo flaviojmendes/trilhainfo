@@ -46,7 +46,7 @@ export const content: GuideContent = {
           type: 'code',
           language: 'yaml',
           caption: '.github/workflows/ci.yml',
-          code: 'name: CI\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\njobs:\n  verificar:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm          # reaproveita downloads\n\n      - run: npm ci          # instala exatamente o lockfile\n      - run: npm run lint\n      - run: npx tsc --noEmit\n      - run: npm test -- --run\n      - run: npm run build',
+          code: 'name: CI\n\non:\n  pull_request:\n  push:\n    branches: [main]\n\njobs:\n  verificar:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n\n      - uses: actions/setup-node@v7\n        with:\n          node-version: 26\n          cache: npm          # reaproveita downloads\n\n      - run: npm ci          # instala exatamente o lockfile\n      - run: npm run lint\n      - run: npx tsc --noEmit\n      - run: npm test -- --run\n      - run: npm run build',
         },
         {
           type: 'list',

@@ -178,6 +178,10 @@ describe('formatarPreco', () => {
         {
           type: 'playground',
           title: 'Faça os testes passarem',
+          hints: [
+            'Leia uma linha com `✗` por vez: ela já diz o que era esperado e o que a função devolveu.',
+            '`toFixed(2)` devolve um texto com ponto, como `10.50`. Falta trocar o ponto pela vírgula e pôr `R$ ` na frente.',
+          ],
           task: 'Rode e leia o console: cada `✗` diz o que era esperado e o que veio. Conserte **só** a função `formatarPreco` até todos os testes mostrarem `✓`. Dica: `toFixed(2)` fixa duas casas e `replace` troca o ponto pela vírgula.',
           js: `// Mini executor de testes (não precisa mexer aqui)
 function teste(nome, fn) {
@@ -519,10 +523,10 @@ jobs:
   testes:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
       - run: npm ci
       - run: npx vitest run

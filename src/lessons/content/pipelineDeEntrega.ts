@@ -84,7 +84,7 @@ export const content: LessonContent = {
               note: 'Só o `main` gera versões que podem ir ao ar. Pull requests rodam a CI, mas não chegam aqui.',
             },
             {
-              text: '\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: docker build -t loja:${{ github.sha }} .\n',
+              text: '\n\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - run: docker build -t loja:${{ github.sha }} .\n',
             },
             {
               text: '      - run: docker push registro.exemplo.com/loja:${{ github.sha }}',
@@ -176,7 +176,7 @@ export const content: LessonContent = {
               goal: 'Construa a imagem com o nome `loja` e a versão `1.4.0`.',
               command: ['docker build -t loja:1.4.0 .'],
               output:
-                '[+] Building 18.3s (10/10) FINISHED\n => [1/5] FROM docker.io/library/node:22-alpine\n => [5/5] RUN npm run build\n => exporting to image\n => => naming to docker.io/library/loja:1.4.0',
+                '[+] Building 18.3s (10/10) FINISHED\n => [1/5] FROM docker.io/library/node:26-alpine\n => [5/5] RUN npm run build\n => exporting to image\n => => naming to docker.io/library/loja:1.4.0',
               hint: 'Você viu na aula de Docker: `docker build -t nome:versao .`',
             },
             {
@@ -406,6 +406,18 @@ export const content: LessonContent = {
                 'Rollback volta uma versão para todos. Não existe “voltar só para algumas cidades”; para isso servem as flags.',
             },
           ],
+        },
+        {
+          type: 'explain',
+          prompt:
+            'A versão nova está no ar há dez minutos e os erros triplicaram. Escreva a mensagem que você mandaria para o time.',
+          points: [
+            'Diz o que está acontecendo, com número',
+            'Diz a decisão: voltar a versão agora, investigar depois',
+            'Diz quando vem a próxima notícia',
+          ],
+          model:
+            'Os erros foram de 1% para 3% depois da versão das 14h. Estou voltando para a anterior agora, leva uns 3 minutos. A causa a gente investiga com o site estável. Aviso às 14h20 se normalizou.',
         },
       ],
     },

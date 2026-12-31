@@ -199,7 +199,7 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'O **Playwright** é uma ferramenta gratuita da Microsoft para escrever esses testes em TypeScript, JavaScript, Python, Java ou C#. Ele controla Chromium, Firefox e WebKit (o motor do Safari). Você já viu um gostinho dele na aula de testes de interface e usou o `request` dele nos testes de API.',
+          text: 'O **Playwright** é uma ferramenta gratuita da Microsoft para escrever esses testes em TypeScript, JavaScript, Python, Java ou C#. Ele controla Chromium, Firefox e WebKit (o motor do Safari). Ele também faz requisições direto à API, sem abrir tela, com o `request`.',
         },
         {
           type: 'flow',
@@ -373,7 +373,8 @@ export const content: LessonContent = {
         },
         {
           type: 'table',
-          caption: 'A ordem de preferência recomendada pela documentação do Playwright',
+          caption:
+            'Uma boa ordem para tentar: primeiro o que a pessoa vê na tela, por último o que só o código conhece',
           head: ['Localizador', 'Acha pelo', 'Exemplo'],
           rows: [
             [
@@ -460,6 +461,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Conserte um teste E2E instável',
+          hints: [
+            "Troque uma linha por vez. Primeiro o campo, com `page.getByLabel('CEP')`; depois o botão, pelo papel e pelo nome.",
+            'Apague a espera fixa. `await expect(...).toHaveText(...)` já tenta de novo até o texto chegar.',
+            'O segundo teste tem a mesma forma, com um CEP curto e a mensagem de erro que a página mostra. Leia o código do site para copiar o texto exato.',
+          ],
           task: 'A página da padaria é o site; o código abaixo traz um mini Playwright e dois testes. O primeiro usa classe CSS e uma espera fixa de 300 ms, mas o servidor leva 700 ms: ele falha. Reescreva-o com `getByLabel`, `getByRole` e `expect(...).toHaveText(...)`, e escreva o segundo teste. Não apague as linhas que começam com `// =====`. Leia o console: `✓` passou, `✗` falhou.',
           html,
           css,
@@ -578,7 +584,7 @@ test('vê o histórico de pedidos', async ({ paginaLogada }) => {
         },
         {
           type: 'text',
-          text: 'Tudo antes de `use(page)` é preparação; tudo depois é limpeza, que roda mesmo se o teste falhar. Criar dados pela API, como você viu na aula de testes de API, é bem mais rápido que clicar em telas de cadastro.',
+          text: 'Tudo antes de `use(page)` é preparação; tudo depois é limpeza, que roda mesmo se o teste falhar. Criar dados pela API é bem mais rápido que clicar em telas de cadastro.',
         },
         {
           type: 'quiz',

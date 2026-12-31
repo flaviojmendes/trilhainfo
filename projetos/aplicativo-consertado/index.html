@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Conta da casa</title>
+    <link rel="stylesheet" href="estilo.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Conta da casa</h1>
+
+      <form id="novo">
+        <label>Quem pagou <input name="pessoa" required /></label>
+        <label>O quê <input name="descricao" required /></label>
+        <label>Valor <input name="valor" inputmode="decimal" required /></label>
+        <label>Dia <input name="data" type="date" required /></label>
+        <button>Anotar</button>
+        <p id="aviso" role="alert"></p>
+      </form>
+
+      <p>
+        <label>Mês <input id="mes" type="month" /></label>
+        <button id="ordem" type="button">Ver maiores gastos</button>
+      </p>
+
+      <table>
+        <caption>
+          Gastos
+        </caption>
+        <thead>
+          <tr>
+            <th>Dia</th>
+            <th>Quem</th>
+            <th>O quê</th>
+            <th>Valor</th>
+            <th>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="gastos"></tbody>
+      </table>
+
+      <h2>Por pessoa</h2>
+      <ul id="resumo"></ul>
+    </main>
+    <script type="module" src="pagina.js"></script>
+  </body>
+</html>

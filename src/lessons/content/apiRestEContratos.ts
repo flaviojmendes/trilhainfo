@@ -363,6 +363,68 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Implemente a paginação',
+          javascript: {
+            task: 'A função `listar` recebe a página (começando em 1) e quantos itens por página. Hoje ela sempre devolve os 10 primeiros. Calcule `inicio` e `fim` a partir de `pagina` e `porPagina`, e limite `porPagina` a no máximo 50 antes do cálculo. Dica: a página 2 com 10 por página começa no índice 10.',
+            hints: [
+              'Monte a tabela no papel: página 1 começa em 0, página 2 em 10, página 3 em 20. Que conta leva da página ao início?',
+              '`inicio = (pagina - 1) * limite` e `fim = inicio + limite`. O `slice` não dá erro além do fim.',
+              'Limite antes de calcular: `const limite = Math.min(porPagina, 50)`. Devolva `limite` em `porPagina`.',
+            ],
+            code: `const despesas = Array.from({ length: 23 }, (_, i) => ({ id: i + 1, descricao: \`Despesa \${i + 1}\` }));
+
+function listar(pagina = 1, porPagina = 10) {
+  const inicio = 0;
+  const fim = 10;
+  return {
+    itens: despesas.slice(inicio, fim),
+    pagina,
+    porPagina,
+    total: despesas.length,
+  };
+}
+
+const resposta = listar(3, 10);
+console.log(resposta.itens.map((d) => d.id));`,
+            solution: `const despesas = Array.from({ length: 23 }, (_, i) => ({ id: i + 1, descricao: \`Despesa \${i + 1}\` }));
+
+function listar(pagina = 1, porPagina = 10) {
+  const limite = Math.min(porPagina, 50);
+  const inicio = (pagina - 1) * limite;
+  const fim = inicio + limite;
+  return {
+    itens: despesas.slice(inicio, fim),
+    pagina,
+    porPagina: limite,
+    total: despesas.length,
+  };
+}
+
+const resposta = listar(3, 10);
+console.log(resposta.itens.map((d) => d.id));`,
+            checks: [
+              {
+                label: 'A página 2 começa na despesa 11',
+                test: 'return listar(2, 10).itens[0].id === 11;',
+              },
+              {
+                label: 'A última página traz só as 3 que sobraram',
+                test: "return listar(3, 10).itens.map((d) => d.id).join(', ') === '21, 22, 23';",
+              },
+              {
+                label: 'Uma página além do fim volta vazia, sem erro',
+                test: 'return listar(9, 10).itens.length === 0;',
+              },
+              {
+                label: 'Ninguém consegue pedir mais de 50 por página',
+                test: 'return listar(1, 1000).porPagina === 50;',
+              },
+            ],
+          },
+          hints: [
+            'Monte a tabela no papel: página 1 começa em 0, página 2 em 10, página 3 em 20. Que conta leva da página ao início?',
+            '`inicio = (pagina - 1) * por_pagina` e `fim = inicio + por_pagina`. O fatiamento `lista[inicio:fim]` não dá erro além do fim.',
+            'Limite antes de calcular: `por_pagina = min(por_pagina, 50)`.',
+          ],
           task: 'A função `listar` recebe a página (começando em 1) e quantos itens por página. Hoje ela sempre devolve os 10 primeiros. Calcule `inicio` e `fim` a partir de `pagina` e `por_pagina`, e limite `por_pagina` a no máximo 50 antes do cálculo. Dica: a página 2 com 10 por página começa no índice 10.',
           code: "despesas = [{'id': n, 'descricao': f'Despesa {n}'} for n in range(1, 24)]  # 23 despesas\n\n\ndef listar(pagina=1, por_pagina=10):\n    inicio = 0\n    fim = 10\n    return {\n        'itens': despesas[inicio:fim],\n        'pagina': pagina,\n        'por_pagina': por_pagina,\n        'total': len(despesas),\n    }\n\n\nresposta = listar(pagina=3, por_pagina=10)\nprint([d['id'] for d in resposta['itens']])",
           solution:
@@ -419,6 +481,93 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Escreva a validação da rota POST /despesas',
+          javascript: {
+            task: 'A função `criarDespesa` recebe a requisição como um objeto e devolve a resposta como outro objeto, como um framework faria. Hoje ela aceita qualquer coisa. Adicione à lista `erros` um item `{ campo: ..., mensagem: ... }` quando: a `descricao` não for um texto com algo além de espaços; o `valor` não for um número maior que zero; a `categoria` não estiver em `CATEGORIAS`. Com qualquer erro, a função já devolve 400 e não salva nada.',
+            hints: [
+              'Escreva um `if` por campo, sem `else`: assim a resposta traz todos os erros de uma vez.',
+              "Cheque o tipo antes do conteúdo. `typeof descricao !== 'string'` evita que `.trim()` quebre quando vier um número ou nada.",
+              'No valor, `Number.isFinite(valor)` recusa `"25"`, `NaN` e a ausência do campo. Falta só recusar zero e negativos.',
+            ],
+            code: `const CATEGORIAS = ['mercado', 'transporte', 'moradia', 'lazer', 'saude'];
+const despesas = [];
+
+function criarDespesa(requisicao) {
+  const { descricao, valor, categoria } = requisicao.corpo || {};
+  const erros = [];
+
+  // Escreva as validações aqui
+
+  if (erros.length > 0) {
+    return { status: 400, corpo: { erro: 'validacao', detalhes: erros } };
+  }
+
+  const despesa = { id: despesas.length + 1, descricao, valor, categoria };
+  despesas.push(despesa);
+  return { status: 201, corpo: despesa };
+}
+
+console.log(criarDespesa({ corpo: { descricao: 'Feira', valor: 52.3, categoria: 'mercado' } }));
+console.log(criarDespesa({ corpo: { descricao: '', valor: -5, categoria: 'viagem' } }));`,
+            solution: `const CATEGORIAS = ['mercado', 'transporte', 'moradia', 'lazer', 'saude'];
+const despesas = [];
+
+function criarDespesa(requisicao) {
+  const { descricao, valor, categoria } = requisicao.corpo || {};
+  const erros = [];
+
+  if (typeof descricao !== 'string' || descricao.trim() === '') {
+    erros.push({ campo: 'descricao', mensagem: 'Escreva uma descrição.' });
+  }
+  if (!Number.isFinite(valor) || valor <= 0) {
+    erros.push({ campo: 'valor', mensagem: 'Deve ser um número maior que zero.' });
+  }
+  if (!CATEGORIAS.includes(categoria)) {
+    erros.push({ campo: 'categoria', mensagem: 'Categoria desconhecida.' });
+  }
+
+  if (erros.length > 0) {
+    return { status: 400, corpo: { erro: 'validacao', detalhes: erros } };
+  }
+
+  const despesa = { id: despesas.length + 1, descricao, valor, categoria };
+  despesas.push(despesa);
+  return { status: 201, corpo: despesa };
+}
+
+console.log(criarDespesa({ corpo: { descricao: 'Feira', valor: 52.3, categoria: 'mercado' } }));
+console.log(criarDespesa({ corpo: { descricao: '', valor: -5, categoria: 'viagem' } }));`,
+            checks: [
+              {
+                label: 'Uma despesa correta é criada com 201',
+                test: "return criarDespesa({ corpo: { descricao: 'Ônibus', valor: 4.4, categoria: 'transporte' } }).status === 201;",
+              },
+              {
+                label: 'Valor negativo devolve 400 apontando o campo valor',
+                test: "const r = criarDespesa({ corpo: { descricao: 'Aluguel', valor: -10, categoria: 'moradia' } }); return r.status === 400 && r.corpo.detalhes.some((e) => e.campo === 'valor');",
+              },
+              {
+                label: 'Valor em texto, como "25", também é recusado',
+                test: "return criarDespesa({ corpo: { descricao: 'Cinema', valor: '25', categoria: 'lazer' } }).status === 400;",
+              },
+              {
+                label: 'Descrição só com espaços é recusada',
+                test: "return criarDespesa({ corpo: { descricao: '   ', valor: 10, categoria: 'lazer' } }).status === 400;",
+              },
+              {
+                label: 'Categoria fora da lista é recusada',
+                test: "return criarDespesa({ corpo: { descricao: 'Hotel', valor: 300, categoria: 'viagem' } }).status === 400;",
+              },
+              {
+                label: 'Uma requisição sem corpo não salva nada',
+                test: 'const antes = despesas.length; return criarDespesa({}).status === 400 && despesas.length === antes;',
+              },
+            ],
+          },
+          hints: [
+            'Escreva um `if` por campo, sem `else`: assim a resposta traz todos os erros de uma vez.',
+            'Cheque o tipo antes do conteúdo. `isinstance(descricao, str)` evita que `.strip()` quebre quando vier um número ou nada.',
+            'No valor, `isinstance(valor, (int, float))` recusa `"25"`. Em Python, `True` também conta como número, então recuse `bool` à parte.',
+          ],
           task: 'A função `criar_despesa` recebe a requisição como um dicionário e devolve a resposta como outro dicionário, como um framework faria. Hoje ela aceita qualquer coisa. Adicione à lista `erros` um item `{"campo": ..., "mensagem": ...}` quando: a `descricao` não for um texto com algo além de espaços; o `valor` não for um número (`int` ou `float`) maior que zero; a `categoria` não estiver em `CATEGORIAS`. Com qualquer erro, a função já devolve 400 e não salva nada.',
           code: "CATEGORIAS = {'mercado', 'transporte', 'moradia', 'lazer', 'saude'}\ndespesas = []\n\n\ndef criar_despesa(requisicao):\n    corpo = requisicao.get('corpo') or {}\n    descricao = corpo.get('descricao')\n    valor = corpo.get('valor')\n    categoria = corpo.get('categoria')\n    erros = []\n\n    # Escreva as validações aqui\n\n    if erros:\n        return {'status': 400, 'corpo': {'erro': 'validacao', 'detalhes': erros}}\n\n    despesa = {\n        'id': len(despesas) + 1,\n        'descricao': descricao,\n        'valor': valor,\n        'categoria': categoria,\n    }\n    despesas.append(despesa)\n    return {'status': 201, 'corpo': despesa}\n\n\nprint(criar_despesa({'corpo': {'descricao': 'Feira', 'valor': 52.3, 'categoria': 'mercado'}}))\nprint(criar_despesa({'corpo': {'descricao': '', 'valor': -5, 'categoria': 'viagem'}}))",
           solution:

@@ -4,7 +4,7 @@
 
 A **Trilha Info** é uma plataforma open source para aprender tecnologia com conteúdo gratuito, em português e organizado em percursos práticos. Criada em junho de 2022, reúne trilhas de carreira, aulas próprias e interativas, guias rápidos e projetos para o portfólio.
 
-O catálogo atual tem **8 trilhas, 8 cursos, 76 aulas e 34 guias**. Você pode começar sem cadastro e continuar de onde parou, com o progresso salvo no navegador.
+O catálogo atual tem **9 trilhas, 9 cursos, 84 aulas e 34 guias**. Você pode começar sem cadastro e continuar de onde parou, com o progresso salvo no navegador.
 
 ![Página inicial da Trilha Info, com a interface atual e as trilhas de aprendizado](public/preview.png)
 
@@ -14,8 +14,9 @@ _Captura da versão local em 19 de outubro de 2026._
 
 - **Um percurso por carreira:** fundamentos, práticas verificáveis e trechos que terminam em projetos com critérios de conclusão. Aprofundamentos opcionais aparecem separados do percurso essencial.
 - **Três formas de estudar:** Mapa, Estudar e Lista usam o mesmo catálogo e compartilham o progresso. Há busca por assunto, indicação do próximo passo e profundidade essencial, completa ou aprofundada por tópico.
-- **Aulas interativas em todas as trilhas:** explicações, diagramas, execução passo a passo, perguntas com feedback, ordenação, classificação e exercícios de completar código.
+- **Aulas interativas em todas as trilhas:** explicações, diagramas, execução passo a passo, perguntas com feedback, ordenação, classificação e exercícios de completar código, prever a saída, consertar defeitos e revisar mudanças. Exercícios de código têm dicas em etapas e solução para comparar.
 - **Laboratórios no navegador:** HTML, CSS, JavaScript e React com preview; consultas SQLite; Python com Pyodide; e um terminal guiado com comandos e saídas simulados. Os ambientes React e Python carregam dependências externas sob demanda.
+- **Ritmo de estudo:** a página inicial mostra a sessão de hoje, onde você parou, a meta da semana e o que você já consegue fazer, com base no que foi praticado.
 - **Revisão espaçada:** cartões de revisão entram no seu baralho ao concluir as aulas. Aulas compartilhadas entre cursos aproveitam o mesmo progresso.
 - **Guias rápidos:** 34 referências com exemplos e diagramas sobre web, APIs, segurança, dados, testes, operação, carreira e colaboração.
 - **IA ao longo do aprendizado:** tutoria, prompting, depuração, programação em parceria e tarefas pequenas para agentes, com prompts adaptáveis e verificação do resultado.
@@ -29,18 +30,19 @@ O progresso de estudo, as preferências, os planos e as revisões ficam em `loca
 
 O currículo foi revisado em outubro de 2026, com materiais em português na base e indicação de idioma nas referências especializadas.
 
-| Trilha                                                           | Percurso                                                                                 |
-| ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [Frontend](https://trilha.info/roadmap/frontend)                 | Web, HTML, CSS, acessibilidade, JavaScript, TypeScript, interfaces, testes e publicação. |
-| [Backend](https://trilha.info/roadmap/backend)                   | HTTP, programação, SQL, APIs, autenticação, testes e operação.                           |
-| [Fullstack](https://trilha.info/roadmap/fullstack)               | Interface, servidor e banco integrados em um produto, com segurança e entrega.           |
-| [Testes / QA](https://trilha.info/roadmap/test)                  | Riscos, exploração, relato de bugs, API, SQL, automação e CI.                            |
-| [DevOps](https://trilha.info/roadmap/devops)                     | Linux, redes, scripts, containers, CI/CD, infraestrutura e observabilidade.              |
-| [Engenharia de Dados](https://trilha.info/roadmap/data-engineer) | Python, SQL, modelagem, pipelines, transformação, orquestração e governança.             |
-| [React](https://trilha.info/roadmap/react)                       | Especialização com componentes, estado, Effects, rotas, dados, testes e desempenho.      |
-| [Entrevistas](https://trilha.info/roadmap/entrevistas)           | Apresentação de projetos, código, depuração, algoritmos e simulações por carreira.       |
+| Trilha                                                            | Percurso                                                                                                               |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| [Primeira vaga em dev](https://trilha.info/roadmap/primeira-vaga) | Do zero ao processo seletivo: JavaScript, consertar código, aplicação completa, revisão de código de IA e entrevistas. |
+| [Frontend](https://trilha.info/roadmap/frontend)                  | Web, HTML, CSS, acessibilidade, JavaScript, TypeScript, interfaces, testes e publicação.                               |
+| [Backend](https://trilha.info/roadmap/backend)                    | HTTP, programação, SQL, APIs, autenticação, testes e operação.                                                         |
+| [Fullstack](https://trilha.info/roadmap/fullstack)                | Interface, servidor e banco integrados em um produto, com segurança e entrega.                                         |
+| [Testes / QA](https://trilha.info/roadmap/test)                   | Riscos, exploração, relato de bugs, API, SQL, automação e CI.                                                          |
+| [DevOps](https://trilha.info/roadmap/devops)                      | Linux, redes, scripts, containers, CI/CD, infraestrutura e observabilidade.                                            |
+| [Engenharia de Dados](https://trilha.info/roadmap/data-engineer)  | Python, SQL, modelagem, pipelines, transformação, orquestração e governança.                                           |
+| [React](https://trilha.info/roadmap/react)                        | Especialização com componentes, estado, Effects, rotas, dados, testes e desempenho.                                    |
+| [Entrevistas](https://trilha.info/roadmap/entrevistas)            | Apresentação de projetos, código, depuração, algoritmos e simulações por carreira.                                     |
 
-Para começar, escolha uma [trilha](https://trilha.info/#trilhas), abra os [cursos e aulas](https://trilha.info/aulas) ou consulte os [guias](https://trilha.info/guias). Os projetos e exercícios acompanham o conteúdo; concluir uma referência e demonstrar uma prática são registros distintos.
+Quem está começando do zero deve seguir **Primeira vaga em dev**; as outras são especializações. Para começar, escolha uma [trilha](https://trilha.info/#trilhas), abra os [cursos e aulas](https://trilha.info/aulas) ou consulte os [guias](https://trilha.info/guias). Os projetos e exercícios acompanham o conteúdo; concluir uma referência e demonstrar uma prática são registros distintos.
 
 ## Executar localmente
 
@@ -97,7 +99,7 @@ Abra [localhost](http://localhost). Esse container executa o servidor de desenvo
 | Comando           | O que faz                                                                |
 | ----------------- | ------------------------------------------------------------------------ |
 | `yarn dev`        | Inicia o Vite com os catálogos e endpoints locais.                       |
-| `yarn check`      | Verifica os tipos do frontend, scripts e servidor.                       |
+| `yarn run check`  | Verifica os tipos do frontend, scripts e servidor.                       |
 | `yarn test`       | Executa o Vitest em modo de observação.                                  |
 | `yarn test:run`   | Executa a suíte uma vez.                                                 |
 | `yarn coverage`   | Gera a cobertura de testes.                                              |
@@ -109,7 +111,7 @@ Abra [localhost](http://localhost). Esse container executa o servidor de desenvo
 Antes de enviar uma alteração, execute:
 
 ```sh
-yarn check
+yarn run check
 yarn test:run
 yarn build
 ```
@@ -134,6 +136,7 @@ api/                     Entradas das funções para a Vercel
 server/                  Integração com GitHub e processamento de sugestões
 scripts/                 Plugins do Vite e geração de artefatos
 docs/                    Decisões editoriais e documentação técnica
+projetos/                Pontos de partida dos projetos da trilha Primeira vaga em dev
 public/                  Imagens, ícones e conteúdo estático
 ```
 
@@ -183,6 +186,7 @@ UPDATE_COURSES=1 yarn test:run src/lessons/courses.test.ts
 Documentação de apoio:
 
 - [Revisão das trilhas de outubro de 2026](docs/revisao-trilhas-2026-10.md).
+- [Revisão do conteúdo de dezembro de 2026](docs/revisao-do-conteudo-2026-12.md), com o parecer de cada aula e guia.
 - [Aprender programação com auxílio de IA](docs/aprender-com-ia.md).
 - [Trilhas adaptativas e contratos para agentes](docs/aplicativo-adaptativo.md), com [versão em inglês](docs/adaptive-learning.en.md).
 - [Formato e revisão das sugestões da comunidade](src/contributions/entries/README.md).

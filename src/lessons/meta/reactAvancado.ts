@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Reducer e Context',
     summary:
       'Organize estados que mudam juntos com useReducer e compartilhe valores distantes com Context, sem exagerar.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['react.reducer-e-context'],
     objectives: [
       'Reconhecer quando vários useState devem virar um useReducer',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Build e desempenho no React',
     summary:
       'Entenda o que o build de produção faz, divida o código com lazy e Suspense e otimize só o que a medição apontar.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['react.build-e-desempenho'],
     objectives: [
       'Explicar bundling, minificação, tree-shaking e code splitting lendo o relatório do vite build',

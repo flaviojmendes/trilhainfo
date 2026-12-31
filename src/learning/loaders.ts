@@ -5,6 +5,7 @@ import { Level } from '../entity/RoadmapModel';
 import { approvedContributions } from '../contributions/approved';
 
 const loaders: Record<string, () => Promise<{ data: Level[] }>> = {
+  'primeira-vaga': () => import('../roadmaps/primeiraVaga'),
   frontend: () => import('../roadmaps/frontend'),
   react: () => import('../roadmaps/react'),
   backend: () => import('../roadmaps/backend'),

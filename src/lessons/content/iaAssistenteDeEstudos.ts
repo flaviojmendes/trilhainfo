@@ -10,7 +10,7 @@ export const content: LessonContent = {
         {
           type: 'analogy',
           title: 'O teclado do seu celular',
-          text: 'Quando você digita “bom dia, tudo” no celular, o teclado sugere “bem”. Ele não sabe como você está: ele aprendeu, com muitas mensagens, que “bem” costuma vir depois. Agora imagine esse teclado treinado com uma biblioteca inteira, sites, livros e código. É assim que funciona um assistente de IA como ChatGPT, Claude ou o chat do Cursor.',
+          text: 'Quando você digita “bom dia, tudo” no celular, o teclado sugere “bem”. Ele não sabe como você está: ele aprendeu, com muitas mensagens, que “bem” costuma vir depois. Agora imagine esse teclado treinado com uma biblioteca inteira, sites, livros e código. É assim que funciona um assistente de IA como ChatGPT, Claude ou Gemini.',
         },
         {
           type: 'text',
@@ -29,7 +29,7 @@ Próxima palavra provável:
         },
         {
           type: 'text',
-          text: 'Isso explica as duas faces da ferramenta. Como ela leu muito texto bom sobre programação, a continuação provável costuma estar certa. Mas ela não consulta uma fonte nem testa o que diz: ela escreve o que **parece** a resposta certa.',
+          text: 'Isso explica as duas faces da ferramenta. Como ela leu muito texto bom sobre programação, a continuação provável costuma estar certa. Mas o modelo, sozinho, não consulta uma fonte nem testa o que diz: escreve o que **parece** a resposta certa. Muitas ferramentas de hoje também pesquisam na web e rodam código. Isso ajuda, e ainda assim elas podem ler uma página ruim ou testar a coisa errada. Quem confere é você.',
         },
         {
           type: 'quiz',
@@ -195,7 +195,7 @@ Próxima palavra provável:
           type: 'callout',
           tone: 'tip',
           title: 'Peça para ela mostrar onde conferir',
-          text: 'Uma boa pergunta de seguimento é “em que página da documentação oficial eu confirmo isso?”. Mas abra o link você mesmo: links e citações também podem ser inventados.',
+          text: 'Uma boa pergunta de seguimento é “em que página da documentação oficial eu confirmo isso?”. Mas abra o link e confira: links e citações também podem ser inventados.',
         },
       ],
     },
@@ -413,7 +413,7 @@ Próxima palavra provável:
     },
     {
       title: 'OpenAI: prompting para tarefas de código (inglês)',
-      url: 'https://developers.openai.com/codex/prompting/',
+      url: 'https://learn.chatgpt.com/docs/prompting',
     },
     {
       title: 'Claude Code: boas práticas (inglês)',

@@ -347,6 +347,18 @@ export const content: LessonContent = {
           explanation:
             'Esse é o roteiro que você usa para investigar qualquer problema de carregamento: em que passo a conversa parou?',
         },
+        {
+          type: 'explain',
+          prompt:
+            'Uma pessoa da família pergunta: “o que acontece quando eu digito um endereço e aperto Enter?”. Explique sem termos técnicos soltos.',
+          points: [
+            'O nome vira um endereço numérico',
+            'O navegador pede e um servidor responde',
+            'A página é montada com o que chegou',
+          ],
+          model:
+            'O navegador primeiro descobre o endereço numérico daquele nome, como quem procura um contato na agenda. Aí manda um pedido para o computador que guarda o site. Ele responde com os arquivos, e o navegador monta a página na sua tela.',
+        },
       ],
     },
   ],

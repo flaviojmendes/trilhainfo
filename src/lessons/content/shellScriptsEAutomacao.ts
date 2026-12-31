@@ -38,7 +38,7 @@ export const content: LessonContent = {
             {
               goal: 'Dê permissão de execução ao arquivo.',
               command: ['chmod +x bom-dia.sh', 'chmod 755 bom-dia.sh', 'chmod u+x bom-dia.sh'],
-              hint: 'Você fez isso na aula anterior: `chmod +x` e o nome do arquivo.',
+              hint: 'Você fez isso na aula Linux e terminal: `chmod +x` e o nome do arquivo.',
             },
             {
               goal: 'Execute o script.',
@@ -436,6 +436,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Um alerta a partir do log',
+          hints: [
+            'Imprima `partes` para a primeira linha e conte de trás para a frente até achar o status.',
+            'Índices negativos contam do fim: `partes[-2]`. Para contar, use `contagem.get(status, 0) + 1`.',
+            'A taxa é `erros_5xx / total`. Compare com `0.10` e imprima o `ALERTA` só se passar.',
+          ],
           task: 'O texto `LOG` imita um log de servidor web. Complete o programa: pegue o status de cada linha (o penúltimo pedaço), conte quantas vezes cada status aparece no dicionário `contagem`, some em `erros_5xx` as respostas que começam com `5`, imprima uma linha `Status 200: 3` para cada status e, se mais de 10% das requisições forem erros 5xx, imprima uma linha começando com `ALERTA`.',
           code: 'LOG = """203.0.113.5 - - [14/Oct/2026:10:00:01 -0300] "GET /api/pedidos HTTP/1.1" 200 512\n198.51.100.7 - - [14/Oct/2026:10:00:02 -0300] "POST /api/pix HTTP/1.1" 201 87\n203.0.113.5 - - [14/Oct/2026:10:00:04 -0300] "GET /api/cardapio HTTP/1.1" 200 2048\n192.0.2.10 - - [14/Oct/2026:10:00:05 -0300] "GET /favicon.ico HTTP/1.1" 404 0\n198.51.100.7 - - [14/Oct/2026:10:00:07 -0300] "POST /api/pix HTTP/1.1" 502 0\n203.0.113.9 - - [14/Oct/2026:10:00:08 -0300] "GET /api/pedidos HTTP/1.1" 200 498\n192.0.2.10 - - [14/Oct/2026:10:00:09 -0300] "POST /api/pix HTTP/1.1" 503 0\n203.0.113.5 - - [14/Oct/2026:10:00:11 -0300] "GET /api/pedidos HTTP/1.1" 500 0\n\n"""\n\ncontagem = {}\nfor linha in LOG.splitlines():\n    if not linha.strip():\n        continue  # pula linhas vazias\n    partes = linha.split()\n    status = ""  # troque por: o penúltimo item de partes\n    # some 1 em contagem[status]; dica: contagem.get(status, 0)\n\nerros_5xx = 0  # some as contagens dos status que começam com "5"\ntotal = sum(contagem.values())\n\nprint(contagem)\n',
           solution:

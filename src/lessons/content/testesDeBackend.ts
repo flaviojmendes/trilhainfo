@@ -180,6 +180,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Escreva um teste que pegue o bug',
+          hints: [
+            'Por que 4 pessoas não revelam o defeito? Procure uma divisão que deixe resto.',
+            'Guarde as partes numa variável e verifique duas propriedades: a soma volta ao total, e a maior menos a menor é no máximo 1.',
+          ],
           task: 'Existem duas versões de `dividir_conta`, que racha uma conta entre pessoas (valores em centavos). Uma está certa; a outra perde centavos. O teste atual usa 4 pessoas e R$ 100,00, que divide certinho, então as duas passam. Acrescente em `testar` o caso de **3 pessoas**: verifique que a soma das partes é igual ao total e que nenhuma parte difere da outra em mais de 1 centavo.',
           code: dividirInicial,
           solution: dividirSolucao,
@@ -330,6 +334,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Construa um fake e um espião',
+          hints: [
+            'Um fake é uma versão pequena que funciona: guarda numa lista em vez de num banco.',
+            'Depois do `append`, o id é o tamanho da lista: `len(self.itens)`. O espião só anota: `avisos.append(mensagem)`.',
+          ],
           task: 'Complete os dublês. `RepositorioFalso.salvar` deve guardar a despesa em `self.itens` e devolver o id, que é a posição dela começando em 1. `avisar_falso` deve, em vez de mandar um e-mail, anotar a mensagem na lista `avisos`. O teste no fim do código já usa os dois.',
           code: dublesInicial,
           solution: dublesSolucao,

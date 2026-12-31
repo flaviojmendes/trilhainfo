@@ -1,5 +1,6 @@
 import type { QueryExecResult, SqlJsStatic } from 'sql.js';
 import wasmUrl from 'sql.js/dist/sql-wasm.wasm?url';
+import { describe, Observation, parseComparison } from '../../lessons/observe';
 
 export interface ResultSet {
   columns: string[];
@@ -12,6 +13,8 @@ export interface SqlRun {
   error: string | null;
   tables: Array<{ name: string; columns: string[] }>;
   checks: boolean[];
+  /** Both sides of each failed comparison. */
+  observed: Array<Observation | null>;
 }
 
 let engine: Promise<SqlJsStatic> | undefined;
@@ -88,7 +91,21 @@ export function runSql(SQL: SqlJsStatic, setup: string, query: string, tests: st
         return false;
       }
     });
-    return { result, changes, error, tables, checks };
+    const observed = tests.map((test, index) => {
+      const sides = checks[index] || error ? undefined : parseComparison(test);
+      if (!sides) return null;
+      const read = (expression: string) => {
+        // eslint-disable-next-line no-new-func
+        const side = new Function('result', 'run', 'query', `return ${expression}`);
+        return describe(side(result, run, query));
+      };
+      try {
+        return { got: read(sides.got), expected: read(sides.expected) };
+      } catch {
+        return null;
+      }
+    });
+    return { result, changes, error, tables, checks, observed };
   } finally {
     db.close();
   }

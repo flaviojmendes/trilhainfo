@@ -1,8 +1,9 @@
 import { roadmapGuides } from '../../roadmaps/guides';
 import { roadmapTitles } from '../../roadmaps/titles';
 
-// Carreiras primeiro; especialização e preparação complementar depois.
+// A porta de entrada, depois carreiras; especialização e preparação complementar depois.
 const featuredRoadmaps = [
+  'primeira-vaga',
   'frontend',
   'backend',
   'fullstack',
@@ -25,6 +26,11 @@ export const mainRoadmapsData = featuredRoadmaps.map((name) => {
     outcome: guide?.outcome || '',
     description: guide ? `${guide.audience} ${guide.start}` : '',
     url: `/roadmap/${name}`,
-    group: complementary.includes(name) ? ('complement' as const) : ('career' as const),
+    group:
+      name === 'primeira-vaga'
+        ? ('start' as const)
+        : complementary.includes(name)
+        ? ('complement' as const)
+        : ('career' as const),
   };
 });

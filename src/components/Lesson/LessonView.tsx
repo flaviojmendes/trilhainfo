@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   PiArrowLeft,
   PiArrowRight,
+  PiArrowUp,
   PiArrowUpRight,
   PiCheckBold,
   PiClock,
@@ -9,17 +10,24 @@ import {
   PiTarget,
 } from 'react-icons/pi';
 import { Link } from 'react-router-dom';
-import { activityKey, LessonPlace, lessonUrl } from '../../lessons';
+import { activityKey, LessonPlace, lessonUrl, trailLanguage } from '../../lessons';
 import {
   cardKey,
   enrollCards,
+  finishLesson,
+  isSolved,
   lessonScore,
-  localDay,
+  readLessons,
+  readReview,
+  readRhythm,
+  updateRhythm,
   useLessonRecord,
 } from '../../lessons/progress';
-import { LessonContent, LessonMeta } from '../../lessons/types';
+import { isLab, LessonContent, LessonMeta } from '../../lessons/types';
+import { Milestone, reachedMilestones, totals } from '../../study/evidence';
 import { Checklist } from '../Guide/Checklist';
-import { Inline } from '../Guide/inline';
+import { Inline, plain } from '../Guide/inline';
+import { LessonDone } from '../Study/LessonDone';
 import { LessonContext } from './context';
 import { Flashcards } from './Flashcards';
 import { LessonBlockView } from './LessonBlock';
@@ -27,15 +35,26 @@ import '../Guide/guide.css';
 import './lesson.css';
 
 const closingId = 'fechamento';
+const labAnchor = (key: string) => `pratica-${key.replace(':', '-')}`;
+
+const currentMilestones = () =>
+  reachedMilestones(totals(readLessons(), readReview(), readRhythm()));
 
 export function LessonView({ lesson, place }: { lesson: LessonMeta; place: LessonPlace }) {
   const [content, setContent] = useState<LessonContent | null>(null);
   const [failed, setFailed] = useState(false);
   const [record, update] = useLessonRecord(lesson.id);
   const [showAll, setShowAll] = useState(false);
+  const [fresh, setFresh] = useState<Milestone[] | null>(null);
+  // Taken on arrival, so what was reached while practising is also celebrated at the end.
+  const [reachedBefore] = useState(() => currentMilestones().map((milestone) => milestone.id));
   const focusTarget = useRef<string>();
   const { course, previous, next } = place;
   const trailGroup = course.groups[lesson.id] || lesson.groupIds[0];
+  const context = useMemo(
+    () => ({ lessonId: lesson.id, language: trailLanguage(course, lesson.id) }),
+    [course, lesson.id],
+  );
 
   useEffect(() => {
     let current = true;
@@ -56,6 +75,14 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   const score = lessonScore(record);
   const percent = done ? 100 : Math.round((reached / total) * 100);
   const ids = [...sections.map((section) => section.id), closingId];
+  const labs = sections.flatMap((section) =>
+    section.blocks.flatMap((block, index) =>
+      isLab(block)
+        ? [{ key: activityKey(section.id, index), title: block.title, section: section.id }]
+        : [],
+    ),
+  );
+  const pending = labs.filter((lab) => !isSolved(record, lab.key));
 
   useEffect(() => {
     const target = focusTarget.current;
@@ -84,14 +111,26 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
     }
   }
 
+  const labKeys = labs.map((lab) => lab.key).join(' ');
+  useEffect(() => {
+    if (!content) return;
+    updateRhythm((store) => ({ ...store, current: { courseId: course.id, lessonId: lesson.id } }));
+    update((previous) => ({
+      ...previous,
+      labs: labKeys ? labKeys.split(' ') : [],
+      parts: total,
+    }));
+  }, [content, labKeys, total, course.id, lesson.id, update]);
+
   function complete() {
     if (!content) return;
-    update((previous) => ({ ...previous, reached: total - 1, done: previous.done || localDay() }));
+    finishLesson(lesson.id, total - 1);
     enrollCards(content.cards.map((card) => cardKey(lesson.id, card.id)));
+    setFresh(currentMilestones().filter((milestone) => !reachedBefore.includes(milestone.id)));
   }
 
   return (
-    <LessonContext.Provider value={{ lessonId: lesson.id }}>
+    <LessonContext.Provider value={context}>
       <article className="guide-page lesson-page" aria-labelledby="lesson-title">
         <header className="guide-hero lesson-hero">
           <nav className="guide-crumbs" aria-label="Você está em">
@@ -235,14 +274,29 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                       <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                       {section.title}
                     </h2>
-                    {section.blocks.map((block, blockIndex) => (
-                      <LessonBlockView
-                        key={blockIndex}
-                        block={block}
-                        lessonId={lesson.id}
-                        activityId={activityKey(section.id, blockIndex)}
-                      />
-                    ))}
+                    {section.blocks.map((block, blockIndex) => {
+                      const key = activityKey(section.id, blockIndex);
+                      const view = (
+                        <LessonBlockView
+                          key={blockIndex}
+                          block={block}
+                          lessonId={lesson.id}
+                          activityId={key}
+                        />
+                      );
+                      return isLab(block) ? (
+                        <div
+                          key={blockIndex}
+                          id={labAnchor(key)}
+                          className="lesson-lab"
+                          tabIndex={-1}
+                        >
+                          {view}
+                        </div>
+                      ) : (
+                        view
+                      );
+                    })}
                     {index === visible - 1 && (
                       <div className="lesson-continue">
                         <button
@@ -320,25 +374,50 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                         <PiArrowUpRight aria-hidden="true" />
                       </Link>
                     </div>
-                    <div className="lesson-complete" data-done={done || undefined}>
-                      {done ? (
-                        <p role="status">
-                          <PiCheckBold aria-hidden="true" /> Aula concluída
-                          {score.total > 0 &&
-                            `, com ${score.correct} de ${score.total} atividades certas de primeira`}
-                          .{next && ' Quando quiser, siga para a próxima.'}
+                    {pending.length > 0 && (
+                      <div className="lesson-pending">
+                        <p>
+                          <strong>
+                            {pending.length === 1
+                              ? 'Falta uma prática para fechar bem.'
+                              : `Faltam ${pending.length} práticas para fechar bem.`}
+                          </strong>{' '}
+                          É no exercício que você descobre o que já sabe fazer.
                         </p>
-                      ) : (
+                        <ul>
+                          {pending.map((lab) => (
+                            <li key={lab.key}>
+                              <a
+                                href={`#${labAnchor(lab.key)}`}
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  const target = document.getElementById(labAnchor(lab.key));
+                                  target?.focus({ preventScroll: true });
+                                  target?.scrollIntoView?.({ block: 'start' });
+                                }}
+                              >
+                                <PiArrowUp aria-hidden="true" /> {plain(lab.title)}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                    {done ? (
+                      <LessonDone
+                        lesson={lesson}
+                        place={place}
+                        fresh={fresh || []}
+                        justFinished={!!fresh}
+                      />
+                    ) : (
+                      <div className="lesson-complete">
                         <button type="button" className="lesson-button" onClick={complete}>
-                          <PiCheckBold aria-hidden="true" /> Concluir aula
+                          <PiCheckBold aria-hidden="true" />{' '}
+                          {pending.length ? 'Concluir assim mesmo' : 'Concluir aula'}
                         </button>
-                      )}
-                      {done && next && (
-                        <Link className="lesson-button" to={lessonUrl(next.id, course.id)}>
-                          Próxima aula: {next.title} <PiArrowRight aria-hidden="true" />
-                        </Link>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </section>
                 )}
                 {content.sources && content.sources.length > 0 && visible === total && (

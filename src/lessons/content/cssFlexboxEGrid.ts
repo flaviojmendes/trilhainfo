@@ -204,6 +204,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'O menu da padaria',
+          hints: [
+            'Quem recebe `display: flex` é o pai dos itens, o `.menu`, e não cada link.',
+            '`align-items` alinha no eixo cruzado e `gap` cria o espaço entre os itens. Falta só empurrar o botão.',
+            'Num container flex, `margin-left: auto` em um item consome todo o espaço livre à esquerda dele. Aplique só no botão **Fazer pedido**.',
+          ],
           task: 'Deixe o menu em linha, com os itens alinhados pelo meio, espaço entre eles e o botão **Fazer pedido** empurrado para a direita. Os outros links devem continuar perto do logo.',
           html: '<nav class="menu">\n  <a class="logo" href="#inicio">Pão Quente</a>\n  <a href="#cardapio">Cardápio</a>\n  <a href="#horarios">Horários</a>\n  <a class="pedido" href="#pedido">Fazer pedido</a>\n</nav>',
           css: '.menu {\n  background: #3b2416;\n  padding: 12px 16px;\n}\n\n.menu a {\n  color: white;\n  text-decoration: none;\n}\n\n.logo {\n  font-size: 1.25rem;\n  font-weight: bold;\n}\n\n.pedido {\n  background: #f2b33d;\n  color: #3b2416;\n  padding: 8px 12px;\n  border-radius: 6px;\n}\n',
@@ -317,6 +322,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'A vitrine de produtos',
+          hints: [
+            'Ligue a grade no pai, `.produtos`, e depois diga como são as colunas com `grid-template-columns`.',
+            '`minmax(180px, 1fr)` quer dizer: no mínimo 180px, no máximo uma fatia igual do espaço que sobra. Ele vai dentro de `repeat(auto-fill, ...)`.',
+          ],
           task: 'Transforme a lista numa grade com `display: grid`, colunas de pelo menos 180px usando `repeat(auto-fill, minmax(…))` e espaço entre os cards.',
           html: '<ul class="produtos">\n  <li class="produto">Pão francês</li>\n  <li class="produto">Pão de queijo</li>\n  <li class="produto">Bolo de fubá</li>\n  <li class="produto">Sonho</li>\n  <li class="produto">Broa de milho</li>\n  <li class="produto">Rosca doce</li>\n</ul>',
           css: '.produtos {\n  list-style: none;\n  padding: 0;\n  margin: 0;\n}\n\n.produto {\n  background: #fff4e5;\n  border: 1px solid #e8cfa8;\n  border-radius: 8px;\n  padding: 24px 16px;\n  text-align: center;\n}\n',

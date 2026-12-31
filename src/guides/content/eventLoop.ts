@@ -142,8 +142,8 @@ export const content: GuideContent = {
       url: 'https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Event_loop',
     },
     {
-      title: 'MDN: usando microtarefas com queueMicrotask',
-      url: 'https://developer.mozilla.org/pt-BR/docs/Web/API/HTML_DOM_API/Microtask_guide',
+      title: 'MDN: usando microtarefas com queueMicrotask (em inglês)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide',
     },
     {
       title: 'Jake Archibald: tasks, microtasks, queues and schedules',

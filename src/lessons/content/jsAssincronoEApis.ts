@@ -347,7 +347,7 @@ console.log('4. Sentei para esperar');
               from: 1,
               to: 2,
               label: 'GET /produtos',
-              text: 'O navegador monta a requisição HTTP e envia ao servidor, exatamente como você viu na aula sobre a web.',
+              text: 'O navegador monta a requisição HTTP e envia ao servidor, do mesmo jeito que faz ao abrir uma página.',
             },
             {
               from: 2,
@@ -465,6 +465,11 @@ console.log('4. Sentei para esperar');
         {
           type: 'playground',
           title: 'Cardápio com os quatro estados',
+          hints: [
+            'Escreva os estados na ordem em que acontecem: a mensagem de carregando vem antes do `await`.',
+            'Ponha o `await` dentro de `try` e a mensagem de falha dentro de `catch`. Se a promessa for rejeitada, o código pula direto para lá.',
+            'A lista vazia não é um erro: chega como sucesso, com `produtos.length === 0`. Teste isso logo depois do `await`.',
+          ],
           task: 'A função `buscarProdutos` é uma API de mentira: espera 800 ms e responde. Complete `carregar` para mostrar “Carregando...”, depois os produtos, uma mensagem com “Nenhum produto” se a lista vier vazia, e “Não foi possível carregar. Tente de novo.” se falhar. Troque `falhar` e `vazio` para `true` para ver cada estado na prévia.',
           html: `<h2>Cardápio do dia</h2>
 <p id="estado" role="status"></p>
@@ -627,6 +632,72 @@ carregar();
           ],
           explanation:
             'Repare que lista vazia e erro são diferentes: no vazio, tudo funcionou e simplesmente não há itens. Misturar os dois faz a pessoa achar que o aplicativo quebrou quando não quebrou, ou o contrário.',
+        },
+        {
+          type: 'playground',
+          title: 'Carregando… para sempre',
+          task: 'A mensagem de erro aparece, mas a de carregamento não vai embora. Faça o carregamento terminar nos dois caminhos, sem repetir código.',
+          report: {
+            steps: 'Abrir a lista com a API fora do ar.',
+            expected: 'Só a mensagem de erro',
+            observed: '“Carregando…” continua na tela junto com o erro.',
+          },
+          js: `const novaTela = () => ({ carregando: false, erro: '', itens: [] });
+
+async function carregar(tela, buscar) {
+  tela.carregando = true;
+  tela.erro = '';
+  try {
+    tela.itens = await buscar();
+    tela.carregando = false;
+  } catch (erro) {
+    tela.erro = 'Não deu para carregar. Tente de novo.';
+  }
+}
+
+const tela = novaTela();
+carregar(tela, async () => {
+  throw new Error('fora do ar');
+}).then(() => console.log(tela));`,
+          checks: [
+            {
+              label: 'Com erro, o carregamento termina',
+              test: "const t = novaTela(); await carregar(t, async () => { throw new Error('x'); }); return !t.carregando && t.erro !== '';",
+            },
+            {
+              label: 'Com sucesso, também termina e guarda os itens',
+              test: "const t = novaTela(); await carregar(t, async () => ['a', 'b']); return !t.carregando && t.itens.length === 2;",
+            },
+            {
+              label: 'Enquanto espera, continua dizendo que está carregando',
+              test: 'const t = novaTela(); const espera = carregar(t, async () => []); const durante = t.carregando; await espera; return durante;',
+            },
+          ],
+          hints: [
+            'Siga o caminho do erro: depois do `throw`, a linha `tela.carregando = false` chega a rodar?',
+            'Existe um bloco que roda sempre, com erro ou sem erro.',
+            'Mova a linha para `finally { tela.carregando = false; }`, depois do `catch`.',
+          ],
+          solution: {
+            js: `const novaTela = () => ({ carregando: false, erro: '', itens: [] });
+
+async function carregar(tela, buscar) {
+  tela.carregando = true;
+  tela.erro = '';
+  try {
+    tela.itens = await buscar();
+  } catch (erro) {
+    tela.erro = 'Não deu para carregar. Tente de novo.';
+  } finally {
+    tela.carregando = false;
+  }
+}
+
+const tela = novaTela();
+carregar(tela, async () => {
+  throw new Error('fora do ar');
+}).then(() => console.log(tela));`,
+          },
         },
       ],
     },

@@ -116,6 +116,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Coloque placas na sopa de divs',
+          hints: [
+            'Leia a classe ou o conteúdo de cada `div` e pergunte: isto é o topo, a navegação, o assunto principal ou o rodapé?',
+            'Troque a tag nas duas pontas: `<div class="topo">` vira `<header>` e o `</div>` correspondente vira `</header>`. O `nav` fica dentro do `header`, em volta dos links.',
+            'O `main` abraça tudo que não é topo nem rodapé, inclusive a seção do cardápio, cujo título vira `h2`.',
+          ],
           task: 'Reescreva a página trocando as `div` pelas tags certas: `header` com um `nav` para os links, `main` com o conteúdo, `footer` no fim. Transforme os textos com classe `titulo` em títulos de verdade: um único `h1` e um `h2` para a seção do cardápio.',
           html: '<div class="topo">\n  <div class="logo">Padaria Pão Quente</div>\n  <div class="menu">\n    <a href="#cardapio">Cardápio</a>\n    <a href="#contato">Contato</a>\n  </div>\n</div>\n<div class="conteudo">\n  <div class="titulo">Pão fresquinho no seu bairro</div>\n  <p>Abrimos todos os dias às 6h.</p>\n  <div class="titulo" id="cardapio">Cardápio</div>\n  <p>Pão francês, pão de queijo e bolo de milho.</p>\n</div>\n<div class="rodape" id="contato">Rua das Flores, 123. CEP 01000-000.</div>\n',
           height: 300,
@@ -364,6 +369,65 @@ export const content: LessonContent = {
           explanation:
             'O `for` do label e o `id` do campo precisam ser idênticos, letra por letra. É essa ligação que faz o leitor de tela anunciar “Telefone” quando o foco chega no campo.',
         },
+        {
+          type: 'playground',
+          title: 'O rótulo que não leva a lugar nenhum',
+          task: 'Clique na palavra “Telefone” na prévia: nada acontece. Corrija a ligação entre os rótulos e os campos.',
+          report: {
+            steps: 'Tocar em “Telefone” no celular, ou chegar ao campo com um leitor de tela.',
+            expected: 'O campo de telefone recebe o foco e é anunciado como “Telefone”.',
+            observed: 'Nada acontece, e o campo é anunciado só como “editar texto”.',
+          },
+          html: `<form>
+  <p>
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome">
+  </p>
+  <p>
+    <label for="telefone">Telefone</label>
+    <input id="tel" name="telefone" type="tel">
+  </p>
+  <p>
+    <label>Cidade</label>
+    <input id="cidade" name="cidade">
+  </p>
+</form>`,
+          checks: [
+            {
+              label: 'O rótulo Telefone está ligado ao campo de telefone',
+              test: "return document.querySelector('[name=telefone]').labels.length === 1;",
+            },
+            {
+              label: 'O rótulo Cidade está ligado ao campo de cidade',
+              test: "return document.querySelector('[name=cidade]').labels.length === 1;",
+            },
+            {
+              label: 'O rótulo Nome continua funcionando',
+              test: "return document.querySelector('[name=nome]').labels.length === 1;",
+            },
+          ],
+          hints: [
+            'O Nome funciona. Compare o `for` do rótulo com o `id` do campo nos três casos.',
+            'O valor de `for` precisa ser idêntico ao `id` do campo. No telefone eles são diferentes.',
+            'No terceiro, o rótulo não tem `for`. Escreva `<label for="cidade">`.',
+          ],
+          solution: {
+            html: `<form>
+  <p>
+    <label for="nome">Nome</label>
+    <input id="nome" name="nome">
+  </p>
+  <p>
+    <label for="telefone">Telefone</label>
+    <input id="telefone" name="telefone" type="tel">
+  </p>
+  <p>
+    <label for="cidade">Cidade</label>
+    <input id="cidade" name="cidade">
+  </p>
+</form>`,
+          },
+        },
       ],
     },
     {
@@ -377,6 +441,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Formulário de inscrição acessível',
+          hints: [
+            'Um `label` se liga ao campo quando o `for` dele é igual ao `id` do campo.',
+            'No e-mail, dois atributos resolvem dois objetivos: `type="email"` e `required`. Atributos sem valor, como `required`, basta escrever o nome.',
+            'Uma `div` clicável não envia formulário. Use `<button type="submit">Enviar inscrição</button>` dentro do `form`.',
+          ],
           task: 'Ligue cada campo a um `label`, troque o campo de e-mail para `type="email"` e deixe-o obrigatório com `required`, e troque a `div` de envio por um `button` de envio. Se quiser ir além, adicione a escolha de turno com `fieldset` e `legend`. Ao enviar, a prévia simula o envio.',
           html: '<form>\n  <h2>Inscrição na oficina de programação</h2>\n\n  <p>Nome completo</p>\n  <input type="text" id="nome" name="nome">\n\n  <input type="text" name="email" placeholder="Seu e-mail">\n\n  <div class="enviar">Enviar</div>\n</form>\n',
           height: 320,

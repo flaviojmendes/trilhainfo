@@ -51,7 +51,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Você viu a base disso na aula **Como a web funciona**. Na entrevista, a resposta pede um pouco mais: a conexão, o que o servidor faz por trás e onde entra o banco de dados. Não precisa de todos os detalhes, mas precisa da ordem certa.',
+          text: 'A base está na aula **Como a web funciona**; se o assunto for novo, comece por ela. Na entrevista, a resposta pede um pouco mais: a conexão, o que o servidor faz por trás e onde entra o banco de dados. Não precisa de todos os detalhes, mas precisa da ordem certa.',
         },
         {
           type: 'flow',
@@ -287,6 +287,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Total gasto por cliente, sem esquecer ninguém',
+          hints: [
+            'Quem sumiu do resultado não tem pedido. Qual `JOIN` mantém quem não tem par?',
+            '`LEFT JOIN` traz a Carla com `NULL`. `COALESCE(SUM(p.total), 0)` transforma o vazio em zero.',
+          ],
           task: 'O time de marketing quer **todos** os clientes com o total que cada um gastou, inclusive quem nunca comprou (com 0). A consulta abaixo esquece alguém. Corrija usando `LEFT JOIN` e `COALESCE(valor, 0)`, que troca `NULL` por zero.',
           setup:
             "CREATE TABLE clientes (id INTEGER PRIMARY KEY, nome TEXT NOT NULL);\nCREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id), total REAL NOT NULL);\nINSERT INTO clientes VALUES (1, 'Ana'), (2, 'Bruno'), (3, 'Carla');\nINSERT INTO pedidos VALUES (10, 1, 120), (11, 1, 80), (12, 2, 45);",
@@ -316,6 +320,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Encontre a dupla contagem',
+          hints: [
+            'Um pedido com 3 itens repete o frete 3 vezes depois do `JOIN`. Some cada valor antes de juntar.',
+            'Uma subconsulta entre parênteses pode ser uma coluna: `SELECT (SELECT SUM(frete) FROM pedidos) AS frete_total, ...`.',
+          ],
           task: 'O relatório diz que o frete total foi R$ 65, mas o financeiro jura que foi R$ 25. A consulta junta pedidos com itens e soma o frete, que se repete em cada item. Mantenha as colunas `frete_total` e `valor_itens`, mas calcule cada soma na sua própria tabela (dica: duas subconsultas, `SELECT (SELECT ...) AS frete_total, (SELECT ...) AS valor_itens`).',
           setup:
             "CREATE TABLE pedidos (id INTEGER PRIMARY KEY, cliente TEXT NOT NULL, frete REAL NOT NULL);\nCREATE TABLE itens (id INTEGER PRIMARY KEY, pedido_id INTEGER NOT NULL REFERENCES pedidos(id), produto TEXT NOT NULL, preco REAL NOT NULL);\nINSERT INTO pedidos VALUES (1, 'Ana', 10), (2, 'Bruno', 15), (3, 'Carla', 0);\nINSERT INTO itens VALUES (1, 1, 'Café 500g', 50), (2, 1, 'Filtro', 30), (3, 2, 'Pão de forma', 20), (4, 2, 'Manteiga', 20), (5, 2, 'Queijo', 40), (6, 3, 'Bolo', 35);",
@@ -393,6 +401,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Um Pix em uma transação',
+          hints: [
+            'Se o sistema cair entre um comando e outro, onde estão os 50 reais? É isso que a transação evita.',
+            '`BEGIN;`, débito, crédito, `COMMIT;`. O crédito é o débito com `+` e o outro nome no `WHERE`.',
+          ],
           task: 'Transfira R$ 50 da Ana para o Bruno. Hoje o comando só tira o dinheiro da Ana. Complete com o crédito para o Bruno e coloque os dois comandos dentro de `BEGIN;` e `COMMIT;`.',
           setup:
             "CREATE TABLE contas (titular TEXT PRIMARY KEY, saldo REAL NOT NULL CHECK (saldo >= 0));\nINSERT INTO contas VALUES ('Ana', 200), ('Bruno', 100);",
@@ -422,7 +434,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'A **OWASP** é uma comunidade aberta que publica as falhas de segurança mais comuns na web. Você não precisa decorar a lista, mas precisa reconhecer quatro clássicos e dizer como se previne cada um. O XSS você já viu na aula **Desempenho e segurança web**; aqui ele entra ao lado dos outros.',
+          text: 'A **OWASP** é uma comunidade aberta que publica as falhas de segurança mais comuns na web. Você não precisa decorar a lista, mas precisa reconhecer quatro clássicos e dizer como se previne cada um. Se quiser ver o XSS por dentro, ele está na aula **Desempenho e segurança web**.',
         },
         {
           type: 'codeTabs',

@@ -374,6 +374,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Uma página sobre você',
+          hints: [
+            'Faça um objetivo por vez e olhe a prévia depois de cada um. Comece copiando a linha `<li>Primeira coisa</li>` até ter três.',
+            'O link precisa do destino dentro da tag de abertura: `<a href="https://...">texto que aparece</a>`.',
+            'A imagem não tem tag de fechamento e leva dois atributos: `<img src="https://picsum.photos/120" alt="o que a foto mostra">`.',
+          ],
           task: 'Transforme o rascunho numa página de perfil: um título com seu nome, um parágrafo sobre você, uma lista com pelo menos três itens, um link e uma imagem com texto alternativo. Para a imagem, pode usar o endereço `https://picsum.photos/120`.',
           html: '<h1>Seu nome aqui</h1>\n\n<!-- Escreva um parágrafo contando quem você é -->\n\n<h2>Coisas de que eu gosto</h2>\n<ul>\n  <li>Primeira coisa</li>\n</ul>\n\n<!-- Coloque aqui um link e uma imagem -->\n',
           height: 360,

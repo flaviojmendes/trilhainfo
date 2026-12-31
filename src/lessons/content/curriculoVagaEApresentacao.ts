@@ -14,7 +14,7 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'Na aula Portfólio, carreira e IA você já viu que muitas vagas de entrada pedem mais do que vão usar. Aqui o foco é ler a vaga como um **mapa**: ela diz quais palavras usar no currículo, que projeto mostrar primeiro e o que estudar se aparecer em todas as vagas parecidas.',
+          text: 'Muitas vagas de entrada pedem mais do que vão usar, então não desista na primeira lista longa. Aqui o foco é ler a vaga como um **mapa**: ela diz quais palavras usar no currículo, que projeto mostrar primeiro e o que estudar se aparecer em todas as vagas parecidas.',
         },
         {
           type: 'code',
@@ -273,6 +273,75 @@ Diferenciais:
         {
           type: 'python',
           title: 'Compare a vaga com o currículo',
+          javascript: {
+            task: 'Complete o laço para separar as palavras da vaga em `encontradas` e `faltando`, sem diferenciar maiúsculas de minúsculas (use `.toLowerCase()` dos dois lados). Depois, ajuste a última frase do `curriculo`: a pessoa de fato apresentou os resultados para a dona da padaria, então pode escrever a palavra `comunicação` com verdade.',
+            hints: [
+              'Uma decisão por palavra: ela está no currículo ou não? As duas listas são os dois lados do `if`.',
+              'Ponha `.toLowerCase()` nos dois lados: `curriculo.toLowerCase().includes(palavra.toLowerCase())`.',
+              'Na última frase do currículo, conte o que a pessoa fez usando a palavra `comunicação`.',
+            ],
+            code: `// A vaga pede: SQL, Python, Git e comunicação. Diferenciais: Power BI e Airflow.
+const palavrasDaVaga = ['SQL', 'Python', 'Git', 'comunicação', 'Power BI', 'Airflow'];
+
+const curriculo = \`
+Criei um painel de vendas de uma padaria com python e SQL.
+Versionei o código com Git e apresentei os resultados para a dona.
+\`;
+
+const encontradas = [];
+const faltando = [];
+
+for (const palavra of palavrasDaVaga) {
+  // se a palavra aparece no currículo, vai para encontradas; senão, para faltando
+}
+
+console.log('Encontradas:', encontradas);
+console.log('Faltando:', faltando);`,
+            solution: `// A vaga pede: SQL, Python, Git e comunicação. Diferenciais: Power BI e Airflow.
+const palavrasDaVaga = ['SQL', 'Python', 'Git', 'comunicação', 'Power BI', 'Airflow'];
+
+const curriculo = \`
+Criei um painel de vendas de uma padaria com python e SQL.
+Versionei o código com Git e fiz a comunicação dos resultados para a dona, numa apresentação de 10 minutos.
+\`;
+
+const encontradas = [];
+const faltando = [];
+
+for (const palavra of palavrasDaVaga) {
+  if (curriculo.toLowerCase().includes(palavra.toLowerCase())) {
+    encontradas.push(palavra);
+  } else {
+    faltando.push(palavra);
+  }
+}
+
+console.log('Encontradas:', encontradas);
+console.log('Faltando:', faltando);`,
+            checks: [
+              {
+                label: 'Cada palavra da vaga vai para uma das duas listas',
+                test: "return encontradas.length + faltando.length === 6 && encontradas.includes('SQL') && faltando.includes('Airflow');",
+              },
+              {
+                label: 'A comparação ignora maiúsculas: `python` conta como `Python`',
+                test: "return encontradas.includes('Python') === true;",
+              },
+              {
+                label: 'O currículo cita comunicação e ela passa a ser encontrada',
+                test: "return curriculo.toLowerCase().includes('comunicação') && encontradas.includes('comunicação');",
+              },
+              {
+                label: 'Sobram só os diferenciais que a pessoa ainda não tem',
+                test: "return faltando.join(', ') === 'Power BI, Airflow';",
+              },
+            ],
+          },
+          hints: [
+            'Uma decisão por palavra: ela está no currículo ou não? As duas listas são os dois lados do `if`.',
+            'Ponha `.lower()` nos dois lados: `palavra.lower() in curriculo.lower()`.',
+            'Na última frase do currículo, conte o que a pessoa fez usando a palavra `comunicação`.',
+          ],
           task: 'Complete o laço para separar as palavras da vaga em `encontradas` e `faltando`, sem diferenciar maiúsculas de minúsculas (use `.lower()` dos dois lados). Depois, ajuste a última frase do `curriculo`: a pessoa de fato apresentou os resultados para a dona da padaria, então pode escrever a palavra `comunicação` com verdade.',
           code: `vaga = """
 Requisitos: SQL, Python, Git e comunicação.

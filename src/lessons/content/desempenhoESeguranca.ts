@@ -383,6 +383,10 @@ Angular: <p>{{ comentario }}</p>        seguro
         {
           type: 'playground',
           title: 'Proteja o mural de comentários',
+          hints: [
+            'O problema não é o comentário, é a porta por onde ele entra: `innerHTML` interpreta o texto como HTML.',
+            "Crie cada item com `document.createElement('li')` e coloque o comentário com `textContent`, que nunca vira tag.",
+          ],
           task: 'Este mural mostra os comentários com `innerHTML`. Primeiro, ataque: publique `<img src=x onerror="console.log(1)">` e veja o console. Depois, reescreva `mostrarComentarios` usando `createElement` e `textContent`, para que qualquer comentário apareça como texto.',
           html: `<form id="form-comentario">
   <label for="campo">Seu comentário</label>

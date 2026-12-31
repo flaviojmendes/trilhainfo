@@ -1,0 +1,12 @@
+{
+  "name": "controle-de-despesas",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node --test"
+  }
+}

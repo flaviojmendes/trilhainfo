@@ -16,6 +16,7 @@ export const siteLinks = [
   { label: 'Trilhas', href: '/#trilhas' },
   { label: 'Aulas', to: '/aulas' },
   { label: 'Guias', to: '/guias' },
+  { label: 'Meu progresso', to: '/progresso' },
 ];
 
 export default function Header() {

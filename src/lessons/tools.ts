@@ -157,3 +157,27 @@ export function fillMatches(value: string, answers: string[]): boolean {
   const normalize = (text: string) => text.trim().replace(/\s+/g, ' ').replace(/;$/, '');
   return answers.some((answer) => normalize(answer) === normalize(value));
 }
+
+/** Compares printed output line by line, forgiving spaces at the edges and quotes around text. */
+export function predictionMatches(value: string, answers: string[]): boolean {
+  const normalize = (text: string) =>
+    text
+      .trim()
+      .split('\n')
+      .map((line) =>
+        line
+          .trim()
+          .replace(/^(["'`])(.*)\1$/, '$2')
+          .replace(/\s+/g, ' '),
+      )
+      .filter(Boolean)
+      .join('\n');
+  return answers.some((answer) => normalize(answer) === normalize(value));
+}
+
+export function reviewResult(lines: Array<{ issue?: string }>, flagged: number[]) {
+  const issues = lines.flatMap((line, index) => (line.issue ? [index] : []));
+  const found = issues.filter((index) => flagged.includes(index)).length;
+  const extra = flagged.filter((index) => !issues.includes(index)).length;
+  return { found, extra, right: found === issues.length && extra === 0 };
+}

@@ -162,6 +162,11 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Escreva o modelo de staging',
+          hints: [
+            'Faça uma coluna por vez e rode a cada uma. O staging só limpa e renomeia, não soma nada.',
+            '`CAST(ID AS INTEGER) AS pedido_id` converte e renomeia. Para reais, divida por `100.0`: com `100`, inteiro por inteiro perde as casas.',
+            'O status bruto tem espaços e maiúsculas. Use `LOWER(TRIM(STATUS))` também no `WHERE` que tira o `teste`.',
+          ],
           task: 'A tabela bruta `raw_pedidos` veio com nomes em maiúsculas, tudo como texto e um pedido de teste. Escreva o `SELECT` do staging com as colunas `pedido_id` e `cliente_id` (inteiros), `valor` (em reais), `status` (minúsculo e sem espaços) e `data_pedido` (só a data), sem o pedido de status `teste`. Este banco é SQLite: use `CAST`, `LOWER`, `TRIM` e `DATE`.',
           setup: `CREATE TABLE raw_pedidos (
   ID TEXT,
