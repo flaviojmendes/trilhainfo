@@ -6,7 +6,7 @@ import Markdown from 'markdown-to-jsx';
 import { guides, findGuide } from '../src/guides';
 import { GuideContent } from '../src/guides/types';
 import { courses, courseLessons, findCourse, findLesson } from '../src/lessons';
-import { LessonBlock, LessonContent } from '../src/lessons/types';
+import { LessonBlock, LessonContent, PracticeSupport } from '../src/lessons/types';
 import { RoadmapCatalog } from '../src/learning/types';
 import { homeQuestions } from '../src/seo/faq';
 import { BlogPost, siteUrl, SocialPage } from '../src/seo/pages';
@@ -133,6 +133,19 @@ export function staticBlock(block: LessonBlock): string {
       )}`;
     case 'fill':
       return `${p(block.prompt)}${code(block.template.replace(/\[\[[\s\S]*?\]\]/g, '____'))}`;
+    case 'predict':
+      return `${p(block.prompt || 'O que este código imprime?')}${code(block.code)}`;
+    case 'review':
+      return `<h3>${inline(block.title)}</h3>${p(block.context)}${code(
+        block.lines
+          .map(
+            (line) =>
+              `${line.kind === 'add' ? '+ ' : line.kind === 'del' ? '- ' : '  '}${line.text}`,
+          )
+          .join('\n'),
+      )}`;
+    case 'explain':
+      return p(block.prompt);
     case 'analogy':
       return `<aside><h3>${inline(block.title)}</h3>${p(block.text)}</aside>`;
     case 'reveal':
@@ -160,11 +173,9 @@ export function staticBlock(block: LessonBlock): string {
         true,
       )}`;
     case 'playground':
-      return `<h3>${inline(block.title)}</h3>${block.task ? p(block.task) : ''}${[
-        block.html,
-        block.css,
-        block.js,
-      ]
+      return `<h3>${inline(block.title)}</h3>${block.task ? p(block.task) : ''}${report(
+        block.report,
+      )}${[block.html, block.css, block.js]
         .filter((text): text is string => !!text)
         .map(code)
         .join('')}${block.checks ? list(block.checks.map((check) => check.label)) : ''}`;
@@ -180,13 +191,13 @@ export function staticBlock(block: LessonBlock): string {
         )
         .join('')}</ol>`;
     case 'sql':
-      return `<h3>${inline(block.title)}</h3>${block.task ? p(block.task) : ''}${code(
-        block.query,
-      )}${block.checks ? list(block.checks.map((check) => check.label)) : ''}`;
+      return `<h3>${inline(block.title)}</h3>${block.task ? p(block.task) : ''}${report(
+        block.report,
+      )}${code(block.query)}${block.checks ? list(block.checks.map((check) => check.label)) : ''}`;
     case 'python':
-      return `<h3>${inline(block.title)}</h3>${block.task ? p(block.task) : ''}${code(block.code)}${
-        block.checks ? list(block.checks.map((check) => check.label)) : ''
-      }`;
+      return `<h3>${inline(block.title)}</h3>${block.task ? p(block.task) : ''}${report(
+        block.report,
+      )}${code(block.code)}${block.checks ? list(block.checks.map((check) => check.label)) : ''}`;
     case 'boxModel':
       return p('Laboratório interativo do modelo de caixa: conteúdo, padding, borda e margin.');
     case 'layoutLab':
@@ -214,6 +225,17 @@ export function staticBlock(block: LessonBlock): string {
       throw new Error(`Bloco sem leitura estática: ${JSON.stringify(unhandled)}`);
     }
   }
+}
+
+/** Hints and solutions stay out: the static page should not give the exercise away. */
+function report(value: PracticeSupport['report']) {
+  return value
+    ? list([
+        ...(value.steps ? [`Como acontece: ${value.steps}`] : []),
+        `Esperado: ${value.expected}`,
+        `Observado: ${value.observed}`,
+      ])
+    : '';
 }
 
 function sections(content: GuideContent | LessonContent) {

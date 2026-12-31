@@ -171,6 +171,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Conserte a contagem de aprovações',
+          hints: [
+            'Imprima cada nota dentro do laço. Alguma nota da lista não aparece?',
+            'O primeiro defeito está em onde o laço começa: a posição 0 existe. `for nota in notas` visita todas.',
+            'O segundo está no limite: "7 ou mais" inclui o 7. Compare `>` com `>=`.',
+          ],
           task: 'A regra da escola: aprova quem tira **7 ou mais**. A função abaixo roda sem erro, mas conta errado. Use `print` dentro do laço para ver cada nota visitada, encontre os dois bugs e corrija. Depois apague os prints de investigação.',
           code: 'def contar_aprovados(notas, minimo=7):\n    aprovados = 0\n    for i in range(1, len(notas)):\n        if notas[i] > minimo:\n            aprovados += 1\n    return aprovados\n\n\nprint(contar_aprovados([7, 5, 9]))  # esperado: 2',
           solution:
@@ -255,6 +260,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Corrija a reprodução mínima',
+          hints: [
+            'Execute à mão com `[1, -2]`: em qual volta a função responde?',
+            'Achar um negativo permite responder na hora. Concluir que não há nenhum só é possível depois do laço: apague o `else` que responde cedo demais e deixe o `return False` do fim.',
+          ],
           task: 'Conserte `tem_negativo` para que ela olhe a lista inteira antes de concluir que não há negativos.',
           code: 'def tem_negativo(valores):\n    for v in valores:\n        if v < 0:\n            return True\n        else:\n            return False\n    return False\n\n\nprint(tem_negativo([3, -1]))  # esperado: True',
           solution:
@@ -399,6 +408,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Conserte a divisão da conta e escreva a regressão',
+          hints: [
+            'Trate o caso proibido na primeira linha da função, antes de dividir.',
+            '`if pessoas <= 0: raise ValueError("...")` e depois `return round(total / pessoas, 2)`.',
+            'Um `assert` para a conta que não divide exato e outro para uma que divide. O `print("testes ok")` fica depois deles.',
+          ],
           task: 'A função divide a conta do restaurante entre as pessoas. Hoje ela perde os centavos e aceita zero ou menos pessoas. Faça ela devolver o valor com 2 casas (use `round`) e levantar `ValueError` quando `pessoas` for menor ou igual a zero. No fim, escreva pelo menos dois `assert` e imprima `testes ok`.',
           code: 'def dividir_conta(total, pessoas):\n    return total // pessoas\n\n\ndef levanta_valueerror(funcao, *args):\n    try:\n        funcao(*args)\n    except ValueError:\n        return True\n    except Exception:\n        return False\n    return False\n\n\n# Escreva aqui seus testes com assert\n# e, no fim, print("testes ok")',
           solution:

@@ -48,6 +48,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Seu primeiro leitor de CSV',
+          hints: [
+            'Olhe a chave do primeiro dicionário: ela contém o cabeçalho inteiro. Qual caractere separa as colunas neste arquivo?',
+            "Passe o separador para o leitor: `csv.DictReader(arquivo, delimiter=';')`.",
+          ],
           task: "Rode o código e veja o primeiro dicionário: as colunas não foram separadas. Corrija o leitor para usar o separador certo (`delimiter=';'`) e imprima `Total de linhas: 4`.",
           code: `import csv
 import io
@@ -189,6 +193,11 @@ print('Total de linhas:', len(linhas))
         {
           type: 'python',
           title: 'Funções de limpeza reutilizáveis',
+          hints: [
+            'Limpe antes de decidir: um texto só com espaços também é vazio.',
+            "`float` só entende ponto: `texto.replace(',', '.')`.",
+            "Para datas, `datetime.strptime(texto, '%d/%m/%Y')` lê dia, mês e ano com quatro dígitos. `.date()` descarta a hora.",
+          ],
           task: 'Complete `para_numero` (tira espaços, devolve `None` se ficar vazio, senão converte com vírgula trocada por ponto) e `para_data` (converte `dd/mm/aaaa` em data).',
           code: `from datetime import datetime
 
@@ -278,6 +287,11 @@ print(para_data('03/10/2026'))
         {
           type: 'python',
           title: 'Triagem de vendas',
+          hints: [
+            'Pense em portões: cada problema registra o motivo e pula para a próxima linha com `continue`.',
+            'Cheque o vazio antes de converter. Depois, um `try` para o valor e outro para a data, cada um com o seu motivo.',
+            'Só chega ao fim do laço quem passou por todos os portões. É ali que você guarda a linha limpa em `validos`.',
+          ],
           task: "O código aceita tudo. Faça a validação: valor vazio vira motivo `valor faltando`, valor que não converte vira `valor inválido`, data que não converte vira `data inválida`. Rejeitadas vão para `rejeitados` como `{'linha': numero, 'motivo': ...}`; válidas guardam `valor` como `float` e a cidade sem espaços.",
           code: `import csv
 import io
@@ -399,6 +413,11 @@ for r in rejeitados:
         {
           type: 'python',
           title: 'Vendas por cidade e forma de pagamento',
+          hints: [
+            'O `KeyError` acontece na primeira venda de cada cidade: a chave ainda não existe para somar.',
+            '`defaultdict(float)` cria a chave com `0.0` sozinho. `Counter` faz a contagem inteira a partir de uma sequência.',
+            '`most_common(1)` devolve uma lista com um par. Para o nome, pegue `[0][0]`.',
+          ],
           task: 'Rode e veja o `KeyError`. Corrija `total_por_cidade` usando `defaultdict(float)`, conte as formas de pagamento com `Counter` e imprima `Mais usado: pix` usando `most_common`.',
           code: `from collections import Counter, defaultdict
 
@@ -492,6 +511,11 @@ print('Mais usado:', pagamentos.most_common(1)[0][0])
         {
           type: 'python',
           title: 'Resumo em CSV e relatório de rejeições em JSON',
+          hints: [
+            'O cabeçalho já está pronto. Falta percorrer `resumo.items()` e escrever uma linha por par.',
+            "`writerow` recebe um dicionário com os mesmos nomes do cabeçalho: `{'cidade': cidade, 'total': total}`.",
+            'No `json.dumps`, monte o dicionário com as duas chaves e passe `ensure_ascii=False`.',
+          ],
           task: 'Escreva uma linha por cidade no CSV com `escritor.writerow`. Depois gere `relatorio` com `json.dumps` contendo `total_rejeitados` e a lista `rejeitados`, usando `ensure_ascii=False` para manter os acentos.',
           code: `import csv
 import io

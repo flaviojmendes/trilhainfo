@@ -168,6 +168,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Gere o seu calendário de revisão',
+          hints: [
+            'São dois laços, um dentro do outro: para cada tema, passe por todos os intervalos.',
+            '`data = inicio + timedelta(days=dias)` e `plano.append((data, tema))`. Os parênteses de dentro criam a tupla.',
+          ],
           task: 'Complete o laço: para cada tema e cada intervalo, calcule a data com `inicio + timedelta(days=dias)` e adicione a tupla `(data, tema)` ao `plano`. Depois, acrescente em `temas` uma lacuna da sua carreira.',
           code: `from datetime import date, timedelta
 

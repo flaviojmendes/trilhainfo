@@ -123,6 +123,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Caçando o defeito na borda',
+          hints: [
+            'Quatro chamadas: um valor de cada lado de cada limite. Depois compare cada resposta com a regra.',
+            'A regra inclui o 18 e o 65. Qual dos dois foi recusado? É esse número, sem aspas, que vai em `idadeComDefeito`.',
+          ],
           task: 'A regra é: aceita de 18 a 65 anos, incluindo 18 e 65. Escreva uma linha `testar(...)` para cada valor-limite (17, 18, 65 e 66) e clique em executar. Leia o console: qual idade teve o resultado errado? Escreva essa idade no lugar de `null` em `idadeComDefeito`.',
           js: `// O sistema sob teste (não precisa mexer aqui)
 function podeContratar(idade) {

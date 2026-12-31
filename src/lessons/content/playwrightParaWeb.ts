@@ -460,6 +460,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Conserte um teste E2E instável',
+          hints: [
+            "Troque uma linha por vez. Primeiro o campo, com `page.getByLabel('CEP')`; depois o botão, pelo papel e pelo nome.",
+            'Apague a espera fixa. `await expect(...).toHaveText(...)` já tenta de novo até o texto chegar.',
+            'O segundo teste tem a mesma forma, com um CEP curto e a mensagem de erro que a página mostra. Leia o código do site para copiar o texto exato.',
+          ],
           task: 'A página da padaria é o site; o código abaixo traz um mini Playwright e dois testes. O primeiro usa classe CSS e uma espera fixa de 300 ms, mas o servidor leva 700 ms: ele falha. Reescreva-o com `getByLabel`, `getByRole` e `expect(...).toHaveText(...)`, e escreva o segundo teste. Não apague as linhas que começam com `// =====`. Leia o console: `✓` passou, `✗` falhou.',
           html,
           css,

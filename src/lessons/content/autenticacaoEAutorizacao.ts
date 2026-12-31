@@ -114,6 +114,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Pare de guardar a senha em texto',
+          hints: [
+            'O sal precisa ser guardado junto do hash, senão não há como recalcular na hora de conferir.',
+            "Em `cadastrar_senha`: `sal = secrets.token_hex(16)` e devolva `sal + '$' + calcular_hash(senha, sal)`.",
+            "Em `conferir_senha`: `sal, esperado = guardado.split('$')`. Recalcule com esse sal e compare com `hmac.compare_digest`.",
+          ],
           task: 'Hoje `cadastrar_senha` guarda a senha como veio. Reescreva usando a função pronta `calcular_hash`: gere um sal com `secrets.token_hex(16)` e devolva o texto `sal$hash`. Depois, em `conferir_senha`, separe o sal do hash com `guardado.split("$")`, recalcule e compare com `hmac.compare_digest`.',
           code: "import hashlib\nimport hmac\nimport secrets\n\n\ndef calcular_hash(senha, sal):\n    # Versão didática de um hash lento. Em projetos reais, use Argon2 ou bcrypt.\n    resultado = (sal + senha).encode()\n    for _ in range(10_000):\n        resultado = hashlib.sha256(resultado).digest()\n    return resultado.hex()\n\n\ndef cadastrar_senha(senha):\n    return senha\n\n\ndef conferir_senha(senha, guardado):\n    return senha == guardado\n\n\nguardado = cadastrar_senha('pao-de-queijo-42')\nprint('No banco:', guardado)\nprint('Senha certa:', conferir_senha('pao-de-queijo-42', guardado))\nprint('Senha errada:', conferir_senha('123456', guardado))",
           solution:
@@ -335,6 +340,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Escreva a regra de acesso às despesas',
+          hints: [
+            'Comece pelo que libera e termine negando. Quem não se encaixa em nenhuma regra cai no 403.',
+            'Uma regra por `if`, cada uma com `return`: sem usuário, dona da despesa, suporte lendo.',
+            "O suporte precisa de duas condições juntas: `usuario['papel'] == 'suporte' and acao == 'ler'`.",
+          ],
           task: 'Complete `verificar_acesso`. Regras: sem usuário, devolve 401. A dona da despesa (`despesa["dono_id"]` igual a `usuario["id"]`) pode qualquer ação: devolve 200. Quem tem papel `suporte` pode **ler** qualquer despesa (200), mas não editar nem apagar. Todo o resto devolve 403.',
           code: "ana = {'id': 1, 'papel': 'pessoa'}\nbruno = {'id': 2, 'papel': 'pessoa'}\nsuporte = {'id': 9, 'papel': 'suporte'}\ndespesa_da_ana = {'id': 7, 'dono_id': 1, 'valor': 412.9}\n\n\ndef verificar_acesso(usuario, acao, despesa):\n    if usuario is None:\n        return 401\n    return 200\n\n\nprint('Bruno lendo a despesa da Ana:', verificar_acesso(bruno, 'ler', despesa_da_ana))",
           solution:

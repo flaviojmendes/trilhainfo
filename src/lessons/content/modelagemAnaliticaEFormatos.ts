@@ -150,6 +150,11 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Faturamento por categoria e mês',
+          hints: [
+            'O fato guarda os números e os ids; as dimensões guardam os nomes. De qual tabela vem cada coluna pedida?',
+            'Dois `JOIN` a partir de `fato_vendas`: por `produto_id` e por `data_id`.',
+            'Tudo que está no `SELECT` sem `SUM` entra no `GROUP BY`: `categoria` e `mes`.',
+          ],
           task: 'Junte o fato com `dim_produto` e `dim_data` e devolva `categoria`, `mes` e `faturamento` (soma de `valor`), uma linha por categoria e mês.',
           setup: estrela,
           query: `SELECT produto_id, SUM(valor) AS faturamento
@@ -179,6 +184,10 @@ ORDER BY d.mes, faturamento DESC;`,
         {
           type: 'sql',
           title: 'Feriados por região',
+          hints: [
+            'A consulta já sabe a região. Falta a dimensão que sabe se o dia é feriado.',
+            'Junte `dim_data` por `data_id` e agrupe por `regiao` e `feriado`.',
+          ],
           task: 'Compare o faturamento em feriados e dias normais por região: devolva `regiao`, `feriado` (o 0 ou 1 de `dim_data`) e `faturamento`.',
           setup: estrela,
           query: `SELECT l.regiao, SUM(f.valor) AS faturamento
@@ -285,6 +294,11 @@ ORDER BY l.regiao, d.feriado;`,
         {
           type: 'sql',
           title: 'Vendas pela cidade da época',
+          hints: [
+            'A Joana tem duas linhas em `dim_cliente`, cada uma com o seu período. Qual delas valia no dia da compra?',
+            'O `ON` precisa de duas condições: o mesmo cliente **e** a data do fato entre `valido_de` e `valido_ate`.',
+            'Se o total passar de 270, o mesmo pedido casou com duas versões. Tire o filtro de "atual" e confira o `BETWEEN`.',
+          ],
           task: 'A consulta usa a cidade **atual** de cada cliente e joga todas as compras da Joana em São Paulo. Corrija o JOIN para usar a versão válida na data de cada pedido (`f.data BETWEEN d.valido_de AND d.valido_ate`), devolvendo `cidade` e `faturamento`.',
           setup: `CREATE TABLE dim_cliente (
   cliente_sk INTEGER PRIMARY KEY,
@@ -407,6 +421,10 @@ GROUP BY d.cidade;`,
         {
           type: 'python',
           title: 'De linhas para colunas',
+          hints: [
+            'Comece com as três listas vazias dentro do dicionário e preencha percorrendo as vendas uma vez.',
+            "Dentro do laço, `colunas['cidade'].append(venda['cidade'])`, e o mesmo para as outras duas. O total soma `colunas['valor']`.",
+          ],
           task: 'Transforme a lista `vendas` (uma linha por venda) no dicionário `colunas`, com uma lista por coluna (`data`, `cidade`, `valor`), na mesma ordem. Depois calcule `total` somando só a lista de valores. Veja no fim a diferença de tamanho depois de comprimir.',
           code: `import json
 import zlib

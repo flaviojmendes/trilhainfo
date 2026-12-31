@@ -590,6 +590,11 @@ Here are the accessible roles:
         {
           type: 'playground',
           title: 'Uma inscrição testável',
+          hints: [
+            'O teste procura o que a pessoa percebe: o rótulo, o botão e a mensagem. Uma `div` clicável não é um botão para ele.',
+            'Em JSX, `for` se escreve `htmlFor`, e ele precisa ser igual ao `id` do campo.',
+            '`role="alert"` vai no elemento do erro e `role="status"` no da confirmação. O texto continua o mesmo.',
+          ],
           task: 'Ajuste o componente sem mudar o que ele faz: ligue o campo a um `label` com o texto **E-mail**, troque a `div` por um `<button>`, mostre o erro num elemento com `role="alert"` e a confirmação num elemento com `role="status"`.',
           framework: 'react',
           height: 220,

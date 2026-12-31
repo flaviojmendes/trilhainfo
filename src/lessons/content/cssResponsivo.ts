@@ -282,6 +282,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Vitrine da confeitaria',
+          hints: [
+            'Comece pelas imagens: enquanto elas forem mais largas que a tela, sempre haverá rolagem horizontal.',
+            'Uma media query envolve regras inteiras: `@media (min-width: 40rem) { .seletor { ... } }`. Confira se as duas chaves fecham.',
+            'Dentro dela, mude só as colunas: `grid-template-columns: repeat(2, 1fr)`. Com `40rem` valendo 640px, o efeito aparece ao arrastar para 800px.',
+          ],
           task: 'Deixe as imagens fluidas e, a partir de `40rem`, mostre os produtos em duas ou mais colunas com `grid-template-columns` dentro de uma media query `min-width`. Arraste a largura da prévia entre 320px e 1024px para conferir.',
           html: '<main class="vitrine">\n  <article class="item">\n    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22360%22%3E%3Crect width=%22600%22 height=%22360%22 fill=%22%23e8cfa8%22/%3E%3C/svg%3E" alt="Bolo de fubá inteiro numa travessa">\n    <h2>Bolo de fubá</h2>\n    <p>Receita da vó, com erva-doce.</p>\n  </article>\n  <article class="item">\n    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22360%22%3E%3Crect width=%22600%22 height=%22360%22 fill=%22%23d9a066%22/%3E%3C/svg%3E" alt="Fatias de pão de mel com cobertura de chocolate">\n    <h2>Pão de mel</h2>\n    <p>Recheado com doce de leite.</p>\n  </article>\n  <article class="item">\n    <img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22600%22 height=%22360%22%3E%3Crect width=%22600%22 height=%22360%22 fill=%22%23f2d27a%22/%3E%3C/svg%3E" alt="Bandeja com quindins dourados">\n    <h2>Quindim</h2>\n    <p>Feito com coco fresco.</p>\n  </article>\n</main>',
           css: '*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  font-family: system-ui, sans-serif;\n}\n\n.vitrine {\n  display: grid;\n  gap: 1rem;\n  padding: 1rem;\n}\n\n.item {\n  background: #fff7e8;\n  border: 1px solid #e8cfa8;\n  border-radius: 12px;\n  padding: 1rem;\n}\n\n/* 1. Deixe as imagens fluidas */\n\n/* 2. A partir de 40rem, duas colunas ou mais */\n',

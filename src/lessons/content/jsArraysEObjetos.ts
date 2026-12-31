@@ -551,6 +551,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Filtrar, transformar e encontrar',
+          hints: [
+            'Escolha pela pergunta: quero menos itens (`filter`), quero os itens transformados (`map`) ou quero um item só (`find`)?',
+            'Os três recebem uma função que olha um produto por vez. No `filter` e no `find`, ela responde sim ou não: `(produto) => produto.preco <= 20`.',
+            'Em `buscarPorId`, não esqueça o `return` na frente do `find`: sem ele a função devolve `undefined` sempre.',
+          ],
           task: 'Use o array `produtos` para criar três coisas: `baratos`, só com os produtos de preço até R$ 20 (use `filter`); `nomes`, só com os nomes de todos os produtos (use `map`); e a função `buscarPorId(id)`, que devolve o produto com aquele id (use `find`).',
           js: 'const produtos = [\n  { id: 1, nome: "Caderno", preco: 15, emEstoque: true },\n  { id: 2, nome: "Mochila", preco: 120, emEstoque: false },\n  { id: 3, nome: "Caneta", preco: 3, emEstoque: true },\n  { id: 4, nome: "Estojo", preco: 25, emEstoque: true },\n];\n\n// 1. Produtos com preço até 20\nconst baratos = [];\n\n// 2. Os nomes de todos os produtos\nconst nomes = [];\n\n// 3. O produto com o id recebido\nfunction buscarPorId(id) {\n}\n\nconsole.log(baratos);\nconsole.log(nomes);\nconsole.log(buscarPorId(3));\n',
           checks: [

@@ -173,6 +173,11 @@ published 3 days ago by dev8812 <dev8812@proton.me>`,
         {
           type: 'playground',
           title: 'Exponha o erro da divisão de conta',
+          hints: [
+            'Escolha uma conta que não divide exato, como R$ 100 entre 3, e some as partes. O resultado volta a ser o total?',
+            'Arredondar cada parte cria ou perde centavos. Arredonde para baixo com `Math.floor` e calcule quantos centavos sobraram.',
+            'Distribua a sobra: as primeiras pessoas, na quantidade de centavos que sobrou, recebem `base + 1`.',
+          ],
           task: 'Escreva pelo menos duas verificações suas com `verificar`, incluindo contas que não dividem exato. Veja quais falham, corrija `dividirConta` e rode até todas passarem.',
           js: `// Pedido: "Divida a conta do restaurante entre as pessoas, em centavos.
 // A soma das partes tem que dar exatamente o total.

@@ -273,6 +273,11 @@ Diferenciais:
         {
           type: 'python',
           title: 'Compare a vaga com o currículo',
+          hints: [
+            'Uma decisão por palavra: ela está no currículo ou não? As duas listas são os dois lados do `if`.',
+            'Ponha `.lower()` nos dois lados: `palavra.lower() in curriculo.lower()`.',
+            'Na última frase do currículo, conte o que a pessoa fez usando a palavra `comunicação`.',
+          ],
           task: 'Complete o laço para separar as palavras da vaga em `encontradas` e `faltando`, sem diferenciar maiúsculas de minúsculas (use `.lower()` dos dois lados). Depois, ajuste a última frase do `curriculo`: a pessoa de fato apresentou os resultados para a dona da padaria, então pode escrever a palavra `comunicação` com verdade.',
           code: `vaga = """
 Requisitos: SQL, Python, Git e comunicação.

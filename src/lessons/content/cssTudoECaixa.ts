@@ -271,6 +271,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Etiquetas do mesmo tamanho',
+          hints: [
+            'Por que o `width` é ignorado? Veja qual é o `display` padrão de um `span`.',
+            'Elementos `inline` ignoram largura. `inline-block` continua na mesma linha e aceita `width` ou `min-width`.',
+          ],
           task: 'As etiquetas da loja deveriam ter todas pelo menos 120px de largura, mas o `width` não pega. Mude o `display` delas.',
           html: '<p>\n  Bolo de fubá\n  <span class="etiqueta">Novo</span>\n  <span class="etiqueta">Promoção</span>\n  <span class="etiqueta">Frete grátis</span>\n</p>',
           css: '.etiqueta {\n  width: 120px;\n  padding: 4px 8px;\n  background: #ffe8a3;\n  border-radius: 999px;\n  text-align: center;\n}\n',
@@ -393,6 +397,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Card de inscrição',
+          hints: [
+            'Resolva de dentro para fora: `padding`, depois `border`, depois `margin`. Olhe a prévia a cada linha.',
+            'Cantos arredondados são `border-radius`. Para centralizar, o card precisa de `max-width: 22rem` e margem lateral `auto`.',
+            'O botão é um link, e link nasce `inline`. Mude o `display` dele para `inline-block` antes de ajustar o `padding`.',
+          ],
           task: 'Siga os comentários no CSS. Dica: `margin: 0 auto` centraliza um bloco que tem largura menor que o pai.',
           html: '<article class="card">\n  <h2>Curso gratuito de informática</h2>\n  <p>Aulas aos sábados na biblioteca do bairro. Traga só a vontade de aprender.</p>\n  <a class="botao" href="#inscricao">Quero me inscrever</a>\n</article>',
           css: '*,\n*::before,\n*::after {\n  box-sizing: border-box;\n}\n\nbody {\n  font-family: system-ui, sans-serif;\n  background: #f4f1ea;\n}\n\n.card {\n  background: white;\n  /* 1. espaço interno, borda e cantos arredondados */\n  /* 2. largura máxima de 22rem, centralizado */\n}\n\n.botao {\n  background: #1f6f50;\n  color: white;\n  text-decoration: none;\n  /* 3. vire uma caixa de verdade, com espaço interno */\n}\n',

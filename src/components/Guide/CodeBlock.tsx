@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PiCheck, PiCopy } from 'react-icons/pi';
+import { HighlightedCode } from '../Code';
 import { Inline, plain } from './inline';
 
 export function CodeBlock({
@@ -44,7 +45,9 @@ export function CodeBlock({
         </span>
       </div>
       <pre role="region" aria-label={`Código: ${caption ? plain(caption) : language}`} tabIndex={0}>
-        <code>{code}</code>
+        <code>
+          <HighlightedCode code={code} language={language} />
+        </code>
       </pre>
       {output && (
         <div className="guide-code-output">

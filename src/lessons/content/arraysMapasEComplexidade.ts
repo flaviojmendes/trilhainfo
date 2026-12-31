@@ -173,6 +173,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Deduplicar a lista do mutirão',
+          hints: [
+            'Duas estruturas, dois trabalhos: o `set` responde se já viu, a lista guarda a ordem.',
+            'Para cada item que não está em `vistos`: `vistos.add(item)` e `resultado.append(item)`.',
+          ],
           task: 'A planilha de inscrições do mutirão tem e-mails repetidos. Escreva `remover_repetidos(itens)` que mantém a **primeira aparição** de cada item, na ordem original, guardando o que já viu num `set` (crie com `set()`). O atalho `list(set(itens))` perde a ordem.',
           code: 'def remover_repetidos(itens):\n    return list(set(itens))\n\n\nprint(remover_repetidos([3, 1, 3, 2, 1]))  # esperado: [3, 1, 2]',
           solution:
@@ -294,6 +298,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'A apuração do sabor de pizza',
+          hints: [
+            'Se todo sabor termina com 1, o que acontece na segunda vez que ele aparece?',
+            '`contagem.get(voto, 0) + 1` soma ao que já existe. Em `mais_votado`, trate a lista vazia antes de procurar o maior.',
+          ],
           task: 'A turma votou no sabor da pizza da confraternização. Corrija `contar(votos)` para devolver quantos votos cada sabor teve e `mais_votado(votos)` para devolver o vencedor. Em empate, vence o que apareceu primeiro; se ninguém votou, devolva `None`.',
           code: 'def contar(votos):\n    contagem = {}\n    for voto in votos:\n        contagem[voto] = 1\n    return contagem\n\n\ndef mais_votado(votos):\n    contagem = contar(votos)\n    return max(contagem, key=contagem.get)\n\n\nprint(contar(["calabresa", "mussarela", "calabresa"]))',
           solution:
@@ -443,6 +451,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Conserte o vale-presente',
+          hints: [
+            'Siga o código com `[50]` e alvo 100. No momento da busca, o próprio 50 já está no dicionário?',
+            'Procure o complemento primeiro e só depois guarde o preço atual. Basta trocar a ordem de duas partes do laço.',
+          ],
           task: 'Esta versão às vezes usa o **mesmo produto duas vezes**: com o preço 50 e alvo 100, ela responde `(0, 0)`. Descubra a causa comparando com o rastreamento acima e corrija. A função devolve as duas posições, a menor primeiro, ou `None` se não houver par.',
           code: 'def dois_somam(precos, alvo):\n    vistos = {}\n    for i, preco in enumerate(precos):\n        vistos[preco] = i\n        falta = alvo - preco\n        if falta in vistos:\n            return (vistos[falta], i)\n    return None\n\n\nprint(dois_somam([30, 50, 70], 100))  # esperado: (0, 2)',
           solution:
@@ -615,6 +627,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'A melhor sequência de vendas',
+          hints: [
+            'Ao andar um dia, a janela perde o dia que ficou para trás e ganha o que entrou. O resto da soma continua igual.',
+            'No laço: `soma += vendas[i] - vendas[i - k]` e depois `melhor = max(melhor, soma)`.',
+            'Antes de tudo, os limites: `if k <= 0 or k > len(vendas): return None`. A lista vazia já cai aí.',
+          ],
           task: 'Complete `maior_soma_janela(vendas, k)` deslizando a janela dentro do laço. Trate os limites: se `k` for menor ou igual a zero, ou maior que a quantidade de dias (inclusive lista vazia), devolva `None`. Não some a janela inteira de novo a cada volta.',
           code: 'def maior_soma_janela(vendas, k):\n    soma = sum(vendas[:k])\n    melhor = soma\n    for i in range(k, len(vendas)):\n        # entra vendas[i], sai vendas[i - k]\n        pass\n    return melhor\n\n\nprint(maior_soma_janela([100, 200, 300, 50], 2))  # esperado: 500',
           solution:

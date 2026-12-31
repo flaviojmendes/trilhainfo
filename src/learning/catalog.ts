@@ -1,16 +1,11 @@
 import { Level, Link, LinkType, RoadmapItem } from '../entity/RoadmapModel';
 import { RoadmapGuide, curriculumReviewedAt } from '../roadmaps/guides';
+import { contentHash } from './hash';
 import { LearningNode, RoadmapCatalog } from './types';
 import { applyContributions } from '../contributions/apply';
 import { Contribution } from '../contributions/types';
 
-export function contentHash(value: string): string {
-  let hash = 2166136261;
-  for (let index = 0; index < value.length; index++) {
-    hash = Math.imul(hash ^ value.charCodeAt(index), 16777619);
-  }
-  return (hash >>> 0).toString(16).padStart(8, '0');
-}
+export { contentHash } from './hash';
 
 const foundations: Record<string, string[]> = {
   'curriculum.html': ['curriculum.internet-e-http'],

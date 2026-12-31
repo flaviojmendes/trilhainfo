@@ -98,6 +98,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Pipeline de pedidos da padaria',
+          hints: [
+            'Siga um pedido ruim com o dedo: em qual linha ele deveria sair do caminho?',
+            'Teste o vazio antes do `float`, porque `float("")` quebra. Registre o id e o motivo e use `continue`.',
+            'Depois de converter, teste se é negativo. O que passar grava o número de volta: `linha["valor"] = valor`.',
+          ],
           task: 'Complete `transformar`: rejeite pedidos com `valor` vazio ou negativo (guarde o id e o motivo em `rejeitados`) e converta o valor dos válidos para número com `float`. Rode e leia o resumo.',
           code: `import csv
 import io
@@ -257,6 +262,11 @@ print("Rejeições:", rejeitados)
         {
           type: 'sql',
           title: 'Upsert da carga diária',
+          hints: [
+            'O erro é útil: diz que o par (loja, dia) já existe. A carga precisa saber o que fazer nesse caso.',
+            'Depois do `SELECT`, acrescente `WHERE true` e `ON CONFLICT (loja, dia) DO UPDATE SET ...`. No SQLite, o `WHERE true` evita ambiguidade com `ON`.',
+            '`excluded` é a linha que tentou entrar: `total = excluded.total`.',
+          ],
           task: 'Rode a consulta como está e leia o erro: o par (loja, dia) já existe. Depois acrescente `WHERE true` e `ON CONFLICT (loja, dia) DO UPDATE SET` para atualizar `total` e `carregado_em` com os valores novos (`excluded.total`, `excluded.carregado_em`).',
           setup: `CREATE TABLE vendas_diarias (
   loja TEXT NOT NULL,

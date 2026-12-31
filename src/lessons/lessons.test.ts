@@ -1,6 +1,6 @@
 import { loadCatalog } from '../learning/loaders';
 import { courseLessons, courses, lessons, lessonsByGroup } from '.';
-import { LessonBlock, LessonContent } from './types';
+import { isActivity, isLab, LessonBlock, LessonContent } from './types';
 import { parseFill } from './tools';
 
 const contents = new Map<string, LessonContent>();
@@ -45,6 +45,22 @@ function problems(block: LessonBlock): string[] {
       if (!parseFill(block.template).some((part) => part.kind === 'blank'))
         issues.push('lacuna sem resposta');
       break;
+    case 'predict':
+      if (![block.answer].flat().every((answer) => answer.trim()))
+        issues.push('previsão sem resposta');
+      break;
+    case 'review': {
+      const wrong = block.lines.filter((line) => line.issue);
+      if (!wrong.length) issues.push('revisão sem problema para achar');
+      if (wrong.some((line) => line.kind === 'del'))
+        issues.push('problema em linha removida, que não pode ser marcada');
+      if (!block.lines.some((line) => line.fine))
+        issues.push('revisão sem linha suspeita que está certa');
+      break;
+    }
+    case 'explain':
+      if (block.points.length < 2) issues.push('explicação com menos de dois pontos');
+      break;
     case 'trace': {
       const lines = block.code.split('\n').length;
       if (!block.steps.length) issues.push('rastreamento sem passos');
@@ -79,6 +95,11 @@ function problems(block: LessonBlock): string[] {
       if (block.checks?.length && !block.solution)
         issues.push(`${block.type} com objetivos e sem solução`);
       break;
+  }
+  if (isLab(block) && block.type !== 'terminal') {
+    const hints = block.hints || [];
+    if (hints.length < 2) issues.push(`"${block.title}" com menos de duas dicas`);
+    if (new Set(hints).size !== hints.length) issues.push(`"${block.title}" com dicas repetidas`);
   }
   return issues;
 }
@@ -117,11 +138,7 @@ describe('Aulas', () => {
     });
     const activities = content.sections
       .flatMap((section) => section.blocks)
-      .filter((block) =>
-        ['quiz', 'order', 'classify', 'fill', 'playground', 'terminal', 'sql', 'python'].includes(
-          block.type,
-        ),
-      );
+      .filter((block) => isActivity(block) || block.type === 'playground' || isLab(block));
     if (activities.length < 4) issues.push(`só ${activities.length} atividades`);
     if (content.recap.length < 3) issues.push('resumo curto');
     if (content.cards.length < 4) issues.push('poucos cartões de revisão');

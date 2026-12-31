@@ -30,6 +30,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Escreva suas primeiras linhas',
+          hints: [
+            'Copie o formato da primeira linha: `print`, parênteses e, se for texto, aspas.',
+            'A conta vai sem aspas. `print("7 * 8")` mostra o texto; `print(7 * 8)` mostra o resultado.',
+          ],
           task: 'Complete o programa para mostrar três linhas: a saudação que já está lá, a frase `Estou aprendendo Python` e o resultado da conta `7 * 8` (o `*` é a multiplicação).',
           code: 'print("Olá, Trilha Info")\n# escreva as outras duas linhas abaixo\n',
           solution: 'print("Olá, Trilha Info")\nprint("Estou aprendendo Python")\nprint(7 * 8)\n',
@@ -174,6 +178,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'A conta da lanchonete',
+          hints: [
+            'Primeiro crie `total`, depois monte a frase. Rode depois de cada passo.',
+            'Numa f-string, o `f` vem antes das aspas e cada variável vai entre chaves: `f"{quantidade} x {produto}"`.',
+            'Para duas casas decimais, acrescente `:.2f` dentro das chaves: `{total:.2f}`.',
+          ],
           task: 'Crie a variável `total` com o preço vezes a quantidade e mostre exatamente a frase `3 x Coxinha = R$ 19.50`, usando uma f-string com as variáveis (não escreva os números à mão).',
           code: 'produto = "Coxinha"\npreco = 6.5\nquantidade = 3\n\n# crie a variável total\n\n# mostre: 3 x Coxinha = R$ 19.50\n',
           solution:
@@ -265,6 +274,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Calcule o frete',
+          hints: [
+            'Desenhe a régua: abaixo de 100, de 100 a 200, acima de 200. Comece por uma ponta.',
+            'Se o primeiro teste for `valor_compra > 200`, o `elif` só precisa checar `>= 100`. O que sobrar cai no `else`.',
+          ],
           task: 'Escreva o `if`/`elif`/`else` com as regras da loja (acima de 200: grátis; de 100 a 200: R$ 10; abaixo de 100: R$ 25) e mostre `Frete: R$ 10` para a compra de 150. Depois, troque `valor_compra` para 250 e 40 e confira se o resultado muda.',
           code: 'valor_compra = 150\nfrete = 0\n\n# escreva as regras aqui\n\nprint(f"Frete: R$ {frete}")\n',
           solution:
@@ -383,6 +396,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'A tabuada que parou cedo',
+          hints: [
+            'Rode e conte as linhas. Onde a tabuada começa e onde ela para?',
+            '`range(a, b)` começa em `a` e para **antes** de `b`. Para incluir o 10, o segundo número precisa ser maior que ele.',
+          ],
           task: 'Este programa deveria mostrar a tabuada do 7 de `7 x 1` até `7 x 10`, mas tem um erro clássico. Rode, descubra o que falta e corrija.',
           code: 'for i in range(1, 10):\n    print(f"7 x {i} = {7 * i}")\n',
           solution: 'for i in range(1, 11):\n    print(f"7 x {i} = {7 * i}")\n',
@@ -399,6 +416,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Quantos meses para juntar mil reais?',
+          hints: [
+            'O laço repete enquanto falta dinheiro. O que precisa mudar a cada volta, além do dinheiro?',
+            'A nova linha fica dentro do `while`, com o mesmo recuo da linha que soma: `meses = meses + 1`.',
+          ],
           task: 'Você guarda R$ 150 por mês e quer chegar a R$ 1000. O laço já soma o dinheiro, mas esquece de contar os meses. Faça `meses` aumentar 1 a cada volta e rode: a resposta deve ser `7 meses`.',
           code: 'meta = 1000\nguardado = 0\nmeses = 0\n\nwhile guardado < meta:\n    guardado = guardado + 150\n\nprint(f"Você chega lá em {meses} meses, com R$ {guardado}")\n',
           solution:
@@ -494,6 +515,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Boletim automático',
+          hints: [
+            '`print` mostra na tela; `return` entrega o valor para quem chamou. Uma função que só mostra devolve `None`.',
+            'Em `situacao`, teste da maior nota para a menor. Assim, quem chega ao `elif` já não alcançou 7.',
+          ],
           task: 'Corrija `calcular_media` para **devolver** a média em vez de mostrar. Depois, complete `situacao(media)`: devolve `"Aprovado"` se a média for 7 ou mais, `"Recuperação"` se for 5 ou mais, e `"Reprovado"` nos outros casos.',
           code: 'def calcular_media(n1, n2, n3):\n    media = (n1 + n2 + n3) / 3\n    print(media)\n\n\ndef situacao(media):\n    return ""\n\n\nm = calcular_media(7, 8, 9)\nprint("Média:", m)\nprint("Situação:", situacao(m))\n',
           solution:

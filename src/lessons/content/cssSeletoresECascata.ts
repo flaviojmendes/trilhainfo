@@ -236,6 +236,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Vista um card usando classes',
+          hints: [
+            'Classe no HTML é `class="card"`; no CSS ela ganha um ponto na frente: `.card { }`.',
+            'Fundo é `background-color`, cor do texto é `color`, e o sublinhado do link sai com `text-decoration: none`.',
+            'O estado do mouse é uma regra separada: `.card-link:hover { }`. Ponha algo que mude de verdade ali dentro.',
+          ],
           task: 'O HTML já tem as classes. Escreva as regras no CSS para cada objetivo e veja a prévia mudar.',
           html: '<article class="card">\n  <h2 class="card-titulo">Feira de domingo</h2>\n  <p class="card-texto">Frutas e verduras fresquinhas a partir das 7h, na praça central.</p>\n  <a class="card-link" href="#mapa">Ver no mapa</a>\n</article>',
           css: '/* 1. Dê ao .card uma cor de fundo (background-color) */\n/* 2. Mude a cor do título .card-titulo */\n/* 3. Tire o sublinhado do .card-link (text-decoration: none) */\n/* 4. Crie uma regra .card-link:hover para o mouse */\n\n.card {\n  padding: 16px;\n}\n',
@@ -379,6 +384,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Conserte o alerta cinza',
+          hints: [
+            'Duas regras pintam esse parágrafo. Compare a força das duas: qual delas tem um `#id` no seletor?',
+            'Um `id` vence qualquer quantidade de classes. Dê à regra do alerta a mesma força, incluindo o `id` no seletor dela.',
+            '`#avisos .alerta` tem um id e uma classe, então vence `#avisos p`, que tem um id e uma tag.',
+          ],
           task: 'O parágrafo `.alerta` deveria ficar vermelho, mas aparece cinza. Descubra qual regra está vencendo e conserte **sem** usar `!important`.',
           html: '<section id="avisos">\n  <p class="alerta">A biblioteca fecha mais cedo nesta sexta.</p>\n  <p>No sábado, horário normal.</p>\n</section>',
           css: '#avisos p {\n  color: #555555;\n}\n\n.alerta {\n  color: #c0392b;\n  font-weight: bold;\n}\n',

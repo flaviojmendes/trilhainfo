@@ -198,6 +198,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Sessão exploratória: Clube de Descontos',
+          hints: [
+            'Ataque um campo por vez e tente ser uma pessoa real: nome com acento, senha curta, CEP com letras, pressa no botão.',
+            'Leia a regra que a tela mostra e teste bem no limite dela. Se pede 8 caracteres, tente 7.',
+            "Cada nota é um texto na lista, entre aspas e com vírgula no fim: `'BUG: senha com 7 caracteres é aceita',`.",
+          ],
           task: 'Use a aba de resultado como pessoa usuária: tente nomes com acento, senhas no limite, CEPs estranhos e cliques rápidos. A cada descoberta, adicione uma nota na lista `anotacoes`, começando com `BUG:`, `PERGUNTA:` ou `IDEIA:`, e execute de novo para ver o diário. Não mexa no código abaixo da linha marcada: você está testando, não corrigindo.',
           html: `<main>
   <h1>Clube de Descontos</h1>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import {
   PiArrowLeft,
   PiArrowRight,
+  PiArrowUp,
   PiArrowUpRight,
   PiCheckBold,
   PiClock,
@@ -13,13 +14,14 @@ import { activityKey, LessonPlace, lessonUrl } from '../../lessons';
 import {
   cardKey,
   enrollCards,
+  isSolved,
   lessonScore,
   localDay,
   useLessonRecord,
 } from '../../lessons/progress';
-import { LessonContent, LessonMeta } from '../../lessons/types';
+import { isLab, LessonContent, LessonMeta } from '../../lessons/types';
 import { Checklist } from '../Guide/Checklist';
-import { Inline } from '../Guide/inline';
+import { Inline, plain } from '../Guide/inline';
 import { LessonContext } from './context';
 import { Flashcards } from './Flashcards';
 import { LessonBlockView } from './LessonBlock';
@@ -27,6 +29,7 @@ import '../Guide/guide.css';
 import './lesson.css';
 
 const closingId = 'fechamento';
+const labAnchor = (key: string) => `pratica-${key.replace(':', '-')}`;
 
 export function LessonView({ lesson, place }: { lesson: LessonMeta; place: LessonPlace }) {
   const [content, setContent] = useState<LessonContent | null>(null);
@@ -56,6 +59,14 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   const score = lessonScore(record);
   const percent = done ? 100 : Math.round((reached / total) * 100);
   const ids = [...sections.map((section) => section.id), closingId];
+  const labs = sections.flatMap((section) =>
+    section.blocks.flatMap((block, index) =>
+      isLab(block)
+        ? [{ key: activityKey(section.id, index), title: block.title, section: section.id }]
+        : [],
+    ),
+  );
+  const pending = labs.filter((lab) => !isSolved(record, lab.key));
 
   useEffect(() => {
     const target = focusTarget.current;
@@ -235,14 +246,29 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                       <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                       {section.title}
                     </h2>
-                    {section.blocks.map((block, blockIndex) => (
-                      <LessonBlockView
-                        key={blockIndex}
-                        block={block}
-                        lessonId={lesson.id}
-                        activityId={activityKey(section.id, blockIndex)}
-                      />
-                    ))}
+                    {section.blocks.map((block, blockIndex) => {
+                      const key = activityKey(section.id, blockIndex);
+                      const view = (
+                        <LessonBlockView
+                          key={blockIndex}
+                          block={block}
+                          lessonId={lesson.id}
+                          activityId={key}
+                        />
+                      );
+                      return isLab(block) ? (
+                        <div
+                          key={blockIndex}
+                          id={labAnchor(key)}
+                          className="lesson-lab"
+                          tabIndex={-1}
+                        >
+                          {view}
+                        </div>
+                      ) : (
+                        view
+                      );
+                    })}
                     {index === visible - 1 && (
                       <div className="lesson-continue">
                         <button
@@ -320,6 +346,35 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                         <PiArrowUpRight aria-hidden="true" />
                       </Link>
                     </div>
+                    {pending.length > 0 && (
+                      <div className="lesson-pending">
+                        <p>
+                          <strong>
+                            {pending.length === 1
+                              ? 'Falta uma prática para fechar bem.'
+                              : `Faltam ${pending.length} práticas para fechar bem.`}
+                          </strong>{' '}
+                          É no exercício que você descobre o que já sabe fazer.
+                        </p>
+                        <ul>
+                          {pending.map((lab) => (
+                            <li key={lab.key}>
+                              <a
+                                href={`#${labAnchor(lab.key)}`}
+                                onClick={(event) => {
+                                  event.preventDefault();
+                                  const target = document.getElementById(labAnchor(lab.key));
+                                  target?.focus({ preventScroll: true });
+                                  target?.scrollIntoView?.({ block: 'start' });
+                                }}
+                              >
+                                <PiArrowUp aria-hidden="true" /> {plain(lab.title)}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
                     <div className="lesson-complete" data-done={done || undefined}>
                       {done ? (
                         <p role="status">
@@ -330,7 +385,8 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                         </p>
                       ) : (
                         <button type="button" className="lesson-button" onClick={complete}>
-                          <PiCheckBold aria-hidden="true" /> Concluir aula
+                          <PiCheckBold aria-hidden="true" />{' '}
+                          {pending.length ? 'Concluir assim mesmo' : 'Concluir aula'}
                         </button>
                       )}
                       {done && next && (

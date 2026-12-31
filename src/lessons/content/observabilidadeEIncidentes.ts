@@ -114,6 +114,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Contando erros a partir dos logs',
+          hints: [
+            'Qual comparação deixa o 500 entrar e o 404 de fora?',
+            'Dentro do mesmo `if evento["status"] >= 500`, some em `erros` e em `erros_por_rota`, usando `.get(rota, 0) + 1`.',
+            'A `taxa` se calcula uma vez, depois do laço: `erros / len(linhas)`.',
+          ],
           task: 'Cada linha é um log em JSON. Conte quantas requisições tiveram erro de servidor (status 500 ou mais), calcule a `taxa` de erro (erros dividido pelo total) e preencha `erros_por_rota` com quantos erros cada rota teve.',
           code: 'import json\n\nlinhas = [\n    \'{"nivel": "info", "rota": "/pedidos", "status": 200, "ms": 120}\',\n    \'{"nivel": "info", "rota": "/pedidos", "status": 201, "ms": 180}\',\n    \'{"nivel": "error", "rota": "/pagamento", "status": 502, "ms": 3000}\',\n    \'{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 45}\',\n    \'{"nivel": "error", "rota": "/pagamento", "status": 504, "ms": 5000}\',\n    \'{"nivel": "warn", "rota": "/pedidos", "status": 404, "ms": 30}\',\n    \'{"nivel": "info", "rota": "/cardapio", "status": 200, "ms": 50}\',\n    \'{"nivel": "error", "rota": "/pagamento", "status": 500, "ms": 900}\',\n]\n\nerros = 0\nerros_por_rota = {}\n\nfor linha in linhas:\n    evento = json.loads(linha)\n    # se evento["status"] for 500 ou mais:\n    #   some 1 em erros e 1 na rota do evento\n    pass\n\ntaxa = 0\n\nprint(f"Erros 5xx: {erros} de {len(linhas)} ({taxa:.1%})")\nprint("Por rota:", erros_por_rota)\n',
           solution:
@@ -279,6 +284,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Calculando o orçamento de erros do mês',
+          hints: [
+            'O SLI fala do que deu certo; o orçamento fala do que pode dar errado. Comece pelo número de requisições boas.',
+            '`orcamento = total * (1 - slo)`. O `gasto` compara as falhas reais com esse número, em porcentagem.',
+          ],
           task: 'O checkout recebeu 1.200.000 requisições no mês e 1.500 falharam. A meta é 99,9%. Calcule o `sli`, o `orcamento` (quantas falhas a meta permite), o `gasto` (que porcentagem do orçamento já foi usada) e diga em `dentro_do_slo` se a meta foi cumprida.',
           code: 'total = 1_200_000\nfalhas = 1_500\nslo = 0.999\n\nsli = 0             # fração de requisições boas\norcamento = 0       # total x (1 - slo)\ngasto = 0           # falhas / orcamento x 100\ndentro_do_slo = True\n\nprint(f"SLI: {sli:.3%}")\nprint(f"Orçamento: {orcamento:.0f} falhas | gasto: {gasto:.0f}%")\nprint("Dentro do SLO?", dentro_do_slo)\n',
           solution:

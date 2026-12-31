@@ -340,6 +340,11 @@ formulario.addEventListener('submit', (evento) => {
         {
           type: 'playground',
           title: 'Um botão de curtir de verdade',
+          hints: [
+            'Separe as duas partes: o que a função faz e quando ela roda. Teste cada linha clicando na prévia.',
+            "Texto é `contador.textContent = curtidas`, classe é `classList.add('curtido')` e atributo é `setAttribute('aria-pressed', 'true')`.",
+            "Para ligar ao clique, passe a função sem parênteses: `addEventListener('click', curtir)`. Com `curtir()` ela rodaria na hora.",
+          ],
           task: 'Complete a função `curtir` para somar 1, mostrar o número no contador, colocar a classe `curtido` no botão e mudar `aria-pressed` para `"true"`. Depois, ligue a função ao clique. Teste clicando na prévia.',
           html: `<article class="cartao">
   <h2>Pastel de feira</h2>
@@ -532,6 +537,11 @@ caixa.textContent = comentario;
         {
           type: 'playground',
           title: 'Busca que filtra enquanto você digita',
+          hints: [
+            'Resolva `renderizar` primeiro: enquanto a lista não aparecer, não dá para saber se o filtro funciona.',
+            'Criar, preencher, encaixar: `createElement`, depois `textContent`, depois `lista.append(item)`.',
+            "Para ignorar maiúsculas, compare os dois lados em minúsculas: `fruta.toLowerCase().includes(termo)`. E ligue a busca com `addEventListener('input', filtrar)`.",
+          ],
           task: 'Termine a função `renderizar` (criar, preencher, encaixar) para a lista aparecer. Depois faça `filtrar` mostrar só as frutas que contêm o texto digitado, sem diferenciar maiúsculas, e ligue `filtrar` ao evento `input` do campo.',
           html: `<label for="busca">Buscar fruta</label>
 <input id="busca" type="search" placeholder="Ex.: manga">

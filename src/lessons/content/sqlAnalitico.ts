@@ -92,6 +92,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'O frete que dobrou',
+          hints: [
+            'Rode sem o `SUM` e olhe as linhas: quantas vezes o frete de um mesmo pedido aparece?',
+            'Juntar com itens repete o pedido uma vez por item. Se a conta é só do frete, a tabela de itens é necessária?',
+          ],
           task: 'A consulta abaixo diz que o frete total dos pedidos entregues é 91, mas o financeiro jura que é 53. Rode, entenda por que a conta inflou e corrija para devolver o valor certo.',
           setup: delivery,
           query: `SELECT SUM(p.frete) AS frete_total
@@ -150,6 +154,11 @@ WHERE status = 'entregue';`,
         {
           type: 'sql',
           title: 'Ticket médio por cidade',
+          hints: [
+            'O ticket médio é a média dos **totais dos pedidos**. Quantos pedidos cada cidade teve?',
+            'Primeiro passo, na CTE: uma linha por pedido, com `SUM(i.quantidade * i.preco)` e `GROUP BY p.id`.',
+            'Segundo passo: junte a CTE com `clientes`, agrupe por cidade e use `AVG` sobre o total.',
+          ],
           task: 'A consulta calcula a média por **item**, não por pedido. Reescreva com uma CTE: primeiro o total de cada pedido entregue, depois a média desses totais por cidade, com as colunas `cidade` e `ticket_medio`.',
           setup: delivery,
           query: `-- Errado: isto é a média por ITEM, não por pedido
@@ -216,6 +225,10 @@ ORDER BY ticket_medio DESC;`,
         {
           type: 'sql',
           title: 'Pedidos por faixa de valor',
+          hints: [
+            'O `CASE` testa de cima para baixo e para no primeiro verdadeiro. Depois de "abaixo de 30", o próximo só precisa do limite de cima.',
+            "`WHEN total <= 50 THEN 'médio'` e, para o resto, `ELSE 'grande'`. Sem `ELSE`, o que sobra vira `NULL`.",
+          ],
           task: 'Complete o `CASE`: total abaixo de 30 é `pequeno` (já feito), de 30 até 50 é `médio`, acima de 50 é `grande`. O resultado deve ter as colunas `faixa` e `pedidos`.',
           setup: delivery,
           query: `${totaisCte}
@@ -299,6 +312,10 @@ GROUP BY faixa;`,
         {
           type: 'sql',
           title: 'Faturamento por mês',
+          hints: [
+            'Para agrupar por mês, todas as datas do mês precisam virar o mesmo texto.',
+            "`strftime('%Y-%m', data)` devolve `2026-08`. Use no `SELECT` com o apelido `mes` e agrupe por ele.",
+          ],
           task: 'A consulta agrupa por dia. Mude para agrupar por mês, com as colunas `mes` (no formato `2026-08`) e `faturamento`, ordenada do mês mais antigo para o mais novo.',
           setup: delivery,
           query: `SELECT p.data, SUM(i.quantidade * i.preco) AS faturamento
@@ -394,6 +411,11 @@ ORDER BY mes;`,
         {
           type: 'sql',
           title: 'Ranking de clientes em cada cidade',
+          hints: [
+            '`GROUP BY` juntaria as linhas. Aqui todas continuam, e cada uma ganha um número.',
+            '`PARTITION BY` diz onde o ranking recomeça e `ORDER BY`, dentro do `OVER`, diz quem vem primeiro.',
+            '`RANK() OVER (PARTITION BY cidade ORDER BY gasto DESC) AS posicao`.',
+          ],
           task: 'Adicione a coluna `posicao`: o ranking de cada cliente pelo `gasto`, do maior para o menor, recomeçando em cada cidade. Use `RANK() OVER (PARTITION BY ... ORDER BY ...)`.',
           setup: delivery,
           query: `WITH gastos AS (
@@ -441,6 +463,10 @@ ORDER BY cidade, posicao;`,
         {
           type: 'sql',
           title: 'Acumulado e variação mês a mês',
+          hints: [
+            'Acumulado é a mesma soma, com uma janela que cresce a cada mês: `SUM(...) OVER (ORDER BY mes)`.',
+            '`LAG(faturamento) OVER (ORDER BY mes)` traz o valor da linha anterior. A variação é o atual menos ele.',
+          ],
           task: 'A partir da CTE `mensal`, adicione `acumulado` (soma do faturamento até aquele mês, com `SUM(...) OVER (ORDER BY mes)`) e `variacao` (faturamento menos o do mês anterior, com `LAG`).',
           setup: delivery,
           query: `${mensalCte}
@@ -527,6 +553,11 @@ ORDER BY mes;`,
         {
           type: 'sql',
           title: 'Um cadastro por e-mail',
+          hints: [
+            'O `DISTINCT` só junta linhas idênticas em todas as colunas. O que muda entre as versões da mesma pessoa?',
+            'Numere as versões de cada e-mail, da mais nova para a mais antiga, com `ROW_NUMBER() OVER (PARTITION BY email ORDER BY atualizado_em DESC)`.',
+            'Não dá para filtrar a janela no mesmo `SELECT`. Coloque-a numa CTE e filtre fora com `WHERE versao = 1`.',
+          ],
           task: 'A tabela `cadastros_brutos` tem versões repetidas. Devolva **uma linha por e-mail**, a mais recente (`atualizado_em`), com as colunas `email`, `nome` e `cidade`. O `DISTINCT` não resolve: descubra por quê.',
           setup: `CREATE TABLE cadastros_brutos (
   email TEXT NOT NULL,
@@ -574,6 +605,11 @@ WHERE versao = 1;`,
         {
           type: 'sql',
           title: 'O funil da loja',
+          hints: [
+            'Quem visitou duas vezes é uma pessoa. Conte pessoas distintas, não eventos.',
+            "`COUNT(DISTINCT CASE WHEN etapa = 'visitou' THEN usuario END)` conta só quem passou por aquela etapa.",
+            'Faça as três contagens numa CTE e calcule a conversão no `SELECT` de fora, com `100.0` para não perder as casas.',
+          ],
           task: 'Devolva uma única linha com `visitaram`, `colocaram_no_carrinho` e `pagaram` (pessoas distintas em cada etapa) e `conversao`: a porcentagem de quem visitou e pagou, arredondada com uma casa (`ROUND(100.0 * pagaram / visitaram, 1)`).',
           setup: `CREATE TABLE eventos (
   usuario INTEGER NOT NULL,

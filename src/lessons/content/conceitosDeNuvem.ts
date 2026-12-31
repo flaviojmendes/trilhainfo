@@ -316,6 +316,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Estimando a conta antes de criar',
+          hints: [
+            'Escreva as unidades ao lado de cada número: servidores × horas × dólar por hora dá dólar.',
+            'Armazenamento e transferência são GB × preço por GB. O `total` soma as três variáveis, sem repetir as contas.',
+          ],
           task: 'Calcule o custo mensal estimado de um ambiente simples. Os preços são ilustrativos, em dólar. Preencha `custo_servidores`, `custo_armazenamento`, `custo_transferencia` e `total`, e imprima o total.',
           code: 'horas_no_mes = 730\n\nservidores = 2\npreco_hora_servidor = 0.0208\n\narmazenamento_gb = 50\npreco_gb_mes = 0.023\n\ntransferencia_gb = 100\npreco_gb_saida = 0.09\n\n# custo = quantidade x preço (servidores também multiplicam pelas horas)\ncusto_servidores = 0\ncusto_armazenamento = 0\ncusto_transferencia = 0\ntotal = 0\n\nprint(f"Servidores: US$ {custo_servidores:.2f}")\nprint(f"Total: US$ {total:.2f}")\n',
           solution:

@@ -363,6 +363,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Implemente a paginação',
+          hints: [
+            'Monte a tabela no papel: página 1 começa em 0, página 2 em 10, página 3 em 20. Que conta leva da página ao início?',
+            '`inicio = (pagina - 1) * por_pagina` e `fim = inicio + por_pagina`. O fatiamento `lista[inicio:fim]` não dá erro além do fim.',
+            'Limite antes de calcular: `por_pagina = min(por_pagina, 50)`.',
+          ],
           task: 'A função `listar` recebe a página (começando em 1) e quantos itens por página. Hoje ela sempre devolve os 10 primeiros. Calcule `inicio` e `fim` a partir de `pagina` e `por_pagina`, e limite `por_pagina` a no máximo 50 antes do cálculo. Dica: a página 2 com 10 por página começa no índice 10.',
           code: "despesas = [{'id': n, 'descricao': f'Despesa {n}'} for n in range(1, 24)]  # 23 despesas\n\n\ndef listar(pagina=1, por_pagina=10):\n    inicio = 0\n    fim = 10\n    return {\n        'itens': despesas[inicio:fim],\n        'pagina': pagina,\n        'por_pagina': por_pagina,\n        'total': len(despesas),\n    }\n\n\nresposta = listar(pagina=3, por_pagina=10)\nprint([d['id'] for d in resposta['itens']])",
           solution:
@@ -419,6 +424,11 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Escreva a validação da rota POST /despesas',
+          hints: [
+            'Escreva um `if` por campo, sem `else`: assim a resposta traz todos os erros de uma vez.',
+            'Cheque o tipo antes do conteúdo. `isinstance(descricao, str)` evita que `.strip()` quebre quando vier um número ou nada.',
+            'No valor, `isinstance(valor, (int, float))` recusa `"25"`. Em Python, `True` também conta como número, então recuse `bool` à parte.',
+          ],
           task: 'A função `criar_despesa` recebe a requisição como um dicionário e devolve a resposta como outro dicionário, como um framework faria. Hoje ela aceita qualquer coisa. Adicione à lista `erros` um item `{"campo": ..., "mensagem": ...}` quando: a `descricao` não for um texto com algo além de espaços; o `valor` não for um número (`int` ou `float`) maior que zero; a `categoria` não estiver em `CATEGORIAS`. Com qualquer erro, a função já devolve 400 e não salva nada.',
           code: "CATEGORIAS = {'mercado', 'transporte', 'moradia', 'lazer', 'saude'}\ndespesas = []\n\n\ndef criar_despesa(requisicao):\n    corpo = requisicao.get('corpo') or {}\n    descricao = corpo.get('descricao')\n    valor = corpo.get('valor')\n    categoria = corpo.get('categoria')\n    erros = []\n\n    # Escreva as validações aqui\n\n    if erros:\n        return {'status': 400, 'corpo': {'erro': 'validacao', 'detalhes': erros}}\n\n    despesa = {\n        'id': len(despesas) + 1,\n        'descricao': descricao,\n        'valor': valor,\n        'categoria': categoria,\n    }\n    despesas.append(despesa)\n    return {'status': 201, 'corpo': despesa}\n\n\nprint(criar_despesa({'corpo': {'descricao': 'Feira', 'valor': 52.3, 'categoria': 'mercado'}}))\nprint(criar_despesa({'corpo': {'descricao': '', 'valor': -5, 'categoria': 'viagem'}}))",
           solution:

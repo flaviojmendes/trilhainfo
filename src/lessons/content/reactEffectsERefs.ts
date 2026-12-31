@@ -173,6 +173,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Título da aba que acompanha o carrinho',
+          hints: [
+            'O título depende de um valor. Quando ele mudar, o efeito precisa rodar de novo.',
+            '`useEffect(() => { document.title = ... }, [itens])`. Dentro, escolha entre os dois títulos conforme `itens > 0`.',
+          ],
           framework: 'react',
           task: 'Crie um efeito que mantém `document.title` sincronizado com o número de itens: com 0 itens, o título é **Loja**; com 2 itens, **(2) Loja**. Não esqueça a lista de dependências.',
           html: '<div id="root"></div>',
@@ -324,6 +328,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(<Carrinho />);`,
         {
           type: 'playground',
           title: 'Cronômetro que não acelera',
+          hints: [
+            'Cada vez que o efeito roda, um intervalo novo nasce. Quem desliga o anterior?',
+            '`setInterval` devolve um id. Guarde-o e devolva uma função no fim do efeito: `return () => clearInterval(id)`.',
+          ],
           framework: 'react',
           task: 'Clique em **Iniciar**, depois em **Pausar**: o tempo não para. Pause e inicie algumas vezes: ele acelera. O efeito liga um `setInterval` e nunca desliga. Guarde o id do intervalo e devolva uma limpeza com `clearInterval`.',
           html: '<div id="root"></div>',
@@ -577,6 +585,11 @@ const filtrados = produtos.filter((p) => p.nome.includes(busca));
         {
           type: 'playground',
           title: 'Foco no lugar certo',
+          hints: [
+            'Uma ref nasce vazia e o React a preenche quando o elemento aparece na tela. O elemento está em `.current`.',
+            'Ligue com `ref={busca}` e use no clique: `busca.current.focus()`.',
+            'O campo de nome só existe depois que `editando` vira `true`, por isso o foco vai num efeito com `[editando]`.',
+          ],
           framework: 'react',
           task: 'Crie duas refs. A primeira liga o campo de busca, e o botão **Ir para a busca** coloca o foco nele. A segunda liga o campo de nome; use um efeito com dependência `[editando]` para focar esse campo quando `editando` virar `true`.',
           html: '<div id="root"></div>',

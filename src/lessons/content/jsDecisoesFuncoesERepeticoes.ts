@@ -544,6 +544,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Classificar idades',
+          hints: [
+            'A ordem dos testes importa: se a pessoa não tem menos de 12, o próximo `else if` já sabe disso e só precisa testar o limite de cima.',
+            '`return` devolve o valor e encerra a função. `console.log` dentro dela só mostra, não devolve.',
+            'No laço, chame a função para cada item: `for (const idade of idades) { console.log(classificarIdade(idade)); }`.',
+          ],
           task: 'Complete a função `classificarIdade(idade)` para devolver `"criança"` para menos de 12 anos, `"adolescente"` de 12 a 17 e `"adulto"` a partir de 18. Depois use `for...of` para mostrar no console a classificação de cada idade da lista.',
           js: 'function classificarIdade(idade) {\n  // Use if, else if e else, e devolva o texto com return\n}\n\nconst idades = [5, 15, 30];\n\n// Use for...of para mostrar cada idade e sua classificação\n',
           checks: [

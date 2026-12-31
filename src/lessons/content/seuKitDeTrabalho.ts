@@ -116,6 +116,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Sua primeira linha de código',
+          hints: [
+            'Escreva numa linha nova, sem `//` na frente. Tudo depois de `//` é ignorado pelo computador.',
+            "O texto vai entre aspas, e as aspas vão entre parênteses: `console.log('seu texto')`. Confira se cada aspa e cada parêntese que abre também fecha.",
+          ],
           task: "Escreva `console.log('Olá, mundo')` no editor e veja a mensagem aparecer no Console ao lado. Os parênteses e as aspas fazem parte do comando. Depois, experimente trocar o texto pelo seu nome.",
           js: '// Esta linha começa com // e é um comentário: o computador ignora.\n// Escreva seu comando na linha de baixo.\n',
           checks: [

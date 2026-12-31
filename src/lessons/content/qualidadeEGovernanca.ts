@@ -117,6 +117,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Caça aos duplicados',
+          hints: [
+            'O filtro é sobre a contagem, que só existe depois de agrupar.',
+            '`HAVING COUNT(*) > 1`, logo depois do `GROUP BY`.',
+          ],
           task: 'A consulta conta quantas vezes cada `pedido_id` aparece. Acrescente um `HAVING` para mostrar só os pedidos que aparecem mais de uma vez.',
           setup: lojaSetup,
           query: `SELECT pedido_id, COUNT(*) AS vezes
@@ -153,6 +157,10 @@ HAVING COUNT(*) > 1;`,
         {
           type: 'sql',
           title: 'Pedidos órfãos',
+          hints: [
+            'O `JOIN` comum joga fora justamente quem você procura: o pedido sem cliente.',
+            'Com `LEFT JOIN`, o pedido sem par continua, com `NULL` nas colunas do cliente. Filtre por isso: `WHERE c.id IS NULL`.',
+          ],
           task: 'Um pedido **órfão** aponta para um cliente que não existe. Troque o `JOIN` por `LEFT JOIN` e filtre as linhas em que o cliente não foi encontrado (`c.id IS NULL`).',
           setup: lojaSetup,
           query: `SELECT p.pedido_id, p.cliente_id
@@ -246,6 +254,11 @@ WHERE c.id IS NULL;`,
         {
           type: 'python',
           title: 'O portão do contrato',
+          hints: [
+            'Percorra o contrato, não o registro: um campo que falta não aparece quando você percorre o registro.',
+            '`for coluna, tipo in contrato.items()`: primeiro teste se a coluna existe, e só no `elif` o tipo, com `isinstance`.',
+            'O status é uma checagem separada: `registro.get("status") not in STATUS_VALIDOS`. O `.get` evita quebrar se ele faltar.',
+          ],
           task: 'Complete `validar`: para cada coluna do `contrato`, registre um erro com o nome da coluna se ela estiver ausente ou com o tipo errado (`isinstance`). Registre também um erro se o `status` não estiver em `STATUS_VALIDOS`. Se mais de 20% do lote falhar, a carga deve ser bloqueada.',
           code: `contrato = {
     "pedido_id": int,

@@ -74,6 +74,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Contador de copos de água',
+          hints: [
+            'O React só redesenha quando o estado muda. Uma variável `let` muda sem avisar ninguém.',
+            '`const [copos, setCopos] = useState(0)`. No clique, chame `setCopos(copos + 1)`.',
+          ],
           framework: 'react',
           task: 'Clique em **+1 copo** e repare: o console mostra o número subindo, a tela não. Troque a variável `let` por `useState` e chame `setCopos` no clique. Depois crie um botão **Zerar** que volta o total para 0.',
           html: '<div id="root"></div>',
@@ -393,6 +397,11 @@ function curtir() { setCurtidas(curtidas + 1); }
         {
           type: 'playground',
           title: 'Lista de compras',
+          hints: [
+            'Um campo controlado tem duas pontas: `value={texto}` mostra e `onChange` atualiza. Sem as duas, ele trava ou desobedece.',
+            'Não use `push`: o React compara referências e não percebe a mudança. Crie outro array: `[...itens, novo]`.',
+            'Remover é filtrar: `itens.filter((item) => item.id !== id)`.',
+          ],
           framework: 'react',
           task: 'Transforme o campo em controlado (crie o estado `texto`). No envio, se o texto sem espaços nas pontas não estiver vazio, crie um array **novo** com o item no fim e limpe o campo. Faça o **Remover** criar um array novo sem aquele item. Use `Date.now()` como id dos itens novos.',
           html: '<div id="root"></div>',
@@ -570,6 +579,11 @@ function BarraDeBusca({ valor, aoMudar }) {
         {
           type: 'playground',
           title: 'Busca e favoritos',
+          hints: [
+            'Quem precisa saber o texto da busca? O estado mora no pai comum de todos eles, `Loja`.',
+            '`BarraDeBusca` passa a receber `valor` e `aoMudar` por props, sem estado próprio.',
+            'O que dá para calcular não vira estado: apague `quantidade` e mostre `favoritos.length`.',
+          ],
           framework: 'react',
           task: 'Este código tem dois defeitos. A busca mora dentro de `BarraDeBusca`, então a lista não consegue filtrar: eleve o estado para `Loja` e passe valor e função por props. E o contador usa um estado espelho, `quantidade`, que não diminui ao desfavoritar: apague esse estado e mostre `favoritos.length`. A busca não deve diferenciar maiúsculas de minúsculas.',
           html: '<div id="root"></div>',

@@ -5,6 +5,8 @@ export interface LessonRecord {
   reached: number;
   /** Activity key → answered correctly on the first attempt. */
   answers: Record<string, boolean>;
+  /** Activity key → day it was solved, on any attempt. */
+  solved?: Record<string, string>;
   done?: string;
 }
 
@@ -114,6 +116,23 @@ export function recordAnswer(lessonId: string, key: string, correct: boolean) {
     key in record.answers ? record : { ...record, answers: { ...record.answers, [key]: correct } },
   );
 }
+
+/**
+ * An activity reached its goal. Opening the solution first calls `recordAnswer(…, false)`, so a
+ * solution that was only copied never counts as solved on the first attempt.
+ */
+export function recordSolved(lessonId: string, key: string, today = localDay()) {
+  if (readLessons().lessons[lessonId]?.solved?.[key]) return;
+  updateLesson(lessonId, (record) => ({
+    ...record,
+    answers: key in record.answers ? record.answers : { ...record.answers, [key]: true },
+    solved: { ...record.solved, [key]: today },
+  }));
+}
+
+/** Records kept before `solved` existed still count when the first answer was right. */
+export const isSolved = (record: LessonRecord | undefined, key: string) =>
+  !!record?.solved?.[key] || record?.answers[key] === true;
 
 export function localDay(date = new Date()): string {
   const pad = (value: number) => String(value).padStart(2, '0');

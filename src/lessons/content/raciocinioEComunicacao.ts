@@ -192,6 +192,11 @@ print(primeiro_repetido([7, 2, 7]))`,
         {
           type: 'python',
           title: 'Remova os duplicados e prove com testes',
+          hints: [
+            'Um `set` sabe responder "já vi?", mas não guarda ordem. Uma lista guarda. Use os dois.',
+            'Para cada pedido: se não está em `vistos`, anote nos dois. No fim, devolva a lista.',
+            'Cada caso é um par (entrada, saída esperada): `([], []),` cobre a lista vazia.',
+          ],
           task: 'A função abaixo usa `set` e perde a ordem de chegada. Corrija para manter a ordem da primeira aparição (a ideia de `vistos` do exemplo ajuda) e escreva pelo menos quatro casos em `casos`, incluindo a lista vazia, uma lista sem repetidos e uma com todos iguais.',
           code: `def remover_duplicados(pedidos):
     return list(set(pedidos))

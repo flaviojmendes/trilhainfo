@@ -343,6 +343,11 @@ e um teste de regressão.`,
         {
           type: 'playground',
           title: 'O carrinho que conta errado',
+          hints: [
+            'Não corrija ainda. Imprima `item.qtd` e `typeof item.qtd` dentro do laço e compare os itens.',
+            'Um dos valores é texto. Com `+`, texto e número são colados em vez de somados: `"2" + 1` dá `"21"`.',
+            'A menor correção é converter na soma: `Number(item.qtd)`.',
+          ],
           task: 'Rode e compare o observado com o esperado (5). Investigue com `console.log`, por exemplo imprimindo `item.qtd` e `typeof item.qtd` dentro do laço. Depois faça a menor correção.',
           js: `// Os dados chegam de um formulário:
 // tudo o que se digita num campo chega como texto.

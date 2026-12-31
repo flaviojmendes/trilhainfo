@@ -1,39 +1,13 @@
-import { ReactNode, useId, useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { PiArrowDown, PiArrowUp, PiCheckBold, PiXBold } from 'react-icons/pi';
-import { recordAnswer } from '../../lessons/progress';
 import { fillMatches, parseFill, stableShuffle } from '../../lessons/tools';
 import { CodeBlock } from '../Guide/CodeBlock';
 import { Inline } from '../Guide/inline';
-import { Block, useLessonId } from './context';
-
-function ActivityHeader({ kind, id, text }: { kind: string; id: string; text: string }) {
-  return (
-    <header className="lesson-activity-head">
-      <span className="lesson-activity-kind">{kind}</span>
-      <p id={id}>
-        <Inline text={text} />
-      </p>
-    </header>
-  );
-}
-
-function Feedback({ tone, children }: { tone?: 'right' | 'wrong'; children?: ReactNode }) {
-  return (
-    <div className="lesson-feedback" data-tone={tone} role="status" aria-live="polite">
-      {tone && children && (
-        <>
-          <span className="lesson-feedback-icon" aria-hidden="true">
-            {tone === 'right' ? <PiCheckBold /> : <PiXBold />}
-          </span>
-          <div>{children}</div>
-        </>
-      )}
-    </div>
-  );
-}
+import { ActivityHeader, Feedback, useActivity } from './ActivityShell';
+import { Block } from './context';
 
 export function Quiz({ block, activityId }: { block: Block<'quiz'>; activityId: string }) {
-  const lessonId = useLessonId();
+  const { attempt, solvedBefore } = useActivity(activityId);
   const labelId = useId();
   const [tried, setTried] = useState<number[]>([]);
   const correct = block.options.findIndex((option) => option.correct);
@@ -42,7 +16,7 @@ export function Quiz({ block, activityId }: { block: Block<'quiz'>; activityId: 
 
   function choose(index: number) {
     if (solved || tried.includes(index)) return;
-    if (tried.length === 0) recordAnswer(lessonId, activityId, index === correct);
+    attempt(index === correct);
     setTried((previous) => [...previous, index]);
   }
 
@@ -52,7 +26,12 @@ export function Quiz({ block, activityId }: { block: Block<'quiz'>; activityId: 
       aria-labelledby={labelId}
       data-solved={solved || undefined}
     >
-      <ActivityHeader kind="Pergunta" id={labelId} text={block.question} />
+      <ActivityHeader
+        kind="Pergunta"
+        id={labelId}
+        text={block.question}
+        solvedBefore={solvedBefore}
+      />
       {block.code && <CodeBlock language={block.language || 'código'} code={block.code} compact />}
       <ul className="lesson-options">
         {block.options.map((option, index) => {
@@ -107,7 +86,7 @@ export function Quiz({ block, activityId }: { block: Block<'quiz'>; activityId: 
 }
 
 export function Order({ block, activityId }: { block: Block<'order'>; activityId: string }) {
-  const lessonId = useLessonId();
+  const { attempt, solvedBefore } = useActivity(activityId);
   const labelId = useId();
   const [order, setOrder] = useState(() =>
     stableShuffle(
@@ -131,7 +110,7 @@ export function Order({ block, activityId }: { block: Block<'order'>; activityId
   }
 
   function check() {
-    if (attempts === 0) recordAnswer(lessonId, activityId, allRight);
+    attempt(allRight);
     setAttempts((value) => value + 1);
     setChecked(true);
   }
@@ -143,7 +122,12 @@ export function Order({ block, activityId }: { block: Block<'order'>; activityId
       aria-labelledby={labelId}
       data-solved={(checked && allRight) || undefined}
     >
-      <ActivityHeader kind="Coloque em ordem" id={labelId} text={block.prompt} />
+      <ActivityHeader
+        kind="Coloque em ordem"
+        id={labelId}
+        text={block.prompt}
+        solvedBefore={solvedBefore}
+      />
       <ol className="lesson-order">
         {order.map((item, position) => {
           const state = checked ? (item === position ? 'right' : 'wrong') : undefined;
@@ -195,7 +179,7 @@ export function Order({ block, activityId }: { block: Block<'order'>; activityId
                 ? 'Sequência certa.'
                 : `${rightCount} de ${order.length} na posição certa. Ajuste e verifique de novo.`}
             </p>
-            {allRight && (
+            {(allRight || attempts > 1) && (
               <p>
                 <Inline text={block.explanation} />
               </p>
@@ -208,7 +192,7 @@ export function Order({ block, activityId }: { block: Block<'order'>; activityId
 }
 
 export function Classify({ block, activityId }: { block: Block<'classify'>; activityId: string }) {
-  const lessonId = useLessonId();
+  const { attempt, solvedBefore } = useActivity(activityId);
   const labelId = useId();
   const items = useMemo(
     () => stableShuffle(block.items, activityId + block.prompt),
@@ -221,7 +205,7 @@ export function Classify({ block, activityId }: { block: Block<'classify'>; acti
   const right = items.filter((item, index) => answers[index] === item.bucket).length;
 
   function check() {
-    if (attempts === 0) recordAnswer(lessonId, activityId, right === items.length);
+    attempt(right === items.length);
     setAttempts((value) => value + 1);
     setChecked(true);
   }
@@ -232,7 +216,12 @@ export function Classify({ block, activityId }: { block: Block<'classify'>; acti
       aria-labelledby={labelId}
       data-solved={(checked && right === items.length) || undefined}
     >
-      <ActivityHeader kind="Classifique" id={labelId} text={block.prompt} />
+      <ActivityHeader
+        kind="Classifique"
+        id={labelId}
+        text={block.prompt}
+        solvedBefore={solvedBefore}
+      />
       <ul className="lesson-classify">
         {items.map((item, index) => {
           const state = checked ? (answers[index] === item.bucket ? 'right' : 'wrong') : undefined;
@@ -284,7 +273,7 @@ export function Classify({ block, activityId }: { block: Block<'classify'>; acti
                 ? 'Tudo no lugar certo.'
                 : `${right} de ${items.length} corretos. Os marcados com ✗ merecem outra olhada.`}
             </p>
-            {right === items.length && (
+            {(right === items.length || attempts > 1) && (
               <p>
                 <Inline text={block.explanation} />
               </p>
@@ -297,7 +286,7 @@ export function Classify({ block, activityId }: { block: Block<'classify'>; acti
 }
 
 export function Fill({ block, activityId }: { block: Block<'fill'>; activityId: string }) {
-  const lessonId = useLessonId();
+  const { attempt, solvedBefore } = useActivity(activityId);
   const labelId = useId();
   const parts = useMemo(() => parseFill(block.template), [block.template]);
   const blanks = parts.filter((part) => part.kind === 'blank') as Array<{
@@ -311,7 +300,7 @@ export function Fill({ block, activityId }: { block: Block<'fill'>; activityId: 
   const allRight = results.every(Boolean);
 
   function check() {
-    if (attempts === 0) recordAnswer(lessonId, activityId, allRight);
+    attempt(allRight);
     setAttempts((value) => value + 1);
     setChecked(true);
   }
@@ -323,7 +312,12 @@ export function Fill({ block, activityId }: { block: Block<'fill'>; activityId: 
       aria-labelledby={labelId}
       data-solved={(checked && allRight) || undefined}
     >
-      <ActivityHeader kind="Complete o código" id={labelId} text={block.prompt} />
+      <ActivityHeader
+        kind="Complete o código"
+        id={labelId}
+        text={block.prompt}
+        solvedBefore={solvedBefore}
+      />
       <div className="lesson-fill guide-code">
         <div className="guide-code-bar">
           <span>{block.language}</span>

@@ -178,6 +178,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Acenda a lanterna',
+          hints: [
+            'Primeiro apague a regra que esconde o contorno. Só depois crie a sua.',
+            'Dois seletores podem dividir a mesma regra, separados por vírgula: `a:focus-visible, button:focus-visible { }`.',
+          ],
           task: 'Clique na prévia e aperte `Tab` algumas vezes: você não sabe onde está. Apague a regra com `outline: none` e crie um estilo para `a:focus-visible` e `button:focus-visible` com um `outline` bem visível, por exemplo `outline: 3px solid #1d4ed8;`. Depois teste de novo com `Tab`.',
           html: '<nav>\n  <a href="#inicio">Início</a>\n  <a href="#cardapio">Cardápio</a>\n  <a href="#contato">Contato</a>\n</nav>\n<p>Pão de queijo quentinho saindo agora.</p>\n<button type="button">Fazer pedido</button>\n<button type="button">Ver promoções</button>',
           css: 'body {\n  font-family: system-ui, sans-serif;\n  padding: 16px;\n}\n\nnav {\n  display: flex;\n  gap: 16px;\n  margin-bottom: 12px;\n}\n\na {\n  color: #1d4ed8;\n}\n\nbutton {\n  padding: 10px 16px;\n  margin-right: 8px;\n  border: 0;\n  border-radius: 8px;\n  background: #1e293b;\n  color: #ffffff;\n}\n\na,\nbutton {\n  outline: none;\n}\n',

@@ -227,6 +227,10 @@ ERROR: Coverage for branches (72.72%) does not meet global threshold (80%)`,
         {
           type: 'python',
           title: 'Cobertura de 100% e mutantes que escapam',
+          hints: [
+            'Cada mutante muda a regra num ponto. Que valor de compra daria resultado diferente nele?',
+            'Teste em cima do limite e um passo antes: `f(100)` e `f(99.99)`. É ali que `>=` e `>` discordam.',
+          ],
           task: 'Os dois testes em `testar` já executam todas as linhas de `frete`: cobertura de 100%. Mesmo assim, dois mutantes escapam. Acrescente `assert` nos valores de fronteira até todos os mutantes serem pegos e a regra correta continuar passando.',
           code: `# Regra da loja: a partir de R$ 100, frete grátis; abaixo disso, R$ 12
 def frete(total):

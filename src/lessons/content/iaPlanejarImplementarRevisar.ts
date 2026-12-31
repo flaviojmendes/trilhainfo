@@ -297,6 +297,10 @@ git [[commit]] -m "Frete grátis a partir de R$ 100"`,
         {
           type: 'playground',
           title: 'Revise a função de frete',
+          hints: [
+            'Releia o pedido: "a partir de R$ 100" inclui o 100? O que a comparação do código responde para exatamente 100?',
+            "Todo requisito com limite pede um teste no próprio limite: `console.log('R$ 100 ->', calcularFrete(100))`.",
+          ],
           task: 'Rode os exemplos e compare com o requisito. Acrescente um `console.log` para o caso de exatamente R$ 100, encontre o erro e corrija a função.',
           js: `// Pedido: "Frete grátis para pedidos a partir de R$ 100.
 // Abaixo disso, o frete custa R$ 12,90."

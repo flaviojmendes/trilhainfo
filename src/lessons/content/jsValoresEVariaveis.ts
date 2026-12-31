@@ -103,6 +103,10 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Suas primeiras linhas de código',
+          hints: [
+            'Copie o formato da linha que já está lá e troque só o que vai entre os parênteses.',
+            'Com aspas, `"7 * 8"` é um texto e aparece igual. Sem aspas, é uma conta, e o JavaScript mostra o resultado.',
+          ],
           task: 'Este exercício só tem JavaScript: o que importa é o console. Escreva mais duas linhas com `console.log`: uma com o seu nome entre aspas e outra com a conta `7 * 8` (o `*` é a multiplicação), sem aspas.',
           js: 'console.log("Olá, Trilha Info");\n\n// Escreva suas linhas aqui embaixo\n',
           checks: [
@@ -545,6 +549,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'O total com desconto',
+          hints: [
+            'Crie as variáveis na ordem da conta: o `desconto` precisa do `subtotal` pronto, e o `total` precisa dos dois.',
+            'Use os nomes que já existem no código em vez de repetir os números: `precoCaderno * quantidade`.',
+            'Para misturar texto e valor, use crases e `${ }`: ``console.log(`Total: R$ ${total}`)``.',
+          ],
           task: 'Uma papelaria vende 4 cadernos de R$ 15 com 10% de desconto. Crie as variáveis `subtotal` (preço vezes quantidade), `desconto` (`subtotal * percentualDesconto / 100`) e `total` (subtotal menos desconto). Depois mostre no console uma frase com o total, por exemplo `Total: R$ 54`.',
           js: 'const precoCaderno = 15;\nconst quantidade = 4;\nconst percentualDesconto = 10;\n\n// 1. Crie a variável subtotal\n\n// 2. Crie a variável desconto\n\n// 3. Crie a variável total\n\n// 4. Mostre o total no console\n',
           checks: [

@@ -3,6 +3,7 @@ import { LessonBlock } from '../../lessons/types';
 import { Classify, Fill, Order, Quiz } from './activities';
 import { BoxModel, ContrastLab, LayoutLab, SpecificityLab } from './labs';
 import { Playground } from './Playground';
+import { DiffReview, Explain, Predict } from './reading';
 import { PythonLab, SqlLab, Terminal } from './runners';
 import { Analogy, Anatomy, CodeTabs, DomTree, Flow, Reveal, ScreenReader, Trace } from './visuals';
 
@@ -24,6 +25,12 @@ export function LessonBlockView({
       return <Classify block={block} activityId={activityId} />;
     case 'fill':
       return <Fill block={block} activityId={activityId} />;
+    case 'predict':
+      return <Predict block={block} activityId={activityId} />;
+    case 'review':
+      return <DiffReview block={block} activityId={activityId} />;
+    case 'explain':
+      return <Explain block={block} activityId={activityId} />;
     case 'playground':
       return <Playground block={block} activityId={activityId} />;
     case 'terminal':

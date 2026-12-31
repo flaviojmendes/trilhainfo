@@ -116,6 +116,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Coloque placas na sopa de divs',
+          hints: [
+            'Leia a classe ou o conteúdo de cada `div` e pergunte: isto é o topo, a navegação, o assunto principal ou o rodapé?',
+            'Troque a tag nas duas pontas: `<div class="topo">` vira `<header>` e o `</div>` correspondente vira `</header>`. O `nav` fica dentro do `header`, em volta dos links.',
+            'O `main` abraça tudo que não é topo nem rodapé, inclusive a seção do cardápio, cujo título vira `h2`.',
+          ],
           task: 'Reescreva a página trocando as `div` pelas tags certas: `header` com um `nav` para os links, `main` com o conteúdo, `footer` no fim. Transforme os textos com classe `titulo` em títulos de verdade: um único `h1` e um `h2` para a seção do cardápio.',
           html: '<div class="topo">\n  <div class="logo">Padaria Pão Quente</div>\n  <div class="menu">\n    <a href="#cardapio">Cardápio</a>\n    <a href="#contato">Contato</a>\n  </div>\n</div>\n<div class="conteudo">\n  <div class="titulo">Pão fresquinho no seu bairro</div>\n  <p>Abrimos todos os dias às 6h.</p>\n  <div class="titulo" id="cardapio">Cardápio</div>\n  <p>Pão francês, pão de queijo e bolo de milho.</p>\n</div>\n<div class="rodape" id="contato">Rua das Flores, 123. CEP 01000-000.</div>\n',
           height: 300,
@@ -377,6 +382,11 @@ export const content: LessonContent = {
         {
           type: 'playground',
           title: 'Formulário de inscrição acessível',
+          hints: [
+            'Um `label` se liga ao campo quando o `for` dele é igual ao `id` do campo.',
+            'No e-mail, dois atributos resolvem dois objetivos: `type="email"` e `required`. Atributos sem valor, como `required`, basta escrever o nome.',
+            'Uma `div` clicável não envia formulário. Use `<button type="submit">Enviar inscrição</button>` dentro do `form`.',
+          ],
           task: 'Ligue cada campo a um `label`, troque o campo de e-mail para `type="email"` e deixe-o obrigatório com `required`, e troque a `div` de envio por um `button` de envio. Se quiser ir além, adicione a escolha de turno com `fieldset` e `legend`. Ao enviar, a prévia simula o envio.',
           html: '<form>\n  <h2>Inscrição na oficina de programação</h2>\n\n  <p>Nome completo</p>\n  <input type="text" id="nome" name="nome">\n\n  <input type="text" name="email" placeholder="Seu e-mail">\n\n  <div class="enviar">Enviar</div>\n</form>\n',
           height: 320,

@@ -1,0 +1,152 @@
+/* Every token color keeps at least 4.5:1 against the code background (#0c0e14). */
+.code-tokens .token.comment,
+.code-tokens .token.prolog,
+.code-tokens .token.doctype,
+.code-tokens .token.cdata {
+  color: #9aa5b8;
+  font-style: italic;
+}
+.code-tokens .token.punctuation {
+  color: #c4cddb;
+}
+.code-tokens .token.keyword,
+.code-tokens .token.tag,
+.code-tokens .token.atrule,
+.code-tokens .token.important,
+.code-tokens .token.instruction {
+  color: #ff8ab5;
+}
+.code-tokens .token.string,
+.code-tokens .token.char,
+.code-tokens .token.attr-value,
+.code-tokens .token.template-string,
+.code-tokens .token.url,
+.code-tokens .token.inserted {
+  color: #6ee7c8;
+}
+.code-tokens .token.function,
+.code-tokens .token.class-name,
+.code-tokens .token.selector,
+.code-tokens .token.title {
+  color: #ffd28a;
+}
+.code-tokens .token.number,
+.code-tokens .token.boolean,
+.code-tokens .token.constant,
+.code-tokens .token.symbol {
+  color: #c9b6ff;
+}
+.code-tokens .token.property,
+.code-tokens .token.attr-name,
+.code-tokens .token.variable,
+.code-tokens .token.builtin,
+.code-tokens .token.key {
+  color: #9fd3ff;
+}
+.code-tokens .token.operator,
+.code-tokens .token.entity {
+  color: #e2e8f0;
+}
+.code-tokens .token.regex {
+  color: #ffb3a1;
+}
+.code-tokens .token.deleted {
+  color: #ff9b9b;
+}
+.code-tokens .token.tag .token.punctuation,
+.code-tokens .token.attr-value .token.punctuation {
+  color: inherit;
+}
+.code-tokens .token.plain-text,
+.code-tokens .token.interpolation {
+  color: #f2f4f8;
+}
+
+.code-editor {
+  --code-line: 1.5rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  max-height: 30rem;
+  overflow: auto;
+  border-radius: 14px;
+  border: 1px solid var(--site-hairline);
+  background: #0c0e14;
+  font-family: var(--guide-mono);
+  font-size: 0.875rem;
+  line-height: var(--code-line);
+  tab-size: 2;
+}
+.code-editor:focus-within {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 0;
+}
+.code-editor-numbers {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  padding: 14px 10px 14px 14px;
+  background: #0c0e14;
+  color: #7e899c;
+  font-size: 0.75rem;
+  text-align: right;
+  user-select: none;
+}
+.code-editor-numbers [data-empty] {
+  opacity: 0.35;
+}
+.code-editor-field {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+}
+.code-editor-field pre,
+.code-editor-field textarea {
+  margin: 0;
+  padding: 14px 16px 14px 8px;
+  border: 0;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: 0;
+  white-space: pre;
+  tab-size: inherit;
+}
+.code-editor-field pre {
+  min-height: 100%;
+  color: #f2f4f8;
+  pointer-events: none;
+}
+.code-editor-field textarea {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: transparent;
+  caret-color: #fff;
+}
+.code-editor-field textarea:focus-visible,
+.lesson-page .code-editor-field textarea:focus-visible {
+  outline: none;
+}
+.code-editor-field textarea::selection {
+  background: rgb(255 138 181 / 0.32);
+}
+/* Below 16px, iOS zooms the page when the field gets focus. */
+@media (pointer: coarse) {
+  .code-editor {
+    --code-line: 1.65rem;
+    font-size: 1rem;
+  }
+}
+@media (forced-colors: active) {
+  .code-editor-field pre {
+    visibility: hidden;
+  }
+  .code-editor-field textarea {
+    color: CanvasText;
+  }
+}

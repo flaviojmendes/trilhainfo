@@ -583,6 +583,11 @@ app.use((erro, req, res, next) => {
         {
           type: 'playground',
           title: 'O tratador da API de despesas',
+          hints: [
+            'Resolva um caminho por vez e veja o console: primeiro o `GET` que existe, depois o 404, depois o `POST`.',
+            "`req.path.split('/')[2]` dá o id como texto. Converta com `Number` antes do `find`.",
+            'No `POST`, valide antes de salvar e devolva cedo. `req.body || {}` evita quebrar quando o corpo não vem.',
+          ],
           task: "Complete a função `tratar(req)`. Ela recebe `{ method, path, body }` e devolve `{ status, body }`. Faça `GET /despesas/2` devolver a despesa (ou 404 com `{ erro: 'Despesa não encontrada' }` se não existir) e `POST /despesas` validar `descricao` e `valor`, respondendo 400 com `erro` quando algo estiver errado e 201 com a despesa criada quando estiver certo. Veja os resultados no console.",
           height: 200,
           html: '<p>Abra o console para ver as respostas da função <code>tratar</code>.</p>',

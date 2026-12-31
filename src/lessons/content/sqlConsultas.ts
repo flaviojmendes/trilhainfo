@@ -69,6 +69,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Sua primeira consulta',
+          hints: [
+            'O `*` significa "todas as colunas". Troque só ele e deixe o `FROM` como está.',
+            'Liste os nomes separados por vírgula, sem vírgula depois do último: `SELECT cliente, valor`.',
+          ],
           task: 'Rode a consulta como está e observe a tabela `pedidos`. Depois, troque o `*` para mostrar **só** as colunas `cliente` e `valor`, separadas por vírgula.',
           setup,
           query: 'SELECT * FROM pedidos;',
@@ -109,6 +113,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Pedidos grandes de Recife',
+          hints: [
+            'São duas condições ao mesmo tempo. Qual palavra do SQL exige que as duas valham?',
+            "Texto vai entre aspas simples e número vai sem aspas: `cidade = 'Recife' AND valor > 30`.",
+          ],
           task: 'Mostre `id`, `cliente` e `valor` dos pedidos da cidade de Recife com valor **acima de 30**. A consulta inicial ainda traz todas as cidades.',
           setup,
           query: 'SELECT id, cliente, valor\nFROM pedidos\nWHERE valor > 30;',
@@ -144,6 +152,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Pizzas e açaís sem cupom',
+          hints: [
+            'Nenhuma linha volta porque `NULL` não é igual a nada, nem a outro `NULL`.',
+            "Para perguntar se está vazio, use `cupom IS NULL`. Para aceitar várias categorias, use `categoria IN ('pizza', 'açaí')`.",
+          ],
           task: 'A consulta deveria listar os pedidos de **pizza ou açaí** que **não usaram cupom**, mas volta vazia. Corrija a condição do cupom e use `IN` para as categorias.',
           setup,
           query:
@@ -202,6 +214,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Ranking dos maiores pedidos',
+          hints: [
+            'Primeiro ordene, depois corte. A ordem das cláusulas na consulta é a mesma.',
+            '`ORDER BY` vai do menor para o maior. Acrescente `DESC` para inverter e feche com `LIMIT 3`.',
+          ],
           task: 'Mostre `id`, `cliente` e `valor` dos **3 maiores pedidos**, do maior para o menor.',
           setup,
           query: 'SELECT id, cliente, valor\nFROM pedidos\nORDER BY valor;',
@@ -253,6 +269,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'O mês em São Paulo',
+          hints: [
+            'Duas funções no mesmo `SELECT` devolvem uma linha só: uma conta linhas, a outra soma uma coluna.',
+            "`COUNT(*)` e `SUM(valor)`, com o filtro da cidade no `WHERE`. Confira o acento em `'São Paulo'`.",
+          ],
           task: 'Numa única linha de resultado, mostre a **quantidade** de pedidos e o **faturamento total** (soma dos valores) da cidade de São Paulo.',
           setup,
           query: 'SELECT COUNT(*) AS quantidade\nFROM pedidos;',
@@ -337,6 +357,10 @@ export const content: LessonContent = {
         {
           type: 'sql',
           title: 'Faturamento por cidade',
+          hints: [
+            'Tirar cidades pelo número de pedidos é um filtro sobre o grupo, não sobre a linha. O `WHERE` age antes de agrupar.',
+            'Depois do `GROUP BY cidade`, use `HAVING COUNT(*) > 1` e só então ordene pelo total com `DESC`.',
+          ],
           task: 'Mostre cada `cidade` com o total faturado, do maior para o menor, mas **só as cidades com mais de um pedido**.',
           setup,
           query: 'SELECT cidade, SUM(valor) AS total\nFROM pedidos\nGROUP BY cidade;',

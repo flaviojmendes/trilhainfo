@@ -465,6 +465,11 @@ console.log('4. Sentei para esperar');
         {
           type: 'playground',
           title: 'Cardápio com os quatro estados',
+          hints: [
+            'Escreva os estados na ordem em que acontecem: a mensagem de carregando vem antes do `await`.',
+            'Ponha o `await` dentro de `try` e a mensagem de falha dentro de `catch`. Se a promessa for rejeitada, o código pula direto para lá.',
+            'A lista vazia não é um erro: chega como sucesso, com `produtos.length === 0`. Teste isso logo depois do `await`.',
+          ],
           task: 'A função `buscarProdutos` é uma API de mentira: espera 800 ms e responde. Complete `carregar` para mostrar “Carregando...”, depois os produtos, uma mensagem com “Nenhum produto” se a lista vier vazia, e “Não foi possível carregar. Tente de novo.” se falhar. Troque `falhar` e `vazio` para `true` para ver cada estado na prévia.',
           html: `<h2>Cardápio do dia</h2>
 <p id="estado" role="status"></p>

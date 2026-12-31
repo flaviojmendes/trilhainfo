@@ -90,6 +90,10 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Quem pode rodar agora?',
+          hints: [
+            'Na primeira rodada, quais tarefas não dependem de ninguém? A sua condição precisa aceitar essas.',
+            'São duas condições: `tarefa not in feitas` e `all(a in feitas for a in antes)`. Numa lista vazia, `all` devolve `True`.',
+          ],
           task: 'Complete a lista `prontas`: uma tarefa está pronta quando ainda não está em `feitas` e todas as tarefas de que ela depende já estão. Dica: `all(a in feitas for a in antes)`. Rode e veja as rodadas.',
           code: `dependencias = {
     "extrair_pedidos": [],

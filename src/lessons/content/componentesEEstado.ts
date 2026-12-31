@@ -363,6 +363,11 @@ function desfavoritar(id) {
         {
           type: 'playground',
           title: 'Favoritos guiados pelo estado',
+          hints: [
+            'Se o contador fica errado, pergunte: ele foi calculado a partir de `estado.favoritos` ou alterado por fora?',
+            'Em `alternarFavorito` há dois casos: o id já está na lista (`includes`) e precisa sair, ou não está e precisa entrar. Depois, um só `render()`.',
+            'Em `render`, limpe antes de desenhar: `replaceChildren()` esvazia a lista de favoritos, e o laço cria um `li` para cada produto favoritado.',
+          ],
           task: 'Complete os quatro `TODO`. Em `alternarFavorito`, mude só o estado e chame `render()`. Em `render`, desenhe o contador e a lista de favoritos a partir de `estado.favoritos`. Não altere o DOM fora de `render`.',
           html: `<header>
   <h1>Lojinha</h1>
