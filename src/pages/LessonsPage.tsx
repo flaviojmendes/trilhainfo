@@ -2,6 +2,7 @@ import { CSSProperties } from 'react';
 import { PiArrowRight } from 'react-icons/pi';
 import { Link } from 'react-router-dom';
 import MainLayout from '../components/layouts/MainLayout';
+import { TodaySession } from '../components/Study/TodaySession';
 import { Review } from '../components/Lesson/Review';
 import { mainRoadmapsData } from '../components/MainRoadmaps/mainRoadmapsData';
 import { courseLessons, courses, lessons } from '../lessons';
@@ -70,6 +71,8 @@ export default function LessonsPage() {
             ))}
           </ol>
         </section>
+
+        {Object.keys(store.lessons).length > 0 && <TodaySession />}
 
         <Review />
 

@@ -12,6 +12,14 @@ export const curriculumReviewedAt = '2026-10-12';
 export const curriculumReviewLabel = 'outubro de 2026';
 
 export const roadmapGuides: Partial<Record<keyof RoadmapFileModel, RoadmapGuide>> = {
+  'primeira-vaga': {
+    kind: 'Comece aqui',
+    audience: 'Para quem quer a primeira vaga em desenvolvimento, mesmo sem nunca ter programado.',
+    start:
+      'Siga uma única sequência: base, ler e consertar, construir, delegar e revisar, candidatura.',
+    outcome:
+      'Quatro projetos que você sabe explicar e uma simulação de processo seletivo com feedback.',
+  },
   frontend: {
     kind: 'Carreira',
     audience: 'Para quem quer criar interfaces web e está começando a programar.',

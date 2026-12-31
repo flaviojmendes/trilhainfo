@@ -26,7 +26,7 @@ export const lessons: LessonMeta[] = [
     summary:
       'JavaScript fora do navegador: criar um projeto Node, montar uma API com Express, rotas, middlewares, status e tratamento de erros.',
     minutes: 16,
-    groupIds: ['fullstack.react-e-node-js'],
+    groupIds: ['primeiraVaga.api-com-node', 'fullstack.react-e-node-js'],
     objectives: [
       'Explicar o que muda ao rodar JavaScript no Node em vez do navegador',
       'Criar um projeto com npm init, módulos e Express e ligar o servidor',
@@ -43,7 +43,7 @@ export const lessons: LessonMeta[] = [
     summary:
       'Ligar o app React à API: fetch com JSON, CORS, proxy do Vite, endereços por ambiente, estados de erro e atualização otimista.',
     minutes: 16,
-    groupIds: ['fullstack.integracao-http'],
+    groupIds: ['primeiraVaga.tela-e-api', 'fullstack.integracao-http'],
     objectives: [
       'Descrever o caminho de um cadastro do clique até a resposta da API',
       'Enviar dados com fetch usando método, cabeçalho e corpo em JSON',

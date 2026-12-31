@@ -6,6 +6,7 @@ export interface RoadmapObjectModel {
 }
 
 export interface RoadmapFileModel {
+  'primeira-vaga': RoadmapObjectModel;
   frontend: RoadmapObjectModel;
   react: RoadmapObjectModel;
   backend: RoadmapObjectModel;

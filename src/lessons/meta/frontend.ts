@@ -263,7 +263,11 @@ export const lessons: LessonMeta[] = [
     summary:
       'Pacotes, scripts, lockfile, servidor de desenvolvimento e build; e por que segredo nunca vai para o frontend.',
     minutes: 12,
-    groupIds: ['frontend.vite-pacotes-e-qualidade', 'react.configuracao-com-vite'],
+    groupIds: [
+      'primeiraVaga.projeto-na-sua-maquina',
+      'frontend.vite-pacotes-e-qualidade',
+      'react.configuracao-com-vite',
+    ],
     objectives: [
       'Ler um package.json e rodar scripts',
       'Explicar o papel do lockfile',
@@ -300,7 +304,7 @@ export const lessons: LessonMeta[] = [
     summary:
       'Provar que a tela funciona como quem usa espera: testes de função, de componente e de ponta a ponta.',
     minutes: 14,
-    groupIds: ['frontend.testes-de-interface'],
+    groupIds: ['primeiraVaga.testes', 'frontend.testes-de-interface'],
     objectives: [
       'Escrever um teste com organizar, agir e verificar',
       'Buscar elementos como uma pessoa usuária faria',

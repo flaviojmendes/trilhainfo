@@ -59,7 +59,7 @@ export const lessons: LessonMeta[] = [
     summary:
       'Use a IA para ser questionado, revisar explicações e simular entrevistas, fazendo você o esforço de pensar.',
     minutes: 14,
-    groupIds: ['aiLearning.treine-explicacao-e-raciocinio'],
+    groupIds: ['primeiraVaga.entrevista', 'aiLearning.treine-explicacao-e-raciocinio'],
     objectives: [
       'Aplicar a técnica Feynman a um conceito, com a IA apontando lacunas',
       'Escrever um pedido de questionário com uma pergunta por vez e sem respostas à vista',

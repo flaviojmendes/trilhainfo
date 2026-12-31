@@ -9,7 +9,7 @@ export const lessons: LessonMeta[] = [
     summary:
       'Ler uma vaga, montar um currículo de uma página com projetos que mostram resultado, ajustar LinkedIn e GitHub e responder ao “fale sobre você”.',
     minutes: 16,
-    groupIds: ['entrevistas.curriculo-vaga-e-apresentacao'],
+    groupIds: ['primeiraVaga.curriculo-e-vaga', 'entrevistas.curriculo-vaga-e-apresentacao'],
     objectives: [
       'Separar requisitos obrigatórios e desejáveis numa vaga real',
       'Montar um currículo de uma página com projetos antes da experiência',
@@ -43,7 +43,7 @@ export const lessons: LessonMeta[] = [
     summary:
       'Do enunciado à entrega: escopo, tempo, README, testes, commits, trade-offs e as perguntas que você faz à equipe.',
     minutes: 15,
-    groupIds: ['entrevistas.desafio-tecnico-e-conversa-com-a-equipe'],
+    groupIds: ['primeiraVaga.entrevista', 'entrevistas.desafio-tecnico-e-conversa-com-a-equipe'],
     objectives: [
       'Diferenciar take-home, live coding, pareamento e revisão de código',
       'Priorizar o escopo de um desafio e pedir prazo quando necessário',

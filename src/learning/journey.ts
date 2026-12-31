@@ -12,6 +12,11 @@ export interface JourneyPhase {
 }
 
 const phaseTitles: Record<string, string> = {
+  'primeiraVaga.pagina-publicada': 'Base',
+  'primeiraVaga.aplicativo-consertado': 'Ler e consertar',
+  'primeiraVaga.controle-de-despesas': 'Construir',
+  'primeiraVaga.funcionalidade-delegada': 'Delegar e revisar',
+  'primeiraVaga.simulacao': 'Candidatura',
   'frontend.pagina-responsiva': 'Construir a base',
   'frontend.aplicacao-com-api': 'Conectar interface e dados',
   'frontend.produto-frontend': 'Entregar seu produto',

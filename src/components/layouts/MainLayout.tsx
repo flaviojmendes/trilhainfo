@@ -39,6 +39,9 @@ export default function MainLayout({ children }: Props) {
                   <Link to="/guias">Guias</Link>
                 </li>
                 <li>
+                  <Link to="/progresso">Meu progresso</Link>
+                </li>
+                <li>
                   <Link to="/blog">Blog</Link>
                 </li>
                 <li>

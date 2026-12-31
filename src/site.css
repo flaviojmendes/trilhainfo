@@ -626,6 +626,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-bottom: 0;
 }
+.roadmap-grid.roadmap-grid-start {
+  grid-template-columns: minmax(0, 1fr);
+}
 .roadmap-card {
   --mx: 50%;
   --my: 0%;

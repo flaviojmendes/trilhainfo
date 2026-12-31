@@ -1,4 +1,7 @@
 import { useCallback, useSyncExternalStore } from 'react';
+import { addDays, localDay } from './days';
+
+export { addDays, localDay } from './days';
 
 export interface LessonRecord {
   /** Index of the furthest section opened by the learner. */
@@ -7,7 +10,22 @@ export interface LessonRecord {
   answers: Record<string, boolean>;
   /** Activity key → day it was solved, on any attempt. */
   solved?: Record<string, string>;
+  /** Keys of the runnable exercises the lesson had when it was last opened. */
+  labs?: string[];
   done?: string;
+}
+
+export type StudyKind = 'lessons' | 'practices' | 'cards';
+export type DayLog = Partial<Record<StudyKind, number>>;
+
+/** Study happens in days of the week, not in an unbroken chain: rest never erases anything. */
+export interface RhythmStore {
+  schemaVersion: 1;
+  /** Study days the learner wants each week. */
+  goal: number;
+  days: Record<string, DayLog>;
+  /** Where "Continuar" goes back to. */
+  current?: { courseId: string; lessonId: string };
 }
 
 export interface LessonStore {
@@ -29,6 +47,7 @@ export interface ReviewStore {
 
 export const lessonStoreKey = 'trilha-lessons:v1';
 export const reviewStoreKey = 'trilha-review:v1';
+export const rhythmStoreKey = 'trilha-rhythm:v1';
 const changeEvent = 'trilha-lessons-change';
 
 /** Days until the next review for each Leitner box. */
@@ -36,6 +55,7 @@ export const reviewIntervals = [0, 1, 3, 7, 14, 30];
 
 const emptyLessons: LessonStore = { schemaVersion: 1, lessons: {}, credited: [] };
 const emptyReview: ReviewStore = { schemaVersion: 1, cards: {} };
+const emptyRhythm: RhythmStore = { schemaVersion: 1, goal: 3, days: {} };
 
 const cache = new Map<string, { raw: string | null; value: unknown }>();
 
@@ -80,6 +100,23 @@ function subscribe(callback: () => void) {
 
 export const readLessons = () => readStore(lessonStoreKey, emptyLessons);
 export const readReview = () => readStore(reviewStoreKey, emptyReview);
+
+export const readRhythm = () => readStore(rhythmStoreKey, emptyRhythm);
+
+export function updateRhythm(change: (store: RhythmStore) => RhythmStore) {
+  writeStore(rhythmStoreKey, change(readRhythm()));
+}
+
+export function useRhythmStore(): RhythmStore {
+  return useSyncExternalStore(subscribe, readRhythm, () => emptyRhythm);
+}
+
+function logStudy(kind: StudyKind, today = localDay()) {
+  updateRhythm((store) => {
+    const day = store.days[today] || {};
+    return { ...store, days: { ...store.days, [today]: { ...day, [kind]: (day[kind] || 0) + 1 } } };
+  });
+}
 
 export function updateLessons(change: (store: LessonStore) => LessonStore) {
   writeStore(lessonStoreKey, change(readLessons()));
@@ -128,21 +165,18 @@ export function recordSolved(lessonId: string, key: string, today = localDay()) 
     answers: key in record.answers ? record.answers : { ...record.answers, [key]: true },
     solved: { ...record.solved, [key]: today },
   }));
+  logStudy('practices', today);
+}
+
+export function finishLesson(lessonId: string, reached: number, today = localDay()) {
+  const before = readLessons().lessons[lessonId]?.done;
+  updateLesson(lessonId, (record) => ({ ...record, reached, done: record.done || today }));
+  if (!before) logStudy('lessons', today);
 }
 
 /** Records kept before `solved` existed still count when the first answer was right. */
 export const isSolved = (record: LessonRecord | undefined, key: string) =>
   !!record?.solved?.[key] || record?.answers[key] === true;
-
-export function localDay(date = new Date()): string {
-  const pad = (value: number) => String(value).padStart(2, '0');
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
-}
-
-export function addDays(day: string, days: number): string {
-  const [year, month, date] = day.split('-').map(Number);
-  return localDay(new Date(year, month - 1, date + days));
-}
 
 export function nextCardState(
   current: CardState | undefined,
@@ -162,6 +196,7 @@ export function rateCard(key: string, remembered: boolean) {
     ...store,
     cards: { ...store.cards, [key]: nextCardState(store.cards[key], remembered) },
   });
+  logStudy('cards');
 }
 
 /** Cards join the deck when a lesson ends, due the next day. */

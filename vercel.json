@@ -6,6 +6,7 @@
   "cleanUrls": true,
   "rewrites": [
     { "source": "/profile", "destination": "/private" },
+    { "source": "/progresso", "destination": "/private" },
     { "source": "/login", "destination": "/private" },
     { "source": "/new-roadmap", "destination": "/private" },
     { "source": "/edit-roadmap/:roadmapId", "destination": "/private" },

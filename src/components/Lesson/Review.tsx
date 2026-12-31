@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { PiCards } from 'react-icons/pi';
 import { findLesson } from '../../lessons';
 import { dueCardKeys, useReviewStore } from '../../lessons/progress';
+import { cardsPerSession } from '../../study/rhythm';
 import { DeckCard, Flashcards } from './Flashcards';
 
 async function loadDeck(keys: string[]): Promise<DeckCard[]> {
@@ -58,7 +59,9 @@ export function Review() {
           <>
             <p>
               {due.length} {due.length === 1 ? 'cartão pronto' : 'cartões prontos'} para revisar.
-              Leva poucos minutos.
+              {due.length > cardsPerSession
+                ? `Uma rodada tem ${cardsPerSession}; o resto espera sem problema.`
+                : 'Leva poucos minutos.'}
             </p>
             <button
               type="button"
@@ -68,7 +71,7 @@ export function Review() {
                 setLoading(true);
                 setFailed(false);
                 try {
-                  setDeck(await loadDeck(due));
+                  setDeck(await loadDeck(due.slice(0, cardsPerSession)));
                 } catch {
                   setFailed(true);
                 } finally {

@@ -14,14 +14,20 @@ import { activityKey, LessonPlace, lessonUrl } from '../../lessons';
 import {
   cardKey,
   enrollCards,
+  finishLesson,
   isSolved,
   lessonScore,
-  localDay,
+  readLessons,
+  readReview,
+  readRhythm,
+  updateRhythm,
   useLessonRecord,
 } from '../../lessons/progress';
 import { isLab, LessonContent, LessonMeta } from '../../lessons/types';
+import { Milestone, reachedMilestones, totals } from '../../study/evidence';
 import { Checklist } from '../Guide/Checklist';
 import { Inline, plain } from '../Guide/inline';
+import { LessonDone } from '../Study/LessonDone';
 import { LessonContext } from './context';
 import { Flashcards } from './Flashcards';
 import { LessonBlockView } from './LessonBlock';
@@ -31,11 +37,17 @@ import './lesson.css';
 const closingId = 'fechamento';
 const labAnchor = (key: string) => `pratica-${key.replace(':', '-')}`;
 
+const currentMilestones = () =>
+  reachedMilestones(totals(readLessons(), readReview(), readRhythm()));
+
 export function LessonView({ lesson, place }: { lesson: LessonMeta; place: LessonPlace }) {
   const [content, setContent] = useState<LessonContent | null>(null);
   const [failed, setFailed] = useState(false);
   const [record, update] = useLessonRecord(lesson.id);
   const [showAll, setShowAll] = useState(false);
+  const [fresh, setFresh] = useState<Milestone[] | null>(null);
+  // Taken on arrival, so what was reached while practising is also celebrated at the end.
+  const [reachedBefore] = useState(() => currentMilestones().map((milestone) => milestone.id));
   const focusTarget = useRef<string>();
   const { course, previous, next } = place;
   const trailGroup = course.groups[lesson.id] || lesson.groupIds[0];
@@ -95,10 +107,18 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
     }
   }
 
+  const labKeys = labs.map((lab) => lab.key).join(' ');
+  useEffect(() => {
+    if (!content) return;
+    updateRhythm((store) => ({ ...store, current: { courseId: course.id, lessonId: lesson.id } }));
+    update((previous) => ({ ...previous, labs: labKeys ? labKeys.split(' ') : [] }));
+  }, [content, labKeys, course.id, lesson.id, update]);
+
   function complete() {
     if (!content) return;
-    update((previous) => ({ ...previous, reached: total - 1, done: previous.done || localDay() }));
+    finishLesson(lesson.id, total - 1);
     enrollCards(content.cards.map((card) => cardKey(lesson.id, card.id)));
+    setFresh(currentMilestones().filter((milestone) => !reachedBefore.includes(milestone.id)));
   }
 
   return (
@@ -375,26 +395,21 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                         </ul>
                       </div>
                     )}
-                    <div className="lesson-complete" data-done={done || undefined}>
-                      {done ? (
-                        <p role="status">
-                          <PiCheckBold aria-hidden="true" /> Aula concluída
-                          {score.total > 0 &&
-                            `, com ${score.correct} de ${score.total} atividades certas de primeira`}
-                          .{next && ' Quando quiser, siga para a próxima.'}
-                        </p>
-                      ) : (
+                    {done ? (
+                      <LessonDone
+                        lesson={lesson}
+                        place={place}
+                        fresh={fresh || []}
+                        justFinished={!!fresh}
+                      />
+                    ) : (
+                      <div className="lesson-complete">
                         <button type="button" className="lesson-button" onClick={complete}>
                           <PiCheckBold aria-hidden="true" />{' '}
                           {pending.length ? 'Concluir assim mesmo' : 'Concluir aula'}
                         </button>
-                      )}
-                      {done && next && (
-                        <Link className="lesson-button" to={lessonUrl(next.id, course.id)}>
-                          Próxima aula: {next.title} <PiArrowRight aria-hidden="true" />
-                        </Link>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </section>
                 )}
                 {content.sources && content.sources.length > 0 && visible === total && (

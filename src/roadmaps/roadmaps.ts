@@ -1,4 +1,5 @@
 import { roadmapTitles } from './titles';
+import { data as primeiraVagaData } from '../roadmaps/primeiraVaga';
 import { data as frontendData } from '../roadmaps/frontend';
 import { data as reactData } from '../roadmaps/react';
 import { data as backendData } from '../roadmaps/backend';
@@ -10,6 +11,7 @@ import { dataEngineeringData } from '../roadmaps/dataEngineering';
 import { RoadmapFileModel } from '../entity/RoadmapFileModel';
 
 export const roadmaps: RoadmapFileModel = {
+  'primeira-vaga': { file: primeiraVagaData, title: roadmapTitles['primeira-vaga'] },
   frontend: { file: frontendData, title: roadmapTitles.frontend },
   react: { file: reactData, title: roadmapTitles.react },
   backend: { file: backendData, title: roadmapTitles.backend },
