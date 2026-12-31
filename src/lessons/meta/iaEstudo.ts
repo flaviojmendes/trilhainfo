@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'IA como assistente de estudos',
     summary:
       'O que é um modelo de linguagem, onde ele acerta e onde inventa, e como usá-lo como tutor sem terceirizar o raciocínio.',
-    minutes: 14,
+    minutes: 15,
     groupIds: ['aiLearning.seu-assistente-de-estudos'],
     objectives: [
       'Explicar com suas palavras como um LLM gera respostas',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Prompts para aprender e construir',
     summary:
       'Como transformar uma dúvida solta em um pedido claro e verificável, e como ajustá-lo a partir da resposta.',
-    minutes: 14,
+    minutes: 15,
     groupIds: ['aiLearning.prompts-para-aprender-e-construir'],
     objectives: [
       'Identificar papel, contexto, tarefa, formato, restrições e exemplos em um pedido',
@@ -58,7 +58,7 @@ export const lessons: LessonMeta[] = [
     title: 'Treine explicação e raciocínio',
     summary:
       'Use a IA para ser questionado, revisar explicações e simular entrevistas, fazendo você o esforço de pensar.',
-    minutes: 14,
+    minutes: 15,
     groupIds: ['primeiraVaga.entrevista', 'aiLearning.treine-explicacao-e-raciocinio'],
     objectives: [
       'Aplicar a técnica Feynman a um conceito, com a IA apontando lacunas',

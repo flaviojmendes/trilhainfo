@@ -315,7 +315,7 @@ console.log(mediaPorDia([{ valor: 200 }, { valor: 100 }], 30));`,
   ],
   mission: {
     title: 'Revise para valer',
-    text: 'Use o diff que você guardou na aula de especificação, ou peça um novo.',
+    text: 'Use um diff de verdade: o da aula Especificar uma tarefa, se você fez, ou um novo que você pedir agora.',
     steps: [
       'Passe pelos cinco passos da revisão, sem pular a lista de arquivos',
       'Escreva pelo menos um pedido de mudança com reprodução',

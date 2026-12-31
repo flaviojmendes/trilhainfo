@@ -12,11 +12,15 @@ export interface LessonRecord {
   solved?: Record<string, string>;
   /** Keys of the runnable exercises the lesson had when it was last opened. */
   labs?: string[];
+  /** How many parts the lesson had, to say how much of it is left. */
+  parts?: number;
   done?: string;
 }
 
 export type StudyKind = 'lessons' | 'practices' | 'cards';
 export type DayLog = Partial<Record<StudyKind, number>>;
+
+export type CodeLanguage = 'python' | 'javascript';
 
 /** Study happens in days of the week, not in an unbroken chain: rest never erases anything. */
 export interface RhythmStore {
@@ -26,6 +30,8 @@ export interface RhythmStore {
   days: Record<string, DayLog>;
   /** Where "Continuar" goes back to. */
   current?: { courseId: string; lessonId: string };
+  /** Chosen for the examples and exercises that exist in both languages. */
+  language?: CodeLanguage;
 }
 
 export interface LessonStore {

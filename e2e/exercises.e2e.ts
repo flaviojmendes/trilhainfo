@@ -6,6 +6,7 @@ import { expect, test } from '@playwright/test';
  */
 const script = `
 import { lessons } from '/src/lessons/index.ts';
+import { javascriptLab } from '/src/lessons/types.ts';
 import { buildDocument } from '/src/components/Lesson/Playground.tsx';
 
 function run(block, code) {
@@ -43,7 +44,8 @@ const queue = [];
 for (const lesson of lessons) {
   const { content } = await lesson.load();
   content.sections.forEach((section) =>
-    section.blocks.forEach((block, index) => {
+    section.blocks.forEach((source, index) => {
+      const block = javascriptLab(source) || source;
       if (block.type === 'playground' && block.checks && block.checks.length)
         queue.push([lesson.id + ' › ' + section.id + '[' + index + ']', block]);
     }),

@@ -347,7 +347,7 @@ console.log('4. Sentei para esperar');
               from: 1,
               to: 2,
               label: 'GET /produtos',
-              text: 'O navegador monta a requisição HTTP e envia ao servidor, exatamente como você viu na aula sobre a web.',
+              text: 'O navegador monta a requisição HTTP e envia ao servidor, do mesmo jeito que faz ao abrir uma página.',
             },
             {
               from: 2,

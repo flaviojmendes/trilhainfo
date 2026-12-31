@@ -56,7 +56,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Na aula de carreira você viu a IA sugerir `tags.unique()`, um método que arrays não têm. O mesmo acontece com pacotes: a IA recomenda instalar um nome que soa perfeito, como `validador-cep-brasil`, mas que nunca foi publicado. Esse tipo de invenção se chama **alucinação**.',
+          text: 'Peça para tirar repetidos de uma lista e a IA pode sugerir `tags.unique()`, um método que arrays não têm. O mesmo acontece com pacotes: ela recomenda instalar um nome que soa perfeito, como `validador-cep-brasil`, mas que nunca foi publicado. Esse tipo de invenção se chama **alucinação**.',
         },
         {
           type: 'text',

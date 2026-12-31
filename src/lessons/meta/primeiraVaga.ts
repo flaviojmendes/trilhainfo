@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Como se entra na área hoje',
     summary:
       'O que 63 anúncios brasileiros de entrada pedem, o que mudou com a IA, o que serve de prova e o seu primeiro defeito consertado.',
-    minutes: 12,
+    minutes: 15,
     groupIds: ['primeiraVaga.como-se-entra-na-area'],
     objectives: [
       'Separar o que se repete nos anúncios do que é lista de desejos',
@@ -24,7 +24,7 @@ export const lessons: LessonMeta[] = [
     title: 'Ler código de outra pessoa',
     summary:
       'Achar a entrada, seguir um dado até a saída, prever o resultado antes de rodar e fazer uma mudança pequena sem quebrar o resto.',
-    minutes: 18,
+    minutes: 20,
     groupIds: ['primeiraVaga.ler-codigo', 'entrevistas.codigo-depuracao-e-revisao'],
     objectives: [
       'Seguir um dado da entrada à saída em código que você nunca viu',
@@ -40,7 +40,7 @@ export const lessons: LessonMeta[] = [
     title: 'Depurar com método',
     summary:
       'Reproduzir, isolar, confirmar a causa e provar a correção, em quatro defeitos: valor vazio, texto no lugar de número, lista alterada e espera esquecida.',
-    minutes: 22,
+    minutes: 25,
     groupIds: ['primeiraVaga.depurar', 'entrevistas.codigo-depuracao-e-revisao'],
     objectives: [
       'Reproduzir e isolar um defeito antes de tentar corrigir',
@@ -56,7 +56,7 @@ export const lessons: LessonMeta[] = [
     title: 'Testes que seguram a correção',
     summary:
       'Escrever o teste que falha por causa do defeito, escolher poucos casos que pegam muito e reconhecer o teste que não testa nada.',
-    minutes: 18,
+    minutes: 20,
     groupIds: ['primeiraVaga.testes'],
     objectives: [
       'Escrever um teste de regressão e vê-lo falhar pelo motivo certo',
@@ -87,7 +87,7 @@ export const lessons: LessonMeta[] = [
     title: 'Especificar uma tarefa',
     summary:
       'Transformar um pedido vago em algo que uma pessoa ou um agente implementa sem adivinhar, com exemplos que eliminam mal-entendidos.',
-    minutes: 16,
+    minutes: 15,
     groupIds: ['primeiraVaga.especificar'],
     objectives: [
       'Escrever um pedido com problema, comportamento, exemplos, limites e verificação',

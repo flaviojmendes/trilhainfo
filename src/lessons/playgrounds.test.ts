@@ -4,7 +4,7 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 import ts from 'typescript';
 import { buildDocument, reactScripts } from '../components/Lesson/Playground';
 import { lessons } from '.';
-import { LessonBlock } from './types';
+import { javascriptLab, LessonBlock } from './types';
 
 type Playground = Extract<LessonBlock, { type: 'playground' }>;
 
@@ -78,7 +78,8 @@ describe('Exercícios de JavaScript e React', () => {
     for (const lesson of lessons) {
       const { content } = await lesson.load();
       content.sections.forEach((section) =>
-        section.blocks.forEach((block, index) => {
+        section.blocks.forEach((source, index) => {
+          const block = javascriptLab(source) || source;
           if (block.type === 'playground' && block.checks?.length && !needsLayout(block))
             blocks.push([`${lesson.id} › ${section.id}[${index}]`, block]);
         }),

@@ -41,7 +41,7 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'Na aula Raciocínio e comunicação você treinou o formato ao vivo. Aqui o foco maior é o **take-home**, que é onde mais gente perde pontos por coisas que não têm a ver com saber programar: escopo, prazo e documentação.',
+          text: 'Pensar em voz alta é o que conta no formato ao vivo. Aqui o foco maior é o **take-home**, que é onde mais gente perde pontos por coisas que não têm a ver com saber programar: escopo, prazo e documentação.',
         },
         {
           type: 'quiz',
@@ -181,7 +181,7 @@ Joana`,
       blocks: [
         {
           type: 'text',
-          text: 'Na aula Portfólio, carreira e IA você montou um README de projeto. O README de um desafio tem um papel a mais: responder **antes** as perguntas que a pessoa avaliadora faria. Ela pode ter dez desafios para corrigir na mesma tarde.',
+          text: 'O README do seu projeto apresenta o que você fez. O de um desafio tem um papel a mais: responder **antes** as perguntas que a pessoa avaliadora faria. Ela pode ter dez desafios para corrigir na mesma tarde.',
         },
         {
           type: 'anatomy',
@@ -387,7 +387,7 @@ aparelho. Se a pessoa precisasse disso, eu salvaria num banco, junto do login.`,
             'O que faria com mais tempo',
           ],
           explanation:
-            'Começar pela demonstração do problema resolvido prende a atenção. Mostrar um caso de erro e uma falha que você mesma encontrou prova que você testou de verdade. Terminar com próximos passos abre espaço para perguntas.',
+            'Começar pela demonstração do problema resolvido prende a atenção. Mostrar um caso de erro e uma falha que você encontrou prova que você testou de verdade. Terminar com próximos passos abre espaço para perguntas.',
         },
       ],
     },
@@ -444,7 +444,7 @@ aparelho. Se a pessoa precisasse disso, eu salvaria num banco, junto do login.`,
               text: 'Agradecer, pedir com educação um retorno sobre o desafio e anotar o que ouvir no seu plano de estudo',
               correct: true,
               feedback:
-                'Isso. Nem toda empresa responde, mas quando responde o retorno vale ouro. A próxima aula mostra como transformar isso num plano de revisão.',
+                'Isso. Nem toda empresa responde, mas quando responde o retorno vale ouro. Anote o que ouvir: vira a lista do que revisar antes da próxima conversa.',
             },
             {
               text: 'Responder questionando a decisão',

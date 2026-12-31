@@ -1,6 +1,7 @@
 import { loadCatalog } from '../learning/loaders';
-import { courseLessons, courses, lessons, lessonsByGroup } from '.';
-import { isActivity, isLab, LessonBlock, LessonContent } from './types';
+import { courseLessons, courses, lessons, lessonsByGroup, trailLanguage } from '.';
+import { isActivity, isLab, javascriptLab, LessonBlock, LessonContent } from './types';
+import { estimateMinutes } from './effort';
 import { parseFill } from './tools';
 
 const contents = new Map<string, LessonContent>();
@@ -96,11 +97,12 @@ function problems(block: LessonBlock): string[] {
         issues.push(`${block.type} com objetivos e sem solução`);
       break;
   }
-  if (isLab(block) && block.type !== 'terminal') {
-    const hints = block.hints || [];
-    if (hints.length < 2) issues.push(`"${block.title}" com menos de duas dicas`);
-    if (new Set(hints).size !== hints.length) issues.push(`"${block.title}" com dicas repetidas`);
-  }
+  [block, javascriptLab(block)].forEach((lab) => {
+    if (!lab || !isLab(lab) || lab.type === 'terminal') return;
+    const hints = lab.hints || [];
+    if (hints.length < 2) issues.push(`"${lab.title}" com menos de duas dicas`);
+    if (new Set(hints).size !== hints.length) issues.push(`"${lab.title}" com dicas repetidas`);
+  });
   return issues;
 }
 
@@ -119,10 +121,29 @@ describe('Aulas', () => {
     expect(Object.keys(lessonsByGroup()).filter((groupId) => !groups.has(groupId))).toEqual([]);
   });
 
+  it('só pedem Python em trilha que já ensinou Python', () => {
+    const issues: string[] = [];
+    courses.forEach((course) =>
+      courseLessons(course).forEach((lesson) => {
+        if (trailLanguage(course, lesson.id) === 'python') return;
+        contents.get(lesson.id)?.sections.forEach((section) =>
+          section.blocks.forEach((block, index) => {
+            if (block.type === 'python' && !block.javascript)
+              issues.push(`${course.id}: ${lesson.id} › ${section.id}[${index}]`);
+          }),
+        );
+      }),
+    );
+    expect(issues).toEqual([]);
+  });
+
   it.each(lessons.map((lesson) => [lesson.id]))('%s segue o contrato editorial', (id) => {
     expect(loadErrors.get(id)).toBeUndefined();
     const content = contents.get(id) as LessonContent;
     const issues: string[] = [];
+    const minutes = lessons.find((lesson) => lesson.id === id)?.minutes;
+    if (minutes !== estimateMinutes(content))
+      issues.push(`promete ${minutes} min, o conteúdo pede ${estimateMinutes(content)}`);
     if (!content.hook.trim()) issues.push('sem abertura');
     if (content.sections.length < 3) issues.push('menos de três seções');
     const sectionIds = content.sections.map((section) => section.id);

@@ -438,7 +438,7 @@ export const content: LessonContent = {
   ],
   mission: {
     title: 'Investigue um banco de laboratório',
-    text: 'Instale um banco de verdade e faça perguntas a dados que você mesmo montou. Se você está na trilha de Testes, use as consultas para conferir dados de um sistema de exemplo; se está em Backend ou Dados, use para responder perguntas de negócio.',
+    text: 'Instale um banco de verdade e faça perguntas a dados que você montou. Se você está na trilha de Testes, use as consultas para conferir dados de um sistema de exemplo; se está em Backend ou Dados, use para responder perguntas de negócio.',
     steps: [
       'Instale o PostgreSQL (ou use o DB Browser for SQLite, mais simples) e crie uma tabela parecida com a de pedidos desta aula',
       'Insira pelo menos 20 linhas com cidades, categorias e alguns valores nulos',

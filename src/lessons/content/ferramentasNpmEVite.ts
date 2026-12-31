@@ -47,7 +47,7 @@ export const content: LessonContent = {
             {
               text: 'Porque o navegador precisa do Node.js para entender JavaScript',
               feedback:
-                'O navegador já entende JavaScript sozinho, como você viu nas aulas anteriores. O Node.js é outro lugar onde JavaScript roda: o seu computador.',
+                'O navegador já entende JavaScript sozinho: você já usou isso nos exercícios. O Node.js é outro lugar onde JavaScript roda: o seu computador.',
             },
             {
               text: 'Porque todo site precisa de um servidor Node.js para ser publicado',

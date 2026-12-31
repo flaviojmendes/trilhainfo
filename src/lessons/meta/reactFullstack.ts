@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Testes com Testing Library',
     summary:
       'Testar telas React pelo que a pessoa vê e faz: Vitest, buscas por papel e rótulo, userEvent e mocks de fetch para sucesso, carregamento e falha.',
-    minutes: 15,
+    minutes: 30,
     groupIds: ['react.testes-com-testing-library'],
     objectives: [
       'Configurar Vitest, jsdom e Testing Library num projeto Vite',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Node.js e Express',
     summary:
       'JavaScript fora do navegador: criar um projeto Node, montar uma API com Express, rotas, middlewares, status e tratamento de erros.',
-    minutes: 16,
+    minutes: 35,
     groupIds: ['primeiraVaga.api-com-node', 'fullstack.react-e-node-js'],
     objectives: [
       'Explicar o que muda ao rodar JavaScript no Node em vez do navegador',
@@ -42,7 +42,7 @@ export const lessons: LessonMeta[] = [
     title: 'Integração entre front e API',
     summary:
       'Ligar o app React à API: fetch com JSON, CORS, proxy do Vite, endereços por ambiente, estados de erro e atualização otimista.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['primeiraVaga.tela-e-api', 'fullstack.integracao-http'],
     objectives: [
       'Descrever o caminho de um cadastro do clique até a resposta da API',

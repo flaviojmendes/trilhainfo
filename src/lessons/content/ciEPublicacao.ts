@@ -105,15 +105,15 @@ export const content: LessonContent = {
             },
             { text: '\n    steps:\n' },
             {
-              text: '      - uses: actions/checkout@v4',
+              text: '      - uses: actions/checkout@v7',
               label: 'uses',
               note: '`uses` chama uma **action**: um passo pronto, escrito por outra pessoa. `checkout` baixa o código do repositório para o runner. Sem ele, a máquina está vazia. O `@v4` fixa a versão.',
             },
             { text: '\n' },
             {
-              text: '      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n          cache: npm',
+              text: '      - uses: actions/setup-node@v7\n        with:\n          node-version: 26\n          cache: npm',
               label: 'with',
-              note: '`with` passa opções para a action. Aqui: instale o Node 22 e guarde em cache as dependências do npm entre execuções.',
+              note: '`with` passa opções para a action. Aqui: instale o Node 26 e guarde em cache as dependências do npm entre execuções.',
             },
             { text: '\n' },
             {
@@ -135,7 +135,7 @@ export const content: LessonContent = {
             'Complete o workflow: ele deve rodar em pull requests, numa máquina Ubuntu, baixar o código e instalar as dependências travadas.',
           language: 'yaml',
           template:
-            'name: CI\non: [[pull_request]]\njobs:\n  testes:\n    runs-on: [[ubuntu-latest]]\n    steps:\n      - uses: actions/[[checkout]]@v4\n      - uses: actions/setup-node@v4\n        with:\n          node-version: 22\n      - [[run]]: npm [[ci]]\n      - run: npm test',
+            'name: CI\non: [[pull_request]]\njobs:\n  testes:\n    runs-on: [[ubuntu-latest]]\n    steps:\n      - uses: actions/[[checkout]]@v7\n      - uses: actions/setup-node@v7\n        with:\n          node-version: 26\n      - [[run]]: npm [[ci]]\n      - run: npm test',
           explanation:
             '`on` diz quando, `runs-on` diz onde, `uses` chama passos prontos e `run` executa comandos. Com essas quatro palavras você lê a maioria dos workflows que vai encontrar.',
         },
@@ -345,7 +345,7 @@ export const content: LessonContent = {
             { kind: 'add', text: '  publicar:' },
             { kind: 'add', text: '    runs-on: ubuntu-latest' },
             { kind: 'add', text: '    steps:' },
-            { kind: 'add', text: '      - uses: actions/checkout@v4' },
+            { kind: 'add', text: '      - uses: actions/checkout@v7' },
             {
               kind: 'add',
               text: '      - run: npm ci',

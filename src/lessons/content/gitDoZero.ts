@@ -179,14 +179,14 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Tudo isso acontece no terminal que você conheceu na aula anterior. Primeiro, instale o Git pelo site `git-scm.com`. No Windows, ele vem com um terminal próprio, o **Git Bash**. Depois, entre na pasta do projeto com `cd` e siga os passos.',
+          text: 'Tudo isso acontece no terminal, com os mesmos `cd` e `ls` da aula **Seu kit de trabalho**. Primeiro, instale o Git pelo site `git-scm.com`. No Windows, ele vem com um terminal próprio, o **Git Bash**. Depois, entre na pasta do projeto com `cd` e siga os passos.',
         },
         {
           type: 'steps',
           items: [
             {
               title: 'Apresente-se ao Git (só uma vez por computador)',
-              text: 'Cada commit leva nome e e-mail de quem fez. Use o mesmo e-mail da sua conta no GitHub.',
+              text: 'Cada commit leva nome e e-mail de quem fez. Use o mesmo e-mail da sua conta no GitHub. Ele aparece em cada commit de um repositório público: se preferir esconder o seu, o GitHub oferece um endereço `noreply` em Settings, Emails.',
               code: 'git config --global user.name "Ana Souza"\ngit config --global user.email "ana@exemplo.com"',
             },
             {
@@ -549,7 +549,7 @@ export const content: LessonContent = {
   ],
   mission: {
     title: 'Seu primeiro repositório público',
-    text: 'Coloque a pasta `meu-site` da aula anterior no Git e no GitHub, e pratique o fluxo completo de uma equipe, incluindo um conflito de propósito. Se algo der errado, `git status` é sempre o primeiro passo.',
+    text: 'Coloque a pasta `meu-site`, da aula Seu kit de trabalho, no Git e no GitHub, e pratique o fluxo completo de uma equipe, incluindo um conflito de propósito. Se algo der errado, `git status` é sempre o primeiro passo.',
     steps: [
       'Transforme a pasta num repositório, crie um `.gitignore` com `.env` e um `README.md` explicando o projeto, e faça o primeiro commit',
       'Crie o repositório no GitHub e envie a `main` com `git push -u origin main`',

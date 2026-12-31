@@ -38,8 +38,8 @@ export default function RoadmapGuide({ name }: { name: keyof RoadmapFileModel })
       <div className="mt-5 max-w-[75ch]">
         <h3 className="font-semibold">Aprenda com IA desde o início</h3>
         <p className="mt-1 leading-relaxed">
-          Escolha Cursor, Claude, Codex ou um chat a que já tenha acesso. Comece com explicações e
-          pistas, programe em parceria e depois delegue tarefas pequenas. Nos projetos, abra a
+          Escolha Claude, Codex, Grok Build ou um chat a que já tenha acesso. Comece com explicações
+          e pistas, programe em parceria e depois delegue tarefas pequenas. Nos projetos, abra a
           prática de IA para adaptar um prompt e conferir o resultado. Registre suas decisões e
           demonstre o que aprendeu.
         </p>

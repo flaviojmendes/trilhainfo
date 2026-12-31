@@ -306,7 +306,7 @@ export const content: LessonContent = {
         {
           type: 'analogy',
           title: 'Apontar ou falar',
-          text: 'Numa padaria, você pode apontar para o pão na vitrine ou dizer “seis pães franceses, por favor”. O mouse é apontar. O **terminal** é falar: você escreve uma ordem e o computador responde em texto. Muitas ferramentas de programação, como o Git da próxima aula, só aceitam esse jeito.',
+          text: 'Numa padaria, você pode apontar para o pão na vitrine ou dizer “seis pães franceses, por favor”. O mouse é apontar. O **terminal** é falar: você escreve uma ordem e o computador responde em texto. Muitas ferramentas de programação, como o Git, que você vai usar logo, só aceitam esse jeito.',
         },
         {
           type: 'text',

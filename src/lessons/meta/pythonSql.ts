@@ -15,7 +15,7 @@ export const lessons: LessonMeta[] = [
     title: 'Python do zero',
     summary:
       'Seus primeiros programas em Python: mostrar valores, guardar em variáveis, decidir com if, repetir com laços e criar funções.',
-    minutes: 16,
+    minutes: 45,
     groupIds: pythonGroups,
     objectives: [
       'Escrever e rodar um programa com print, variáveis e f-strings',
@@ -32,7 +32,7 @@ export const lessons: LessonMeta[] = [
     title: 'Listas, dicionários e arquivos em Python',
     summary:
       'Guardar muitos dados com listas e dicionários, ler e escrever CSV e JSON, e tratar dados errados sem derrubar o programa.',
-    minutes: 16,
+    minutes: 40,
     groupIds: pythonGroups,
     objectives: [
       'Criar, ler e percorrer listas e dicionários',
@@ -49,7 +49,7 @@ export const lessons: LessonMeta[] = [
     title: 'SQL: fazendo perguntas aos dados',
     summary:
       'Consultar um banco de dados real com SELECT, filtrar, ordenar, contar, somar e agrupar resultados.',
-    minutes: 15,
+    minutes: 35,
     groupIds: ['curriculum.sql-e-postgresql', 'test.api-e-sql-basicos'],
     objectives: [
       'Escrever consultas com SELECT e FROM escolhendo colunas',
@@ -65,7 +65,7 @@ export const lessons: LessonMeta[] = [
     title: 'SQL: tabelas, relações e transações',
     summary:
       'Criar tabelas com regras, alterar dados com segurança, relacionar tabelas com chaves e JOIN, e proteger mudanças com transações.',
-    minutes: 16,
+    minutes: 50,
     groupIds: ['curriculum.sql-e-postgresql'],
     objectives: [
       'Criar tabelas com PRIMARY KEY, NOT NULL, UNIQUE e FOREIGN KEY',

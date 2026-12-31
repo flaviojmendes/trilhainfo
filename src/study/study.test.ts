@@ -15,7 +15,15 @@ import {
 } from '../lessons/progress';
 import { exportProgress, importProgress } from './backup';
 import { lessonEvidence, milestones, nextMilestone, reachedMilestones, totals } from './evidence';
-import { cardsPerSession, currentWeek, nextLesson, todaySession, weeksMet } from './rhythm';
+import {
+  cardsPerSession,
+  currentWeek,
+  lessonLeft,
+  nextLesson,
+  todaySession,
+  weeksLeft,
+  weeksMet,
+} from './rhythm';
 
 const course: Course = {
   id: 'curso',
@@ -89,6 +97,18 @@ it('a sessão limita a revisão para caber no dia', () => {
     '2026-12-31',
   );
   expect(session).toMatchObject({ cards: cardsPerSession, lessonId: 'b', reviewed: false });
+});
+
+it('diz em que parte a aula parou e quanto falta', () => {
+  expect(lessonLeft(40, undefined)).toEqual({ minutes: 40 });
+  expect(lessonLeft(40, { reached: 0, parts: 4, answers: {} })).toEqual({ minutes: 40 });
+  expect(lessonLeft(40, { reached: 2, parts: 4, answers: {} })).toEqual({
+    part: 3,
+    parts: 4,
+    minutes: 20,
+  });
+  expect(weeksLeft(course, done('a'), 2)).toBe(1);
+  expect(weeksLeft(course, done(), 2)).toBe(2);
 });
 
 it('ler, praticar e lembrar são provas separadas', () => {

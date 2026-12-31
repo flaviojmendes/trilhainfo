@@ -1,4 +1,5 @@
 import { courses, Course, CourseModule } from './courses';
+import { CodeLanguage } from './progress';
 import { LessonMeta } from './types';
 import { lessons as primeiraVaga } from './meta/primeiraVaga';
 import { lessons as frontend } from './meta/frontend';
@@ -105,6 +106,13 @@ export function lessonPlace(lessonId: string, courseId?: string | null): LessonP
     previous: ordered[index - 1],
     next: ordered[index + 1],
   };
+}
+
+/** Python only where the trail has already taught it; everywhere else, JavaScript. */
+export function trailLanguage(course: Course, lessonId: string): CodeLanguage {
+  const order = course.modules.flatMap((module) => module.lessonIds);
+  const taught = order.indexOf('python-do-zero');
+  return taught >= 0 && taught <= order.indexOf(lessonId) ? 'python' : 'javascript';
 }
 
 export function lessonUrl(lessonId: string, courseId?: string) {

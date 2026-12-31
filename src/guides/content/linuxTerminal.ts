@@ -121,7 +121,7 @@ export const content: GuideContent = {
     },
   ],
   sources: [
-    { title: 'Linux Journey', url: 'https://linuxjourney.com/' },
+    { title: 'Linux Journey', url: 'https://labex.io/linuxjourney' },
     { title: 'The Linux Command Line (livro gratuito)', url: 'https://linuxcommand.org/tlcl.php' },
     { title: 'explainshell: explica cada parte de um comando', url: 'https://explainshell.com/' },
     { title: 'MIT: The Missing Semester', url: 'https://missing.csail.mit.edu/' },

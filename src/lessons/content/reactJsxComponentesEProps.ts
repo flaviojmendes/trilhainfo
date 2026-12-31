@@ -22,7 +22,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Na aula Componentes e estado você viu a ideia central: a tela é calculada a partir dos dados, **interface = função(estado)**. Lá, você mesmo escreveu a função `render()` que apagava e redesenhava a lista. O React é uma biblioteca que faz esse trabalho por você, e de um jeito eficiente.',
+          text: 'Com o DOM, você escreveu à mão cada mudança: apagar a lista, criar os itens, encaixar de novo. O React parte de outra ideia: a tela é calculada a partir dos dados, **interface = função(estado)**. Você diz como a tela deve ficar, e a biblioteca descobre o que mudar.',
         },
         {
           type: 'analogy',

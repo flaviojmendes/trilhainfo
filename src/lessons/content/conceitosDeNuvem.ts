@@ -69,13 +69,13 @@ export const content: LessonContent = {
               '**PaaS** (plataforma)',
               'Tudo acima e o sistema operacional',
               'O código e a configuração',
-              'Heroku, Google App Engine, Azure App Service',
+              'Render, Google App Engine, Azure App Service',
             ],
             [
               '**Serverless** (funções)',
               'Servidores, escala e execução',
               'Só a função que roda em cada evento',
-              'AWS Lambda, Cloud Functions, Azure Functions',
+              'AWS Lambda, Cloud Run functions, Azure Functions',
             ],
             [
               '**SaaS** (software pronto)',
@@ -98,7 +98,10 @@ export const content: LessonContent = {
             { text: 'Enviar o código da API e a plataforma cuidar de rodar e escalar', bucket: 1 },
             { text: 'Uma função que gera a miniatura sempre que uma foto é enviada', bucket: 2 },
             { text: 'O time usa o Google Planilhas para controlar o estoque', bucket: 3 },
-            { text: 'Ter acesso SSH ao servidor e atualizar o sistema você mesmo', bucket: 0 },
+            {
+              text: 'Ter acesso SSH ao servidor e atualizar o sistema por conta própria',
+              bucket: 0,
+            },
             {
               text: 'Uma função que roda todo dia às 6h e é cobrada só nesses segundos',
               bucket: 2,
@@ -161,11 +164,11 @@ export const content: LessonContent = {
           rows: [
             ['Máquina virtual', 'EC2', 'Compute Engine', 'Virtual Machines'],
             ['Containers gerenciados', 'ECS / Fargate', 'Cloud Run', 'Container Apps'],
-            ['Funções serverless', 'Lambda', 'Cloud Functions', 'Azure Functions'],
+            ['Funções serverless', 'Lambda', 'Cloud Run functions', 'Azure Functions'],
             ['Armazenamento de objetos', 'S3', 'Cloud Storage', 'Blob Storage'],
             ['Rede privada', 'VPC', 'VPC', 'Virtual Network'],
             ['Banco relacional gerenciado', 'RDS', 'Cloud SQL', 'Azure Database'],
-            ['Data warehouse', 'Redshift', 'BigQuery', 'Synapse'],
+            ['Data warehouse', 'Redshift', 'BigQuery', 'Microsoft Fabric'],
           ],
         },
         {
@@ -248,7 +251,7 @@ export const content: LessonContent = {
         {
           type: 'analogy',
           title: 'O chaveiro do prédio',
-          text: 'O entregador do iFood recebe acesso ao portão, não às chaves de todos os apartamentos. A faxineira do condomínio tem a chave do salão de festas, não a do cofre da administração. **Privilégio mínimo** é isso: cada um com a menor chave que resolve o seu trabalho.',
+          text: 'O entregador do iFood recebe acesso ao portão, não às chaves de todos os apartamentos. A equipe de limpeza do condomínio tem a chave do salão de festas, não a do cofre da administração. **Privilégio mínimo** é isso: cada um com a menor chave que resolve o seu trabalho.',
         },
         {
           type: 'anatomy',

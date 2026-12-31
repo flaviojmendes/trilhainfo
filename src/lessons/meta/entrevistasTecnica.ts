@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Código, depuração e revisão na entrevista',
     summary:
       'Como conduzir um live coding em voz alta, depurar com método sob pressão, revisar código priorizando riscos e provar a correção com um teste.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['entrevistas.codigo-depuracao-e-revisao'],
     objectives: [
       'Seguir um roteiro de live coding: entender, criar exemplos, explicar o plano, codificar e testar',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'HTTP, dados e segurança na entrevista',
     summary:
       'Responda com clareza às perguntas clássicas sobre o caminho de uma URL, status HTTP, login, JOINs, índices, transações e as falhas de segurança mais comuns.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['entrevistas.http-dados-e-seguranca'],
     objectives: [
       'Responder perguntas conceituais com definição, exemplo concreto e um cuidado',
@@ -42,7 +42,7 @@ export const lessons: LessonMeta[] = [
     title: 'Arrays, mapas e complexidade',
     summary:
       'Entenda Big O pela intuição, escolha entre lista, set e dicionário e resolva os padrões mais cobrados em entrevistas explicando o custo.',
-    minutes: 16,
+    minutes: 35,
     groupIds: ['entrevistas.arrays-mapas-e-complexidade'],
     objectives: [
       'Classificar trechos de código em O(1), O(log n), O(n) e O(n²)',

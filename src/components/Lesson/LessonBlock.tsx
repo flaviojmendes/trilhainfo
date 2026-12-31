@@ -1,6 +1,7 @@
 import { GuideBlockView } from '../Guide/GuideBlock';
-import { LessonBlock } from '../../lessons/types';
+import { javascriptLab, LessonBlock } from '../../lessons/types';
 import { Classify, Fill, Order, Quiz } from './activities';
+import { LanguageSwitch } from './LanguageSwitch';
 import { BoxModel, ContrastLab, LayoutLab, SpecificityLab } from './labs';
 import { Playground } from './Playground';
 import { DiffReview, Explain, Predict } from './reading';
@@ -37,8 +38,18 @@ export function LessonBlockView({
       return <Terminal block={block} activityId={activityId} />;
     case 'sql':
       return <SqlLab block={block} activityId={activityId} />;
-    case 'python':
-      return <PythonLab block={block} activityId={activityId} />;
+    case 'python': {
+      const python = <PythonLab block={block} activityId={activityId} />;
+      const javascript = javascriptLab(block);
+      if (!javascript) return python;
+      return (
+        <LanguageSwitch
+          legend="Resolver em"
+          python={python}
+          javascript={<Playground block={javascript} activityId={activityId} variant="js" />}
+        />
+      );
+    }
     case 'analogy':
       return <Analogy block={block} />;
     case 'reveal':
@@ -48,7 +59,14 @@ export function LessonBlockView({
     case 'flow':
       return <Flow block={block} />;
     case 'trace':
-      return <Trace block={block} />;
+      if (!block.javascript) return <Trace block={block} />;
+      return (
+        <LanguageSwitch
+          legend="Ver em"
+          python={<Trace key="python" block={block} />}
+          javascript={<Trace key="javascript" block={{ ...block, ...block.javascript }} />}
+        />
+      );
     case 'codeTabs':
       return <CodeTabs block={block} />;
     case 'domTree':

@@ -256,7 +256,7 @@ Antes de implementar, liste o que ficou ambíguo e espere a minha resposta.`,
   sources: [
     {
       title: 'OpenAI: times de engenharia com agentes (em inglês)',
-      url: 'https://developers.openai.com/codex/guides/build-ai-native-engineering-team',
+      url: 'https://learn.chatgpt.com/guides/build-ai-native-engineering-team',
     },
     {
       title: 'Claude Code: boas práticas (em inglês)',

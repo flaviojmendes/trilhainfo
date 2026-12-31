@@ -203,7 +203,7 @@ export const content: LessonContent = {
             {
               text: 'CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]',
               label: 'CMD',
-              note: 'O comando que roda quando um container nasce dessa imagem. O `0.0.0.0` é essencial: como você viu na aula de redes, ouvir só em `127.0.0.1` deixaria a API inacessível de fora do container.',
+              note: 'O comando que roda quando um container nasce dessa imagem. O `0.0.0.0` é essencial: `127.0.0.1` quer dizer “só esta máquina”, e o container conta como uma máquina à parte. Ouvir só nele deixaria a API inacessível de fora do container.',
             },
           ],
         },
@@ -603,7 +603,7 @@ export const content: LessonContent = {
               kind: 'add',
               text: 'FROM node:latest',
               issue:
-                '`latest` muda sozinho. A imagem de amanhã pode ter outro Node. Fixe a versão, como `node:22-slim`.',
+                '`latest` muda sozinho. A imagem de amanhã pode ter outro Node. Fixe a versão, como `node:26-slim`.',
             },
             { kind: 'add', text: 'WORKDIR /app' },
             {

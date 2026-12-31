@@ -110,7 +110,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Às vezes uma pergunta só não basta. Para entrar no ônibus, você precisa ter um cartão **e** ter saldo. Para pagar meia-entrada no cinema, basta ser estudante **ou** ter mais de 60 anos. O JavaScript tem três **operadores lógicos** para isso.',
+          text: 'Às vezes uma pergunta só não basta. Para entrar no ônibus, você precisa ter um cartão **e** ter saldo. Para pagar meia-entrada no cinema, basta ser estudante **ou** ter 60 anos ou mais. O JavaScript tem três **operadores lógicos** para isso.',
         },
         {
           type: 'table',
@@ -127,7 +127,7 @@ export const content: LessonContent = {
           language: 'javascript',
           code: 'const ehEstudante = false;\nconst idade = 65;\n\nif (ehEstudante || idade >= 60) {\n  console.log("Meia-entrada");\n} else {\n  console.log("Inteira");\n}',
           output: 'Meia-entrada',
-          caption: 'Não é estudante, mas tem mais de 60: com `||`, um lado verdadeiro basta.',
+          caption: 'Não é estudante, mas já fez 60: com `||`, um lado verdadeiro basta.',
         },
         {
           type: 'classify',

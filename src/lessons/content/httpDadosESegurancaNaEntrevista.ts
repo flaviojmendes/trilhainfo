@@ -51,7 +51,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Você viu a base disso na aula **Como a web funciona**. Na entrevista, a resposta pede um pouco mais: a conexão, o que o servidor faz por trás e onde entra o banco de dados. Não precisa de todos os detalhes, mas precisa da ordem certa.',
+          text: 'A base está na aula **Como a web funciona**; se o assunto for novo, comece por ela. Na entrevista, a resposta pede um pouco mais: a conexão, o que o servidor faz por trás e onde entra o banco de dados. Não precisa de todos os detalhes, mas precisa da ordem certa.',
         },
         {
           type: 'flow',
@@ -434,7 +434,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'A **OWASP** é uma comunidade aberta que publica as falhas de segurança mais comuns na web. Você não precisa decorar a lista, mas precisa reconhecer quatro clássicos e dizer como se previne cada um. O XSS você já viu na aula **Desempenho e segurança web**; aqui ele entra ao lado dos outros.',
+          text: 'A **OWASP** é uma comunidade aberta que publica as falhas de segurança mais comuns na web. Você não precisa decorar a lista, mas precisa reconhecer quatro clássicos e dizer como se previne cada um. Se quiser ver o XSS por dentro, ele está na aula **Desempenho e segurança web**.',
         },
         {
           type: 'codeTabs',

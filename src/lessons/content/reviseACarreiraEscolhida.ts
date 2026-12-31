@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'Reler tudo o que você estudou na véspera da entrevista dá a sensação de preparo e quase não fica na memória. Quem chega segura numa entrevista técnica revisou pouco por vez, focou no que a carreira cobra e treinou falar em voz alta antes do dia. Nesta aula você monta um plano de revisão para a sua carreira, aprende a registrar lacunas, faz entrevistas simuladas e transforma cada recusa em informação útil.',
+  hook: 'Reler tudo o que você estudou na véspera da entrevista dá a sensação de preparo e quase não fica na memória. Quem chega com segurança numa entrevista técnica revisou pouco por vez, focou no que a carreira cobra e treinou falar em voz alta antes do dia. Nesta aula você monta um plano de revisão para a sua carreira, aprende a registrar lacunas, faz entrevistas simuladas e transforma cada recusa em informação útil.',
   sections: [
     {
       id: 'mapa-da-revisao',
@@ -168,6 +168,70 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Gere o seu calendário de revisão',
+          javascript: {
+            task: 'Complete o laço: para cada tema e cada intervalo, calcule a data com `somarDias(inicio, dias)` e adicione `{ data, tema }` ao `plano`. Depois, acrescente em `temas` uma lacuna da sua carreira.',
+            hints: [
+              'São dois laços, um dentro do outro: para cada tema, passe por todos os intervalos.',
+              '`const data = somarDias(inicio, dias);` e `plano.push({ data, tema });`.',
+            ],
+            code: `function somarDias(data, dias) {
+  return new Date(data.getFullYear(), data.getMonth(), data.getDate() + dias);
+}
+
+const inicio = new Date(2026, 9, 10); // 10 de outubro: em JavaScript, janeiro é o mês 0
+const intervalos = [1, 3, 7, 14];
+const temas = ['JOIN e dupla contagem', 'status 401 e 403'];
+
+const plano = [];
+for (const tema of temas) {
+  for (const dias of intervalos) {
+    // calcule a data da revisão e adicione { data, tema } ao plano
+  }
+}
+
+plano.sort((a, b) => a.data - b.data);
+for (const { data, tema } of plano) {
+  console.log(data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), '-', tema);
+}`,
+            solution: `function somarDias(data, dias) {
+  return new Date(data.getFullYear(), data.getMonth(), data.getDate() + dias);
+}
+
+const inicio = new Date(2026, 9, 10); // 10 de outubro: em JavaScript, janeiro é o mês 0
+const intervalos = [1, 3, 7, 14];
+const temas = ['JOIN e dupla contagem', 'status 401 e 403', 'rollback de deploy'];
+
+const plano = [];
+for (const tema of temas) {
+  for (const dias of intervalos) {
+    const data = somarDias(inicio, dias);
+    plano.push({ data, tema });
+  }
+}
+
+plano.sort((a, b) => a.data - b.data);
+for (const { data, tema } of plano) {
+  console.log(data.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), '-', tema);
+}`,
+            checks: [
+              {
+                label: 'Há uma revisão para cada tema em cada intervalo',
+                test: 'return plano.length > 0 && plano.length === temas.length * intervalos.length;',
+              },
+              {
+                label: 'A primeira revisão é no dia seguinte e a última, 14 dias depois',
+                test: 'return plano[0].data.getDate() === 11 && plano[plano.length - 1].data.getDate() === 24;',
+              },
+              {
+                label: 'O plano aparece na tela em ordem de data',
+                test: "const linhas = window.__trilhaLogs; return linhas.some((linha) => linha.includes('11/10 - JOIN e dupla contagem')) && linhas[linhas.length - 1].startsWith('24/10');",
+              },
+              {
+                label: 'Você acrescentou uma lacuna sua, com pelo menos três temas no total',
+                test: 'return temas.length >= 3;',
+              },
+            ],
+          },
           hints: [
             'São dois laços, um dentro do outro: para cada tema, passe por todos os intervalos.',
             '`data = inicio + timedelta(days=dias)` e `plano.append((data, tema))`. Os parênteses de dentro criam a tupla.',
@@ -245,7 +309,7 @@ for dia, tema in plano:
             'Combinar o formato e o tempo de cada parte',
             'Apresentar um projeto em cinco minutos',
             'Resolver um exercício prático em voz alta',
-            'Revisar um trecho de código juntas',
+            'Revisar um trecho de código em dupla',
             'Ouvir o feedback sem se defender',
             'Registrar as lacunas no diário',
           ],

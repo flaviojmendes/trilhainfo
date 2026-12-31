@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Currículo, vaga e apresentação',
     summary:
       'Ler uma vaga, montar um currículo de uma página com projetos que mostram resultado, ajustar LinkedIn e GitHub e responder ao “fale sobre você”.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['primeiraVaga.curriculo-e-vaga', 'entrevistas.curriculo-vaga-e-apresentacao'],
     objectives: [
       'Separar requisitos obrigatórios e desejáveis numa vaga real',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Raciocínio e comunicação',
     summary:
       'Pensar em voz alta, perguntar antes de resolver, testar com exemplos pequenos e responder perguntas comportamentais com o método STAR.',
-    minutes: 15,
+    minutes: 20,
     groupIds: ['entrevistas.raciocinio-e-comunicacao'],
     objectives: [
       'Narrar intenção e decisões enquanto resolve um exercício',
@@ -42,7 +42,7 @@ export const lessons: LessonMeta[] = [
     title: 'Desafio técnico e conversa com a equipe',
     summary:
       'Do enunciado à entrega: escopo, tempo, README, testes, commits, trade-offs e as perguntas que você faz à equipe.',
-    minutes: 15,
+    minutes: 20,
     groupIds: ['primeiraVaga.entrevista', 'entrevistas.desafio-tecnico-e-conversa-com-a-equipe'],
     objectives: [
       'Diferenciar take-home, live coding, pareamento e revisão de código',
@@ -59,7 +59,7 @@ export const lessons: LessonMeta[] = [
     title: 'Revise a carreira escolhida',
     summary:
       'Um plano de revisão para a sua carreira, com diário de lacunas, revisão espaçada, entrevistas simuladas e um jeito saudável de lidar com recusas.',
-    minutes: 14,
+    minutes: 20,
     groupIds: ['entrevistas.revise-a-carreira-escolhida'],
     objectives: [
       'Identificar os temas centrais de revisão da sua carreira',

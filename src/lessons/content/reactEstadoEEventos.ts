@@ -628,7 +628,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<ListaDeCompras />);
       blocks: [
         {
           type: 'text',
-          text: 'Na aula Componentes e estado você viu duas regras: o estado mora no **pai comum** de quem precisa dele, e o que dá para calcular **não vira estado**. Agora é hora de aplicar as duas em React, onde elas aparecem em quase todo componente.',
+          text: 'Duas regras evitam a maior parte dos bugs de estado. O estado mora no **pai comum** de quem precisa dele. E o que dá para calcular a partir de outro valor **não vira estado**.',
         },
         {
           type: 'code',

@@ -91,7 +91,13 @@ export function ResetButton({ onReset, undo }: { onReset: () => void; undo?: () 
 }
 
 /** Tracks one runnable exercise: solved now, solved before, and whether the solution was opened. */
-export function usePractice(activityId: string, results: boolean[], goals: number) {
+export function usePractice(
+  activityId: string,
+  results: boolean[],
+  goals: number,
+  /** Set when the same exercise exists in another language: one record, separate drafts. */
+  variant?: string,
+) {
   const lessonId = useLessonId();
   const [record] = useLessonRecord(lessonId);
   const [solvedBefore] = useState(() => isSolved(record, activityId));
@@ -104,7 +110,7 @@ export function usePractice(activityId: string, results: boolean[], goals: numbe
     passed,
     solvedBefore,
     alone,
-    draftKey: `${lessonId}/${activityId}`,
+    draftKey: `${lessonId}/${activityId}${variant ? `/${variant}` : ''}`,
     onSolution: () => {
       if (!passed) recordAnswer(lessonId, activityId, false);
     },

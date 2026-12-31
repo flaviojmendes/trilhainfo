@@ -1,7 +1,7 @@
 import { LessonContent } from '../types';
 
 export const content: LessonContent = {
-  hook: 'O carrinho que soma o total sozinho, o aviso de “senha fraca” que aparece enquanto você digita, o Pix que calcula o troco: tudo isso é JavaScript. Até aqui, suas páginas mostravam coisas; a partir de agora, elas vão fazer coisas. E a boa notícia é que programar começa com ideias que você já usa no dia a dia: guardar um valor, fazer uma conta, comparar dois números.',
+  hook: 'O carrinho que soma o total sozinho, o aviso de “senha fraca” que aparece enquanto você digita, o caixa que calcula o troco: tudo isso é JavaScript. Até aqui, suas páginas mostravam coisas; a partir de agora, elas vão fazer coisas. E a boa notícia é que programar começa com ideias que você já usa no dia a dia: guardar um valor, fazer uma conta, comparar dois números.',
   sections: [
     {
       id: 'o-que-e-programar',
@@ -64,7 +64,7 @@ export const content: LessonContent = {
       blocks: [
         {
           type: 'text',
-          text: 'Um programa trabalha escondido. Para ver o que está acontecendo lá dentro, você pede para ele escrever no **console**, aquela aba das ferramentas de desenvolvimento que você abriu na aula do kit. O comando é `console.log()`: o que você colocar entre os parênteses aparece lá.',
+          text: 'Um programa trabalha escondido. Para ver o que está acontecendo lá dentro, você pede para ele escrever no **console**, uma aba das ferramentas de desenvolvimento do navegador (`F12`). Nos exercícios daqui, ele aparece ao lado do código. O comando é `console.log()`: o que você colocar entre os parênteses aparece lá.',
         },
         {
           type: 'code',

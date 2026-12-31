@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Pipelines batch',
     summary:
       'Como trazer dados de uma fonte, tratar e carregar num destino todo dia, sem duplicar, sem perder nada e se recuperando de falhas.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['dataEngineering.pipelines-batch'],
     objectives: [
       'Diferenciar as etapas de extrair, transformar e carregar, e as abordagens ETL e ELT',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Transformações com dbt',
     summary:
       'Organize suas transformações SQL em modelos versionados, com dependências, camadas, testes e linhagem documentada.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['dataEngineering.transformacoes-com-dbt'],
     objectives: [
       'Escrever um modelo dbt usando `source()` e `ref()`',
@@ -42,7 +42,7 @@ export const lessons: LessonMeta[] = [
     title: 'Orquestração com Airflow',
     summary:
       'Agende pipelines com dependências, novas tentativas e reprocessamento, entendendo DAGs, backfill, sensores e XCom.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['dataEngineering.orquestracao-com-airflow'],
     objectives: [
       'Explicar o que um orquestrador faz que o cron não faz',
@@ -59,7 +59,7 @@ export const lessons: LessonMeta[] = [
     title: 'Qualidade e governança de dados',
     summary:
       'Meça a qualidade dos dados, bloqueie cargas inválidas com contratos e proteja dados pessoais com acesso e retenção definidos.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['dataEngineering.qualidade-e-governanca'],
     objectives: [
       'Classificar problemas pelas dimensões de qualidade: completude, unicidade, validade, atualidade e consistência',

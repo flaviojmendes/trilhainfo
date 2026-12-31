@@ -18,13 +18,13 @@ QA começa com análise e exploração antes de automatizar. DevOps usa um labor
 
 ## Ferramentas e prompting
 
-Cursor, Claude/Claude Code e Codex aparecem como alternativas. A etapa inicial exige escolher uma opção e localizar conversa, contexto e revisão. Não são três instalações obrigatórias nem três assinaturas. Um chat com trechos fornecidos manualmente também serve para tutoria e prompting. Sem acesso disponível, a pessoa pode seguir os exercícios de programação e retomar as práticas de IA depois.
+Grok Build (antigo Cursor), Claude/Claude Code e Codex aparecem como alternativas. A etapa inicial exige escolher uma opção e localizar conversa, contexto e revisão. Não são três instalações obrigatórias nem três assinaturas. Um chat com trechos fornecidos manualmente também serve para tutoria e prompting. Sem acesso disponível, a pessoa pode seguir os exercícios de programação e retomar as práticas de IA depois.
 
 A documentação é gratuita. Funcionalidades, limites e cobrança do serviço dependem da conta e podem mudar. A trilha indica os quickstarts atuais, sem fixar preços, modelos ou prometer acesso gratuito permanente.
 
-A estrutura objetivo/contexto/limites/verificação considera a orientação oficial de [prompting para Codex](https://developers.openai.com/codex/prompting/). O fornecimento de arquivos, trechos e mensagens de erro é explicado em [prompting no Cursor](https://cursor.com/docs/agent/prompting). Explorar, planejar, implementar e verificar também aparece nas [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices). A sequência pedagógica e os exercícios por carreira são decisões editoriais próprias.
+A estrutura objetivo/contexto/limites/verificação considera a orientação oficial de [prompting para Codex](https://learn.chatgpt.com/docs/prompting). O fornecimento de arquivos, trechos e mensagens de erro é explicado em [prompting no Grok Build](https://docs.grok.com/build/agents-window/agent/prompting). Explorar, planejar, implementar e verificar também aparece nas [boas práticas do Claude Code](https://code.claude.com/docs/en/best-practices). A sequência pedagógica e os exercícios por carreira são decisões editoriais próprias.
 
-Para começar, consulte o [agente do Cursor](https://cursor.com/docs/agent/overview), o [quickstart do Claude Code](https://code.claude.com/docs/en/quickstart) ou o [quickstart do Codex](https://developers.openai.com/codex/quickstart/). Para instruções persistentes, pratique as [regras do Cursor](https://cursor.com/docs/rules), CLAUDE.md nas boas práticas do Claude Code ou [AGENTS.md no Codex](https://developers.openai.com/codex/guides/agents-md/), conforme a ferramenta escolhida.
+Para começar, consulte o [agente do Grok Build](https://docs.grok.com/build/agents-window/agent/overview), o [quickstart do Claude Code](https://code.claude.com/docs/en/quickstart) ou o [quickstart do Codex](https://learn.chatgpt.com/docs/quickstart). Para instruções persistentes, pratique as [regras do Grok Build](https://docs.grok.com/build/agents-window/rules), CLAUDE.md nas boas práticas do Claude Code ou [AGENTS.md no Codex](https://learn.chatgpt.com/docs/agent-configuration/agents-md), conforme a ferramenta escolhida.
 
 ## Prática por carreira
 

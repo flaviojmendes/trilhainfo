@@ -95,9 +95,11 @@ function initialCode(block: Block<'playground'>): Code {
 export function Playground({
   block,
   activityId,
+  variant,
 }: {
   block: Block<'playground'>;
   activityId: string;
+  variant?: string;
 }) {
   const id = useId();
   const token = useMemo(() => `${id}-${Math.random().toString(36).slice(2)}`, [id]);
@@ -113,7 +115,7 @@ export function Playground({
   const preview = useRef<HTMLIFrameElement>(null);
   const check = useRef<HTMLIFrameElement>(null);
   const checks = useMemo(() => block.checks || [], [block.checks]);
-  const practice = usePractice(activityId, results, checks.length);
+  const practice = usePractice(activityId, results, checks.length, variant);
   const draft = useDraft(practice.draftKey, starter);
   const code = useMemo<Code>(() => JSON.parse(draft.value), [draft.value]);
   const [rendered, setRendered] = useState(code);

@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Planejar, implementar e revisar com IA',
     summary:
       'Trabalhar com IA em fatias pequenas: pedir o plano antes do código, ler o diff como quem revisa e só seguir com evidência de que funciona.',
-    minutes: 15,
+    minutes: 20,
     groupIds: ['aiLearning.planejar-implementar-e-revisar'],
     objectives: [
       'Dividir uma mudança em fatias pequenas, com limites claros e resultado observável',
@@ -41,7 +41,7 @@ export const lessons: LessonMeta[] = [
     title: 'Instruções do projeto e escopo do agente',
     summary:
       'Escrever as regras da casa para um agente de IA, limitar o que ele faz sozinho e conferir no terminal se o combinado foi respeitado.',
-    minutes: 14,
+    minutes: 15,
     groupIds: ['aiLearning.instrucoes-do-projeto-e-escopo-do-agente'],
     objectives: [
       'Escrever um arquivo de instruções curto, com comandos reais, organização, limites e definição de pronto',
@@ -57,7 +57,7 @@ export const lessons: LessonMeta[] = [
     title: 'Validar trabalho gerado por IA',
     summary:
       'Conferir o que a IA entrega com evidência independente: asserções suas, pacotes e funções que existem de verdade, segurança, licenças e sua própria explicação.',
-    minutes: 15,
+    minutes: 25,
     groupIds: ['aiLearning.validar-trabalho-gerado-por-ia'],
     objectives: [
       'Explicar por que testes escritos pelo próprio agente não bastam como evidência',

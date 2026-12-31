@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   PiArrowLeft,
   PiArrowRight,
@@ -10,7 +10,7 @@ import {
   PiTarget,
 } from 'react-icons/pi';
 import { Link } from 'react-router-dom';
-import { activityKey, LessonPlace, lessonUrl } from '../../lessons';
+import { activityKey, LessonPlace, lessonUrl, trailLanguage } from '../../lessons';
 import {
   cardKey,
   enrollCards,
@@ -51,6 +51,10 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   const focusTarget = useRef<string>();
   const { course, previous, next } = place;
   const trailGroup = course.groups[lesson.id] || lesson.groupIds[0];
+  const context = useMemo(
+    () => ({ lessonId: lesson.id, language: trailLanguage(course, lesson.id) }),
+    [course, lesson.id],
+  );
 
   useEffect(() => {
     let current = true;
@@ -111,8 +115,12 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   useEffect(() => {
     if (!content) return;
     updateRhythm((store) => ({ ...store, current: { courseId: course.id, lessonId: lesson.id } }));
-    update((previous) => ({ ...previous, labs: labKeys ? labKeys.split(' ') : [] }));
-  }, [content, labKeys, course.id, lesson.id, update]);
+    update((previous) => ({
+      ...previous,
+      labs: labKeys ? labKeys.split(' ') : [],
+      parts: total,
+    }));
+  }, [content, labKeys, total, course.id, lesson.id, update]);
 
   function complete() {
     if (!content) return;
@@ -122,7 +130,7 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
   }
 
   return (
-    <LessonContext.Provider value={{ lessonId: lesson.id }}>
+    <LessonContext.Provider value={context}>
       <article className="guide-page lesson-page" aria-labelledby="lesson-title">
         <header className="guide-hero lesson-hero">
           <nav className="guide-crumbs" aria-label="Você está em">

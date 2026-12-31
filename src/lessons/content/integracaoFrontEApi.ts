@@ -850,7 +850,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />);`,
   ],
   mission: {
     title: 'Ligue o formulário de despesas à sua API',
-    text: 'Conecte o front React à API Node da aula anterior e faça o cadastro aguentar as falhas do mundo real.',
+    text: 'Conecte o front React à API de despesas que você fez em Node e faça o cadastro aguentar as falhas do mundo real.',
     steps: [
       'Configure o proxy `/api` no Vite e a variável `VITE_API_URL` em `.env.development` e `.env.production`',
       'Faça o formulário enviar um POST com JSON e mostrar a despesa criada na lista',

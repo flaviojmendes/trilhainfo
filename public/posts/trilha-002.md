@@ -62,17 +62,18 @@ export class CircuitBreaker {
         // O circuit breaker está semi-aberto, então podemos tentar executar a função novamente.
         try {
           console.log("Circuit breaker is half-open");
-          return await fn();
+          const result = await fn();
+
+          // A função foi bem sucedida, então podemos fechar o circuit breaker.
+          this.state = CircuitBreakerState.Closed;
+          this.failureCount = 0;
+          return result;
         } catch (error) {
           // A função falhou novamente, então abra o circuit breaker.
           this.openCircuitBreaker();
 
           // Lançar o erro para quem chama a função.
           throw error;
-        } finally {
-          // A função foi bem sucedida, então podemos fechar o circuit breaker.
-          this.state = CircuitBreakerState.Closed;
-          this.failureCount = 0;
         }
 
       default:
@@ -107,7 +108,7 @@ Nesse exemplo, uma exceção é lançada aleatoriamente. Se a exceção for lan�
 
 ```typescript
 
-import { CircuitBreaker } from "./circuit-breaker/ circuitBreaker";
+import { CircuitBreaker } from "./circuitBreaker";
 
 const circuitBreaker = new CircuitBreaker();
 
@@ -172,4 +173,4 @@ Um abraço,
 
 .
 
-[Flávio Mendes](https://yotube.com/flaviomendes)
+[Flávio Mendes](https://youtube.com/flaviojmendes)

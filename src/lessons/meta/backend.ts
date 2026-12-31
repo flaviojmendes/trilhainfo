@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'API REST e contratos',
     summary:
       'Como pedir e responder numa API: recursos, métodos, status, JSON, paginação, validação e o contrato que une backend, frontend e testes.',
-    minutes: 16,
+    minutes: 30,
     groupIds: [
       'backend.api-rest-e-contratos',
       'test.api-e-sql-basicos',
@@ -29,7 +29,7 @@ export const lessons: LessonMeta[] = [
     title: 'Acesso a dados e migrações',
     summary:
       'Ligar a API ao banco com segurança: consultas parametrizadas, repositórios, ORM, transações e migrações versionadas.',
-    minutes: 16,
+    minutes: 35,
     groupIds: ['backend.acesso-a-dados-e-migracoes'],
     objectives: [
       'Descrever o caminho de uma requisição da API até o banco e de volta',
@@ -46,7 +46,7 @@ export const lessons: LessonMeta[] = [
     title: 'Autenticação e autorização',
     summary:
       'Quem é você e o que pode fazer: senhas com hash, sessões, cookies, JWT e regras que impedem uma pessoa de ver os dados de outra.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['backend.autenticacao-e-autorizacao', 'fullstack.sessoes-e-permissoes'],
     objectives: [
       'Diferenciar autenticação de autorização e escolher entre 401 e 403',
@@ -63,7 +63,7 @@ export const lessons: LessonMeta[] = [
     title: 'Testes de backend e design simples',
     summary:
       'Escrever testes que pegam bugs de verdade, combinar unidade, integração e contrato, e separar a regra de negócio do HTTP.',
-    minutes: 15,
+    minutes: 25,
     groupIds: ['backend.testes-e-design-simples'],
     objectives: [
       'Escrever testes no formato organizar, agir, verificar que detectam um bug',

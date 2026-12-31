@@ -14,7 +14,7 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'Na aula de testes de interface você viu a **pirâmide de testes**: muitos testes de unidade na base, vários de integração no meio e poucos de ponta a ponta no topo. Um **teste de integração** confere duas ou mais peças conversando de verdade, como a API com o banco, ou uma tela com o roteador e o formulário.',
+          text: 'A **pirâmide de testes** é um jeito de dividir o esforço: muitos testes de unidade na base, vários de integração no meio e poucos de ponta a ponta no topo. Um **teste de integração** confere duas ou mais peças conversando de verdade, como a API com o banco, ou uma tela com o roteador e o formulário.',
         },
         {
           type: 'cards',
@@ -346,7 +346,7 @@ for m in [mutante_maior, mutante_99, mutante_valor]:
               note: 'Os testes de unidade e integração rodam primeiro, num job próprio. Em poucos minutos a pessoa já sabe se quebrou alguma regra.',
             },
             {
-              text: '\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 22, cache: npm }\n      - run: npm ci\n      ',
+              text: '\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-node@v7\n        with: { node-version: 26, cache: npm }\n      - run: npm ci\n      ',
             },
             {
               text: '- run: npx vitest run --coverage',
@@ -366,14 +366,14 @@ for m in [mutante_maior, mutante_99, mutante_valor]:
               note: 'A **matriz** cria três cópias do job, uma por fatia (**shard**) da suíte, rodando em máquinas diferentes ao mesmo tempo. `fail-fast: false` deixa as outras fatias terminarem mesmo se uma falhar, para você ver todas as falhas.',
             },
             {
-              text: '\n    steps:\n      - uses: actions/checkout@v4\n      - uses: actions/setup-node@v4\n        with: { node-version: 22, cache: npm }\n      - run: npm ci\n      - run: npx playwright install --with-deps chromium\n      ',
+              text: '\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-node@v7\n        with: { node-version: 26, cache: npm }\n      - run: npm ci\n      - run: npx playwright install --with-deps chromium\n      ',
             },
             {
               text: '- run: npx playwright test --shard=${{ matrix.shard }}',
               label: 'Rodar uma fatia',
               note: 'Cada cópia do job roda só a sua parte: `1/3`, `2/3` ou `3/3`. Uma suíte de 15 minutos passa a levar perto de 5.',
             },
-            { text: '\n      - uses: actions/upload-artifact@v4\n        ' },
+            { text: '\n      - uses: actions/upload-artifact@v7\n        ' },
             {
               text: 'if: ${{ !cancelled() }}',
               label: 'Guardar mesmo se falhar',

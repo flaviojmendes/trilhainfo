@@ -197,7 +197,9 @@ export function staticBlock(block: LessonBlock): string {
     case 'python':
       return `<h3>${inline(block.title)}</h3>${block.task ? p(block.task) : ''}${report(
         block.report,
-      )}${code(block.code)}${block.checks ? list(block.checks.map((check) => check.label)) : ''}`;
+      )}${code(block.code)}${block.javascript ? code(block.javascript.code) : ''}${
+        block.checks ? list(block.checks.map((check) => check.label)) : ''
+      }`;
     case 'boxModel':
       return p('Laboratório interativo do modelo de caixa: conteúdo, padding, borda e margin.');
     case 'layoutLab':

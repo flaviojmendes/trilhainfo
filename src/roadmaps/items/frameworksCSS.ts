@@ -36,11 +36,6 @@ export const frameworksCSS: Level = {
               url: 'https://www.youtube.com/watch?v=Yxkti4L6-Wk',
               contentType: LinkContentType.WATCH,
             },
-            {
-              label: 'Bulma | Introdução',
-              url: 'https://acervolima.com/bulma-introducao/',
-              contentType: LinkContentType.READ,
-            },
           ],
         },
       ],

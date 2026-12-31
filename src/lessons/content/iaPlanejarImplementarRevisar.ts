@@ -156,7 +156,7 @@ e informe os comandos executados e seus resultados.`,
         },
         {
           type: 'text',
-          text: 'O plano também é a hora de decidir **o que você mesmo escreve**. Se você está aprendendo, a parte central do exercício é sua: é ela que você precisa saber explicar numa entrevista. Tarefas repetitivas ou periféricas podem ser delegadas, desde que revisadas.',
+          text: 'O plano também é a hora de decidir **o que fica nas suas mãos**. Se você está aprendendo, a parte central do exercício é sua: é ela que você precisa saber explicar numa entrevista. Tarefas repetitivas ou periféricas podem ser delegadas, desde que revisadas.',
         },
         {
           type: 'classify',
@@ -185,7 +185,7 @@ e informe os comandos executados e seus resultados.`,
       blocks: [
         {
           type: 'text',
-          text: 'O **diff** é a lista do que mudou entre duas versões de um arquivo. Você viu o Git na aula de Git do zero; aqui o foco é ler o diff com olhar de revisão. Linhas com `-` saíram, linhas com `+` entraram, e as linhas sem sinal são contexto, só para você se localizar.',
+          text: 'O **diff** é a lista do que mudou entre duas versões de um arquivo. O `git diff` mostra essa lista; aqui o foco é ler o diff com olhar de revisão. Linhas com `-` saíram, linhas com `+` entraram, e as linhas sem sinal são contexto, só para você se localizar.',
         },
         {
           type: 'anatomy',
@@ -228,7 +228,7 @@ e informe os comandos executados e seus resultados.`,
           type: 'callout',
           tone: 'tip',
           title: 'Onde ver o diff',
-          text: 'No terminal, `git diff` mostra o que ainda não foi para o commit. Editores como VS Code e Cursor mostram o mesmo em cores, lado a lado. Os agentes costumam exibir o diff antes de aplicar a mudança: é ali que a revisão começa.',
+          text: 'No terminal, `git diff` mostra o que ainda não foi para o commit. Editores como o VS Code mostram o mesmo em cores, lado a lado. Os agentes costumam exibir o diff antes de aplicar a mudança: é ali que a revisão começa.',
         },
         {
           type: 'quiz',
@@ -418,11 +418,11 @@ console.log('R$ 100 ->', calcularFrete(100));
     },
     {
       title: 'OpenAI: prompting para tarefas de código (inglês)',
-      url: 'https://developers.openai.com/codex/prompting/',
+      url: 'https://learn.chatgpt.com/docs/prompting',
     },
     {
-      title: 'Pro Git: registrando alterações no repositório',
-      url: 'https://git-scm.com/book/pt-br/v2/Fundamentos-de-Git-Gravando-Altera%C3%A7%C3%B5es-em-Seu-Reposit%C3%B3rio',
+      title: 'Pro Git, em português: capítulo Fundamentos de Git',
+      url: 'https://git-scm.com/book/pt-br/v2',
     },
   ],
 };

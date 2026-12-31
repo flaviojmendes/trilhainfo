@@ -18,7 +18,7 @@ export const content: LessonContent = {
         },
         {
           type: 'text',
-          text: 'No navegador existem `document`, `window` e `localStorage`, porque lá há uma página para mexer. No Node não há página: no lugar, ele oferece acesso a arquivos (`fs`), à rede (`http`) e às variáveis do sistema (`process.env`). A linguagem é a mesma; o que muda é o que está disponível.',
+          text: 'No navegador existem `document` e `window`, porque lá há uma página para mexer. No Node não há página: no lugar, ele oferece acesso a arquivos (`fs`), à rede (`http`) e às variáveis do sistema (`process.env`). A linguagem é a mesma; o que muda é o que está disponível.',
         },
         {
           type: 'classify',
@@ -26,7 +26,7 @@ export const content: LessonContent = {
           buckets: ['Só no navegador', 'Só no Node.js', 'Nos dois'],
           items: [
             { text: '`document.querySelector`', bucket: 0 },
-            { text: '`localStorage`', bucket: 0 },
+            { text: '`window.innerWidth`', bucket: 0 },
             { text: '`fs.readFile` para ler um arquivo do disco', bucket: 1 },
             { text: '`process.env.PORT`', bucket: 1 },
             { text: '`console.log`', bucket: 2 },
@@ -136,7 +136,7 @@ found 0 vulnerabilities`,
         },
         {
           type: 'text',
-          text: 'Um **módulo** é um arquivo que exporta coisas para outros arquivos usarem. Para usar `import` e `export` no Node, como você faz no Vite, adicione `"type": "module"` no `package.json`. Sem isso, o Node usa o formato antigo, com `require`.',
+          text: 'Um **módulo** é um arquivo que exporta coisas para outros arquivos usarem. Para usar `import` e `export` no Node, como você faz no Vite, adicione `"type": "module"` no `package.json`. Com `"type": "commonjs"`, o Node espera o formato antigo, com `require`. Sem nenhum `type`, as versões novas tentam descobrir sozinhas, mas declarar evita surpresa.',
         },
         {
           type: 'codeTabs',
@@ -188,13 +188,13 @@ import { despesas, buscarPorId } from './despesas.js';
         {
           type: 'quiz',
           question:
-            'Você rodou `node server.js` e apareceu `SyntaxError: Cannot use import statement outside a module`. O que está faltando?',
+            'Você rodou `node server.js` e apareceu `SyntaxError: Cannot use import statement outside a module`. No `package.json` está escrito `"type": "commonjs"`. Como corrigir?',
           options: [
             {
-              text: 'A linha `"type": "module"` no `package.json`',
+              text: 'Trocar para `"type": "module"` no `package.json`',
               correct: true,
               feedback:
-                'Isso. Sem essa linha, o Node lê arquivos `.js` no formato antigo (CommonJS), que usa `require`, e não reconhece `import`.',
+                'Isso. Com `commonjs`, o Node lê os arquivos `.js` no formato antigo, que usa `require`, e não reconhece `import`. Alguns `npm init` já gravam essa linha, então confira.',
             },
             {
               text: 'Rodar `npm install express` de novo',
@@ -348,7 +348,7 @@ const despesas = [
       blocks: [
         {
           type: 'text',
-          text: 'Uma API de verdade precisa de mais do que a lista. Na aula de API REST você viu recursos, métodos e status. Agora você escreve isso em código. Três lugares guardam informação do pedido: `req.params` (pedaços variáveis do caminho, como o `2` em `/despesas/2`), `req.query` (o que vem depois do `?`) e `req.body` (o corpo, num POST).',
+          text: 'Uma API de verdade precisa de mais do que a lista. Você já conhece os métodos (`GET` lê, `POST` cria, `DELETE` apaga) e as famílias de status. Agora você escreve isso em código. Três lugares guardam informação do pedido: `req.params` (pedaços variáveis do caminho, como o `2` em `/despesas/2`), `req.query` (o que vem depois do `?`) e `req.body` (o corpo, num POST).',
         },
         {
           type: 'code',
@@ -786,7 +786,7 @@ console.log(tratar({ method: 'POST', path: '/despesas', body: { descricao: 'Pix'
   ],
   mission: {
     title: 'Sua API de despesas rodando de verdade',
-    text: 'Construa no seu computador a API que o seu app React vai consumir na próxima aula e explique, com o terminal aberto, o caminho de uma requisição.',
+    text: 'Construa no seu computador a API que o seu app React vai consumir na aula **Integração entre front e API** e explique, com o terminal aberto, o caminho de uma requisição.',
     steps: [
       'Crie o projeto com `npm init -y`, adicione `"type": "module"` e um script `dev` com `node --watch`',
       'Implemente `GET /despesas`, `GET /despesas/:id` e `POST /despesas` com validação e status 200, 201, 400 e 404',

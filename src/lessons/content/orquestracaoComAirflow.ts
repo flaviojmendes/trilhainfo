@@ -220,15 +220,15 @@ except ValueError:
           parts: [
             { text: 'from datetime import datetime, timedelta\n\n' },
             {
-              text: 'from airflow.sdk import dag, task',
+              text: 'from airflow.sdk import CronDataIntervalTimetable, dag, task',
               label: 'Importação',
-              note: 'Assim no Airflow 3. No Airflow 2, a mesma coisa vem de `airflow.decorators`. Se um tutorial antigo der erro de importação, é isso.',
+              note: 'Assim no Airflow 3. No Airflow 2, `dag` e `task` vêm de `airflow.decorators`. Se um tutorial antigo der erro de importação, é isso.',
             },
             { text: '\n\n\n@dag(\n    ' },
             {
-              text: 'schedule="0 3 * * *",',
+              text: 'schedule=CronDataIntervalTimetable("0 3 * * *", timezone="America/Sao_Paulo"),',
               label: 'Agendamento',
-              note: 'A mesma sintaxe do cron: todo dia às 3h. Também aceita atalhos como `"@daily"`.',
+              note: 'A sintaxe do cron: todo dia às 3h, no horário de São Paulo. Este agendamento entrega a cada execução o período que **acabou de fechar**. Escrever só `schedule="0 3 * * *"` também funciona, mas muda a data que a tarefa recebe: veja na próxima seção.',
             },
             { text: '\n    ' },
             {
@@ -288,7 +288,7 @@ except ValueError:
       blocks: [
         {
           type: 'text',
-          text: 'Cada execução de um DAG cuida de um **intervalo de dados**: a execução que roda às 3h do dia 3 processa os dados do dia 2. O Airflow entrega essa data para as tarefas (é o `ds`). Uma tarefa bem escrita usa essa data, nunca o relógio, para decidir o que processar.',
+          text: 'Neste DAG, cada execução cuida de um **intervalo de dados**: a que roda às 3h do dia 3 processa os dados do dia 2. O Airflow entrega essa data para as tarefas (é o `ds`). Uma tarefa bem escrita usa essa data, nunca o relógio, para decidir o que processar. **Cuidado com a versão:** no Airflow 2, um cron simples já funcionava assim. No Airflow 3, com `schedule="0 3 * * *"`, o `ds` da execução do dia 3 é o próprio dia 3, e a tarefa buscaria um dia que mal começou. Por isso o DAG declara `CronDataIntervalTimetable`.',
         },
         {
           type: 'callout',
@@ -328,7 +328,7 @@ except ValueError:
                 'airflow tasks clear vendas_diarias -t carregar -s 2026-10-05 -e 2026-10-05',
               ],
               output:
-                '<TaskInstance: vendas_diarias.carregar scheduled__2026-10-05T03:00:00+00:00 [failed]>\nCleared 1 task instance(s). O scheduler vai rodar a tarefa de novo.',
+                'vendas_diarias | carregar | 2026-10-05 | failed\nCleared 1 task instance(s). O scheduler vai rodar a tarefa de novo.',
               hint: 'Use `airflow tasks clear vendas_diarias -t carregar -s 2026-10-05 -e 2026-10-05 -y`.',
             },
             {
@@ -468,7 +468,7 @@ except ValueError:
     {
       id: 'ds',
       front: 'Por que usar `ds` em vez de `datetime.now()` numa tarefa?',
-      back: '`ds` é a data do período da execução; o relógio faz todo reprocessamento carregar o dia errado.',
+      back: '`ds` é a data que o Airflow dá à execução; o relógio faz todo reprocessamento carregar o dia errado. Confira qual dia o seu agendamento entrega: no Airflow 3, um cron simples entrega o próprio dia da execução.',
     },
     {
       id: 'xcom',

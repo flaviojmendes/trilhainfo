@@ -436,7 +436,7 @@ let idadeComDefeito = 18;`,
   sources: [
     {
       title: 'BSTQB: syllabus e materiais de estudo',
-      url: 'https://bstqb.org.br/b9/sobre/syllabus',
+      url: 'https://bstqb.qa/material-de-apoio-ao-estudo',
     },
     { title: 'Glossário oficial do ISTQB', url: 'https://glossary.istqb.org/' },
   ],

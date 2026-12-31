@@ -134,8 +134,8 @@ export const content: GuideContent = {
   sources: [
     { title: 'MDN: CORS', url: 'https://developer.mozilla.org/pt-BR/docs/Web/HTTP/CORS' },
     {
-      title: 'MDN: política de mesma origem',
-      url: 'https://developer.mozilla.org/pt-BR/docs/Web/Security/Same-origin_policy',
+      title: 'MDN: política de mesma origem (em inglês)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy',
     },
     { title: 'web.dev: CORS', url: 'https://web.dev/articles/cross-origin-resource-sharing' },
     {

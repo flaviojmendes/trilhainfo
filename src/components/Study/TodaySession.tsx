@@ -2,7 +2,7 @@ import { PiArrowRight, PiBookOpenText, PiCards, PiCheckBold } from 'react-icons/
 import { Link } from 'react-router-dom';
 import { findCourse, findLesson, lessonUrl } from '../../lessons';
 import { useLessonStore, useReviewStore, useRhythmStore } from '../../lessons/progress';
-import { todaySession } from '../../study/rhythm';
+import { lessonLeft, todaySession, weeksLeft } from '../../study/rhythm';
 import { WeekStrip } from './WeekStrip';
 import './study.css';
 
@@ -25,6 +25,8 @@ export function TodaySession({
   if (!course) return null;
   const session = todaySession({ lessons, review, rhythm }, course);
   const lesson = session.lessonId ? findLesson(session.lessonId) : undefined;
+  const left = lesson && lessonLeft(lesson.minutes, lessons.lessons[lesson.id]);
+  const weeks = weeksLeft(course, lessons, rhythm.goal);
   const reviewUrl = '/aulas#revisao';
   const next = session.cards
     ? { to: reviewUrl, label: `Revisar ${cardsLabel(session.cards)}` }
@@ -43,7 +45,8 @@ export function TodaySession({
           {session.lessonDone ? 'Hoje já rendeu. Quer mais um passo?' : 'Sua sessão de hoje'}
         </Heading>
         <p>
-          {course.title} · cerca de {reviewMinutes + (lesson?.minutes || 0)} min
+          {course.title} · cerca de {reviewMinutes + (left?.minutes || 0)} min
+          {weeks > 1 && ` · faltam umas ${weeks} semanas no seu ritmo, fora os projetos`}
         </p>
       </div>
       <ol className="study-steps">
@@ -68,7 +71,8 @@ export function TodaySession({
             <div>
               <strong>{lesson.title}</strong>
               <span>
-                {lesson.minutes} min · {lesson.objectives[0]}
+                {left?.part ? `Você parou na parte ${left.part} de ${left.parts}. ` : ''}
+                {lesson.objectives[0]}. Dá para parar em qualquer parte e continuar depois.
               </span>
             </div>
           </li>

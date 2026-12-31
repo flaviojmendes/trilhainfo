@@ -1,6 +1,13 @@
 import { Course } from '../lessons/courses';
 import { addDays, localDay, weekStart } from '../lessons/days';
-import { DayLog, LessonStore, ReviewStore, RhythmStore, dueCardKeys } from '../lessons/progress';
+import {
+  DayLog,
+  dueCardKeys,
+  LessonRecord,
+  LessonStore,
+  ReviewStore,
+  RhythmStore,
+} from '../lessons/progress';
 
 export const weeklyGoals = [2, 3, 5] as const;
 export const cardsPerSession = 12;
@@ -45,6 +52,23 @@ export function nextLesson(course: Course, lessons: LessonStore, currentId?: str
     if (after) return after;
   }
   return ordered.find(pending);
+}
+
+/** Where a started lesson stopped and roughly how long the rest takes. */
+export function lessonLeft(minutes: number, record: LessonRecord | undefined) {
+  const parts = record?.parts || 0;
+  const part = Math.min(record?.reached || 0, parts - 1) + 1;
+  if (!record || record.done || part < 2) return { minutes };
+  return { part, parts, minutes: Math.max(5, Math.round((minutes * (parts - part + 1)) / parts)) };
+}
+
+/** Weeks to finish at one lesson per study day. */
+export function weeksLeft(course: Course, lessons: LessonStore, goal: number): number {
+  const left = course.modules
+    .filter((module) => !module.optional)
+    .flatMap((module) => module.lessonIds)
+    .filter((id) => !lessons.lessons[id]?.done).length;
+  return Math.ceil(left / goal);
 }
 
 export function todaySession(

@@ -4,7 +4,7 @@
 
 **Trilha Info** is an open source platform for learning technology through free content in Portuguese, organized into practical learning paths. Created in June 2022, it brings together career roadmaps, original interactive lessons, quick guides, and portfolio projects.
 
-The current catalog includes **8 roadmaps, 8 courses, 76 lessons, and 34 guides**. You can start without an account and pick up where you left off, with progress saved in your browser.
+The current catalog includes **9 roadmaps, 9 courses, 84 lessons, and 34 guides**. You can start without an account and pick up where you left off, with progress saved in your browser.
 
 ![Trilha Info homepage, showing the current interface and learning paths](../public/preview.png)
 
@@ -14,8 +14,9 @@ _Screenshot of the local version taken on October 19, 2026._
 
 - **A path for each career:** fundamentals, verifiable practice, and sections that lead to projects with completion criteria. Optional deep dives appear separately from the essential path.
 - **Three ways to study:** Map (Mapa), Study (Estudar), and List (Lista) use the same catalog and share progress. You can search by topic, see the next step, and choose essential, complete, or in-depth coverage for each topic.
-- **Interactive lessons in every roadmap:** explanations, diagrams, step-by-step execution, questions with feedback, ordering, classification, and code completion exercises.
+- **Interactive lessons in every roadmap:** explanations, diagrams, step-by-step execution, questions with feedback, ordering, classification, code completion, output prediction, bug fixing, and change review. Coding exercises offer step-by-step hints and a solution to compare.
 - **Browser labs:** HTML, CSS, JavaScript, and React with a preview; SQLite queries; Python with Pyodide; and a guided terminal with simulated commands and output. The React and Python environments load external dependencies on demand.
+- **Study rhythm:** the home page shows today's session, where you stopped, your weekly goal, and what you can already do, based on what you practiced.
 - **Spaced repetition:** review cards are added to your deck as you complete lessons. Lessons shared across courses reuse the same progress.
 - **Quick guides:** 34 references with examples and diagrams covering the web, APIs, security, data, testing, operations, careers, and collaboration.
 - **AI throughout learning:** tutoring, prompting, debugging, pair programming, and small tasks for agents, with adaptable prompts and result verification.
@@ -31,6 +32,7 @@ The curriculum was revised in October 2026, with Portuguese resources as the fou
 
 | Roadmap                                                       | Path                                                                                        |
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| [First developer job](https://trilha.info/roadmap/primeira-vaga) | From zero to hiring processes: JavaScript, fixing code, a complete application, reviewing AI code, and interviews. |
 | [Frontend](https://trilha.info/roadmap/frontend)              | Web, HTML, CSS, accessibility, JavaScript, TypeScript, interfaces, testing, and deployment. |
 | [Backend](https://trilha.info/roadmap/backend)                | HTTP, programming, SQL, APIs, authentication, testing, and operations.                      |
 | [Fullstack](https://trilha.info/roadmap/fullstack)            | Interface, server, and database integrated into a product, with security and delivery.      |
@@ -40,7 +42,7 @@ The curriculum was revised in October 2026, with Portuguese resources as the fou
 | [React](https://trilha.info/roadmap/react)                    | Specialization in components, state, Effects, routing, data, testing, and performance.      |
 | [Interviews](https://trilha.info/roadmap/entrevistas)         | Project presentations, coding, debugging, algorithms, and career-specific mock interviews.  |
 
-To get started, choose a [roadmap](https://trilha.info/#trilhas), open the [courses and lessons](https://trilha.info/aulas), or browse the [guides](https://trilha.info/guias). Projects and exercises accompany the content; completing a reference and demonstrating a skill are tracked separately.
+If you are starting from zero, follow **First developer job**; the other roadmaps are specializations. To get started, choose a [roadmap](https://trilha.info/#trilhas), open the [courses and lessons](https://trilha.info/aulas), or browse the [guides](https://trilha.info/guias). Projects and exercises accompany the content; completing a reference and demonstrating a skill are tracked separately.
 
 ## Run locally
 
@@ -97,7 +99,7 @@ Open [localhost](http://localhost). This container runs the development server.
 | Command           | What it does                                                             |
 | ----------------- | ------------------------------------------------------------------------ |
 | `yarn dev`        | Starts Vite with the catalogs and local endpoints.                       |
-| `yarn check`      | Checks types in the frontend, scripts, and server.                       |
+| `yarn run check`  | Checks types in the frontend, scripts, and server.                       |
 | `yarn test`       | Runs Vitest in watch mode.                                               |
 | `yarn test:run`   | Runs the test suite once.                                                |
 | `yarn coverage`   | Generates test coverage.                                                 |
@@ -109,7 +111,7 @@ Open [localhost](http://localhost). This container runs the development server.
 Before submitting a change, run:
 
 ```sh
-yarn check
+yarn run check
 yarn test:run
 yarn build
 ```

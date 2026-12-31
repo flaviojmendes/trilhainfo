@@ -1050,8 +1050,8 @@ const { data: dados, isPending: carregando, error: erro } = useQuery({
       url: 'https://react.dev/learn/synchronizing-with-effects#fetching-data',
     },
     {
-      title: 'MDN: AbortController',
-      url: 'https://developer.mozilla.org/pt-BR/docs/Web/API/AbortController',
+      title: 'MDN: AbortController (em inglês)',
+      url: 'https://developer.mozilla.org/en-US/docs/Web/API/AbortController',
     },
     {
       title: 'TanStack Query: visão geral',

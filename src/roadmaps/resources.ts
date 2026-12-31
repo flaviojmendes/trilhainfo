@@ -27,18 +27,18 @@ export const starterLink = (project: string): Link =>
 
 export const resources = {
   cursor: read(
-    'Cursor: uso do agente (inglês; documentação gratuita)',
-    'https://cursor.com/docs/agent/overview',
+    'Grok Build, antigo Cursor: uso do agente (inglês; documentação gratuita)',
+    'https://docs.grok.com/build/agents-window/agent/overview',
     'resource.cursor',
   ),
   cursorPrompts: read(
-    'Cursor: prompts e contexto (inglês; documentação gratuita)',
-    'https://cursor.com/docs/agent/prompting',
+    'Grok Build, antigo Cursor: prompts e contexto (inglês; documentação gratuita)',
+    'https://docs.grok.com/build/agents-window/agent/prompting',
     'resource.cursorPrompts',
   ),
   cursorRules: read(
-    'Cursor: regras do projeto (inglês; documentação gratuita)',
-    'https://cursor.com/docs/rules',
+    'Grok Build, antigo Cursor: regras do projeto (inglês; documentação gratuita)',
+    'https://docs.grok.com/build/agents-window/rules',
     'resource.cursorRules',
   ),
   claude: read(
@@ -53,17 +53,17 @@ export const resources = {
   ),
   codex: read(
     'OpenAI: primeiros passos com Codex (inglês; documentação gratuita)',
-    'https://developers.openai.com/codex/quickstart/',
+    'https://learn.chatgpt.com/docs/quickstart',
     'resource.codex',
   ),
   codexPrompts: read(
     'OpenAI: prompting para tarefas de código (inglês; documentação gratuita)',
-    'https://developers.openai.com/codex/prompting/',
+    'https://learn.chatgpt.com/docs/prompting',
     'resource.codexPrompts',
   ),
   codexRules: read(
     'OpenAI: instruções de projeto com AGENTS.md (inglês; documentação gratuita)',
-    'https://developers.openai.com/codex/guides/agents-md/',
+    'https://learn.chatgpt.com/docs/agent-configuration/agents-md',
     'resource.codexRules',
   ),
   web: read(
@@ -301,7 +301,7 @@ export const resources = {
   ),
   istqb: read(
     'BSTQB: syllabus e materiais de estudo gratuitos (português; exame opcional pago)',
-    'https://bstqb.org.br/b9/sobre/syllabus',
+    'https://bstqb.qa/material-de-apoio-ao-estudo',
     'resource.istqb',
   ),
   pytest: read(

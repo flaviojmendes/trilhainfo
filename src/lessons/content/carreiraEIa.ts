@@ -311,7 +311,7 @@ const unicas = tags.unique();`,
             'Explicar a solução com suas palavras',
           ],
           explanation:
-            'O último passo é o teste definitivo: se você não consegue explicar, ainda não aprendeu, só copiou. Escrever um teste automatizado para a mudança, como na aula de testes, é a melhor forma de fechar o ciclo.',
+            'O último passo é o teste definitivo: se você não consegue explicar, ainda não aprendeu, só copiou. Escrever um teste automatizado para a mudança é a melhor forma de fechar o ciclo.',
         },
       ],
     },

@@ -1,6 +1,6 @@
 import { withAILearning } from './aiLearning';
 import { Level } from '../entity/RoadmapModel';
-import { career, git, project, sql, topic } from './curriculum';
+import { career, git, project, sql, topic, web } from './curriculum';
 import { resources as r } from './resources';
 
 export const dataEngineeringData: Level[] = withAILearning(
@@ -25,6 +25,7 @@ export const dataEngineeringData: Level[] = withAILearning(
           'Leia um CSV, valide tipos e valores faltantes e produza uma saída com um relatório de rejeições.',
           'dataEngineering.python-para-dados',
         ),
+        web,
         git,
         topic(
           'Carreira em dados',

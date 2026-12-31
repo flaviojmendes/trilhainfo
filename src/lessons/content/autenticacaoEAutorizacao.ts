@@ -114,6 +114,92 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Pare de guardar a senha em texto',
+          javascript: {
+            task: 'Hoje `cadastrarSenha` guarda a senha como veio. Reescreva usando as funções prontas: gere um sal com `gerarSal()` e devolva o texto `sal$hash`. Depois, em `conferirSenha`, separe o sal do hash com `guardado.split("$")`, recalcule com o mesmo sal e compare.',
+            hints: [
+              'O sal precisa ser guardado junto do hash, senão não há como recalcular na hora de conferir.',
+              "Em `cadastrarSenha`: `const sal = gerarSal();` e devolva `sal + '$' + calcularHash(senha, sal)`.",
+              "Em `conferirSenha`: `const [sal, esperado] = guardado.split('$');`. Recalcule com esse sal e compare com `esperado`.",
+            ],
+            code: `// Hash de treino: roda no navegador, mas não protege ninguém.
+// No servidor, use Argon2, bcrypt ou o scrypt do módulo crypto do Node.
+function calcularHash(senha, sal) {
+  let valor = 2166136261;
+  for (let volta = 0; volta < 1000; volta++) {
+    for (const letra of sal + senha + volta) {
+      valor = Math.imul(valor ^ letra.codePointAt(0), 16777619) >>> 0;
+    }
+  }
+  return valor.toString(16).padStart(8, '0');
+}
+
+function gerarSal() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function cadastrarSenha(senha) {
+  return senha;
+}
+
+function conferirSenha(senha, guardado) {
+  return senha === guardado;
+}
+
+const guardado = cadastrarSenha('pao-de-queijo-42');
+console.log('No banco:', guardado);
+console.log('Senha certa:', conferirSenha('pao-de-queijo-42', guardado));
+console.log('Senha errada:', conferirSenha('123456', guardado));`,
+            solution: `// Hash de treino: roda no navegador, mas não protege ninguém.
+// No servidor, use Argon2, bcrypt ou o scrypt do módulo crypto do Node.
+function calcularHash(senha, sal) {
+  let valor = 2166136261;
+  for (let volta = 0; volta < 1000; volta++) {
+    for (const letra of sal + senha + volta) {
+      valor = Math.imul(valor ^ letra.codePointAt(0), 16777619) >>> 0;
+    }
+  }
+  return valor.toString(16).padStart(8, '0');
+}
+
+function gerarSal() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function cadastrarSenha(senha) {
+  const sal = gerarSal();
+  return sal + '$' + calcularHash(senha, sal);
+}
+
+function conferirSenha(senha, guardado) {
+  const [sal, esperado] = guardado.split('$');
+  return calcularHash(senha, sal) === esperado;
+}
+
+const guardado = cadastrarSenha('pao-de-queijo-42');
+console.log('No banco:', guardado);
+console.log('Senha certa:', conferirSenha('pao-de-queijo-42', guardado));
+console.log('Senha errada:', conferirSenha('123456', guardado));`,
+            checks: [
+              {
+                label: 'A senha certa continua entrando',
+                test: "return conferirSenha('pao-de-queijo-42', cadastrarSenha('pao-de-queijo-42'));",
+              },
+              {
+                label: 'Uma senha errada é recusada',
+                test: "return !conferirSenha('pao-de-queijo-43', cadastrarSenha('pao-de-queijo-42'));",
+              },
+              {
+                label: 'O que vai para o banco não contém a senha',
+                test: "return !cadastrarSenha('pao-de-queijo-42').includes('pao-de-queijo-42');",
+              },
+              {
+                label: 'A mesma senha gera registros diferentes (sal)',
+                test: "return cadastrarSenha('123456') !== cadastrarSenha('123456');",
+              },
+            ],
+          },
           hints: [
             'O sal precisa ser guardado junto do hash, senão não há como recalcular na hora de conferir.',
             "Em `cadastrar_senha`: `sal = secrets.token_hex(16)` e devolva `sal + '$' + calcular_hash(senha, sal)`.",
@@ -143,11 +229,21 @@ export const content: LessonContent = {
           ],
         },
         {
-          type: 'code',
-          language: 'python',
+          type: 'codeTabs',
           caption:
-            'No projeto de verdade: uma biblioteca mantida faz tudo isso (aqui, argon2-cffi)',
-          code: 'from argon2 import PasswordHasher\n\nph = PasswordHasher()\nguardado = ph.hash("pao-de-queijo-42")   # já inclui sal e parâmetros\nph.verify(guardado, "pao-de-queijo-42")   # lança erro se não bater',
+            'No projeto de verdade, uma biblioteca mantida faz tudo isso: sal, custo e comparação.',
+          tabs: [
+            {
+              label: 'Python (argon2-cffi)',
+              language: 'python',
+              code: 'from argon2 import PasswordHasher\n\nph = PasswordHasher()\nguardado = ph.hash("pao-de-queijo-42")   # já inclui sal e parâmetros\nph.verify(guardado, "pao-de-queijo-42")   # lança erro se não bater',
+            },
+            {
+              label: 'Node.js (argon2)',
+              language: 'js',
+              code: 'import argon2 from "argon2";\n\nconst guardado = await argon2.hash("pao-de-queijo-42"); // já inclui sal e parâmetros\nawait argon2.verify(guardado, "pao-de-queijo-42"); // true ou false',
+            },
+          ],
         },
         {
           type: 'quiz',
@@ -297,7 +393,7 @@ export const content: LessonContent = {
             {
               text: 'SameSite=Lax',
               label: 'SameSite',
-              note: 'Limita o envio do cookie quando o pedido vem de outro site. É a principal defesa contra **CSRF**: um site malicioso que faz o seu navegador enviar pedidos para a API usando o seu login.',
+              note: 'Limita o envio do cookie quando o pedido vem de outro site. Reduz muito o risco de **CSRF**: um site malicioso que faz o seu navegador enviar pedidos para a API usando o seu login. Não trabalha sozinho: em formulários que mudam dados, use também o token anti-CSRF do seu framework.',
             },
             { text: '; Path=/; ' },
             {
@@ -340,6 +436,60 @@ export const content: LessonContent = {
         {
           type: 'python',
           title: 'Escreva a regra de acesso às despesas',
+          javascript: {
+            task: 'Complete `verificarAcesso`. Regras: sem usuário, devolve 401. A dona da despesa (`despesa.donoId` igual a `usuario.id`) pode qualquer ação: devolve 200. Quem tem papel `suporte` pode **ler** qualquer despesa (200), mas não editar nem apagar. Todo o resto devolve 403.',
+            hints: [
+              'Comece pelo que libera e termine negando. Quem não se encaixa em nenhuma regra cai no 403.',
+              'Uma regra por `if`, cada uma com `return`: sem usuário, dona da despesa, suporte lendo.',
+              "O suporte precisa de duas condições juntas: `usuario.papel === 'suporte' && acao === 'ler'`.",
+            ],
+            code: `const ana = { id: 1, papel: 'pessoa' };
+const bruno = { id: 2, papel: 'pessoa' };
+const suporte = { id: 9, papel: 'suporte' };
+const despesaDaAna = { id: 7, donoId: 1, valor: 412.9 };
+
+function verificarAcesso(usuario, acao, despesa) {
+  if (!usuario) return 401;
+  return 200;
+}
+
+console.log('Bruno lendo a despesa da Ana:', verificarAcesso(bruno, 'ler', despesaDaAna));`,
+            solution: `const ana = { id: 1, papel: 'pessoa' };
+const bruno = { id: 2, papel: 'pessoa' };
+const suporte = { id: 9, papel: 'suporte' };
+const despesaDaAna = { id: 7, donoId: 1, valor: 412.9 };
+
+function verificarAcesso(usuario, acao, despesa) {
+  if (!usuario) return 401;
+  if (despesa.donoId === usuario.id) return 200;
+  if (usuario.papel === 'suporte' && acao === 'ler') return 200;
+  return 403;
+}
+
+console.log('Bruno lendo a despesa da Ana:', verificarAcesso(bruno, 'ler', despesaDaAna));`,
+            checks: [
+              {
+                label: 'Sem login: 401',
+                test: "return verificarAcesso(null, 'ler', despesaDaAna) === 401;",
+              },
+              {
+                label: 'A dona pode editar a própria despesa',
+                test: "return verificarAcesso(ana, 'editar', despesaDaAna) === 200;",
+              },
+              {
+                label: 'Outra pessoa não lê a despesa da Ana: 403',
+                test: "return verificarAcesso(bruno, 'ler', despesaDaAna) === 403;",
+              },
+              {
+                label: 'Outra pessoa não apaga a despesa da Ana: 403',
+                test: "return verificarAcesso(bruno, 'apagar', despesaDaAna) === 403;",
+              },
+              {
+                label: 'O suporte lê, mas não edita',
+                test: "return verificarAcesso(suporte, 'ler', despesaDaAna) === 200 && verificarAcesso(suporte, 'editar', despesaDaAna) === 403;",
+              },
+            ],
+          },
           hints: [
             'Comece pelo que libera e termine negando. Quem não se encaixa em nenhuma regra cai no 403.',
             'Uma regra por `if`, cada uma com `return`: sem usuário, dona da despesa, suporte lendo.',

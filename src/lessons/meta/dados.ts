@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Carreira em dados',
     summary:
       'O que faz uma pessoa engenheira de dados, como um dado vai da fonte ao painel e o que as vagas de entrada pedem.',
-    minutes: 14,
+    minutes: 20,
     groupIds: ['dataEngineering.carreira-em-dados'],
     objectives: [
       'Diferenciar engenharia, análise, ciência de dados e analytics engineering pelas tarefas de cada papel',
@@ -24,7 +24,7 @@ export const lessons: LessonMeta[] = [
     title: 'Python para dados',
     summary:
       'Ler CSVs reais com a biblioteca padrão, limpar tipos e datas, rejeitar linhas inválidas com motivo, resumir por grupo e entender o que o pandas faz por baixo.',
-    minutes: 16,
+    minutes: 35,
     groupIds: ['dataEngineering.python-para-dados'],
     objectives: [
       'Ler um CSV com separador e decimal brasileiros usando `csv.DictReader`',
@@ -41,7 +41,7 @@ export const lessons: LessonMeta[] = [
     title: 'SQL analítico',
     summary:
       'Granularidade, CTEs, CASE WHEN, datas, window functions, deduplicação e funis: o SQL que responde perguntas de negócio sem dupla contagem.',
-    minutes: 16,
+    minutes: 45,
     groupIds: ['dataEngineering.sql-analitico'],
     objectives: [
       'Identificar a granularidade de uma consulta e evitar dupla contagem em JOINs',
@@ -57,7 +57,7 @@ export const lessons: LessonMeta[] = [
     title: 'Modelagem analítica e formatos',
     summary:
       'Tabelas fato e dimensão, esquema estrela, granularidade, histórico com SCD tipo 2, formatos por linha e por coluna, particionamento e onde guardar os dados.',
-    minutes: 16,
+    minutes: 35,
     groupIds: ['dataEngineering.modelagem-analitica-e-formatos'],
     objectives: [
       'Separar medidas e contexto em tabelas fato e dimensão de um esquema estrela',

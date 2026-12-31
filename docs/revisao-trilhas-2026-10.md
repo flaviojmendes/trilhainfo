@@ -33,7 +33,7 @@ A orientação sobre React usa a [descontinuação oficial do Create React App](
 
 A base de frontend foi confrontada com o [currículo da MDN](https://developer.mozilla.org/en-US/curriculum/), incluindo semântica, CSS, JavaScript, acessibilidade e ferramentas. A ordem e os projetos da Trilha Info são escolhas editoriais, não uma reprodução desse currículo.
 
-Para QA, foram consultados os [materiais do BSTQB](https://bstqb.org.br/b9/sobre/syllabus), a documentação de [Playwright](https://playwright.dev/docs/intro) e seus [testes de API](https://playwright.dev/docs/api-testing). Playwright é uma opção de aprendizado para web; Selenium, Cypress e outras stacks podem ser adequados à equipe ou à vaga.
+Para QA, foram consultados os [materiais do BSTQB](https://bstqb.qa/material-de-apoio-ao-estudo), a documentação de [Playwright](https://playwright.dev/docs/intro) e seus [testes de API](https://playwright.dev/docs/api-testing). Playwright é uma opção de aprendizado para web; Selenium, Cypress e outras stacks podem ser adequados à equipe ou à vaga.
 
 Para DevOps, a revisão consultou [Docker](https://docs.docker.com/get-started/), [Terraform com laboratório Docker local](https://developer.hashicorp.com/terraform/tutorials/docker-get-started), [OpenTelemetry](https://opentelemetry.io/pt/docs/concepts/observability-primer/) e o [livro de SRE do Google](https://sre.google/sre-book/table-of-contents/). Para dados, consultou [PostgreSQL](https://www.postgresql.org/docs/current/tutorial.html), [dbt](https://docs.getdbt.com/docs/introduction) e [Airflow](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html). Nenhuma dessas fontes, isoladamente, determina requisitos universais de uma vaga júnior.
 

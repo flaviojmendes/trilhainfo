@@ -643,7 +643,7 @@ Severidade: alta (impede o cadastro de muita gente)`,
   sources: [
     {
       title: 'BSTQB: syllabus e materiais de estudo',
-      url: 'https://bstqb.org.br/b9/sobre/syllabus',
+      url: 'https://bstqb.qa/material-de-apoio-ao-estudo',
     },
     {
       title: 'Mozilla: guia para escrever relatos de bug',

@@ -438,7 +438,7 @@ console.log(fila[4]);`,
       blocks: [
         {
           type: 'text',
-          text: 'Na primeira aula você viu que o servidor responde com texto. Quando a resposta são dados, e não uma página, o formato quase sempre é o **JSON** (Notação de Objetos JavaScript). Ele é um texto escrito com a mesma cara de objetos e arrays, que qualquer linguagem consegue ler.',
+          text: 'Um servidor responde sempre com texto. Quando a resposta são dados, e não uma página, o formato quase sempre é o **JSON** (Notação de Objetos JavaScript). Ele é um texto escrito com a mesma cara de objetos e arrays, que qualquer linguagem consegue ler.',
         },
         {
           type: 'anatomy',

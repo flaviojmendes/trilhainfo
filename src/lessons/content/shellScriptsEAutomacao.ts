@@ -38,7 +38,7 @@ export const content: LessonContent = {
             {
               goal: 'Dê permissão de execução ao arquivo.',
               command: ['chmod +x bom-dia.sh', 'chmod 755 bom-dia.sh', 'chmod u+x bom-dia.sh'],
-              hint: 'Você fez isso na aula anterior: `chmod +x` e o nome do arquivo.',
+              hint: 'Você fez isso na aula Linux e terminal: `chmod +x` e o nome do arquivo.',
             },
             {
               goal: 'Execute o script.',

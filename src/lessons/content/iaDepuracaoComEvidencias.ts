@@ -300,7 +300,7 @@ e um teste de regressão.`,
         },
         {
           type: 'text',
-          text: 'Mesmo com um bom pedido, a resposta da IA é uma hipótese. Ela pode soar convincente e estar errada, porque a ferramenta prevê uma explicação plausível sem ter rodado o seu código.',
+          text: 'Mesmo com um bom pedido, a resposta da IA é uma hipótese. Ela pode soar convincente e estar errada. Num chat, a ferramenta nem rodou o seu código. Um agente pode ter rodado e, mesmo assim, ter corrigido o sintoma e não a causa.',
         },
         {
           type: 'quiz',

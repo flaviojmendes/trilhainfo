@@ -1313,6 +1313,57 @@
   gap: 8px;
   min-width: 0;
 }
+/* The same example or exercise in two languages */
+.lesson-language {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.lesson-language fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  min-width: 0;
+}
+.lesson-language legend {
+  float: left;
+  margin-right: 6px;
+  font-size: 0.875rem;
+  color: var(--site-muted);
+}
+.lesson-language label {
+  position: relative;
+  cursor: pointer;
+}
+.lesson-language input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.lesson-language label span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--guide-body);
+}
+.lesson-language input:checked + span {
+  border-color: var(--site-accent);
+  background: rgb(255 138 181 / 0.12);
+  color: var(--site-ink);
+}
+.lesson-language input:focus-visible + span {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 2px;
+}
+
 .lesson-editor-tabs {
   display: flex;
   flex-wrap: wrap;

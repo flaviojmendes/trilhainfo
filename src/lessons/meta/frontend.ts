@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'Como a web funciona',
     summary:
       'O caminho de um clique até a página aparecer: cliente, servidor, endereço, DNS e a conversa em HTTP.',
-    minutes: 14,
+    minutes: 15,
     groupIds: ['curriculum.internet-e-http'],
     objectives: [
       'Explicar com suas palavras o que é cliente e o que é servidor',
@@ -24,7 +24,7 @@ export const lessons: LessonMeta[] = [
     title: 'Seu kit de trabalho',
     summary:
       'Navegador, ferramentas de desenvolvimento, editor de código e terminal: o que cada um faz e como criar seu primeiro arquivo.',
-    minutes: 12,
+    minutes: 20,
     groupIds: ['curriculum.internet-e-http'],
     objectives: [
       'Criar uma pasta de projeto e um arquivo index.html no editor',
@@ -39,7 +39,7 @@ export const lessons: LessonMeta[] = [
     title: 'Git do zero',
     summary:
       'Um histórico do projeto que você pode consultar e desfazer: commits, staging, branches e o pull request.',
-    minutes: 16,
+    minutes: 20,
     groupIds: ['curriculum.controle-de-versao'],
     objectives: [
       'Explicar a diferença entre pasta de trabalho, staging e histórico',
@@ -55,7 +55,7 @@ export const lessons: LessonMeta[] = [
     title: 'HTML: sua primeira página',
     summary:
       'Tags, elementos e atributos: como o HTML dá significado ao conteúdo e como o navegador o transforma numa árvore.',
-    minutes: 14,
+    minutes: 20,
     groupIds: ['curriculum.html'],
     objectives: [
       'Reconhecer a anatomia de um elemento: tag, atributo e conteúdo',
@@ -71,7 +71,7 @@ export const lessons: LessonMeta[] = [
     title: 'HTML semântico e formulários',
     summary:
       'Escolher a tag pelo significado, não pela aparência, e construir formulários que qualquer pessoa consegue preencher.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['curriculum.html'],
     objectives: [
       'Organizar uma página com header, nav, main, section e footer',
@@ -87,7 +87,7 @@ export const lessons: LessonMeta[] = [
     title: 'CSS: seletores e cascata',
     summary:
       'Como escolher elementos, por que uma regra vence a outra e como a herança economiza código.',
-    minutes: 15,
+    minutes: 30,
     groupIds: ['curriculum.css'],
     objectives: [
       'Ler e escrever uma regra CSS: seletor, propriedade e valor',
@@ -103,7 +103,7 @@ export const lessons: LessonMeta[] = [
     title: 'CSS: tudo é uma caixa',
     summary:
       'Conteúdo, padding, borda e margem; block e inline; e as unidades que tornam o tamanho previsível.',
-    minutes: 12,
+    minutes: 25,
     groupIds: ['curriculum.css'],
     objectives: [
       'Calcular o tamanho final de uma caixa',
@@ -119,7 +119,7 @@ export const lessons: LessonMeta[] = [
     title: 'Layout com Flexbox e Grid',
     summary:
       'Organizar itens em linha, em coluna e em grade, experimentando cada propriedade e vendo o resultado na hora.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['curriculum.css'],
     objectives: [
       'Distinguir eixo principal e eixo cruzado no Flexbox',
@@ -135,7 +135,7 @@ export const lessons: LessonMeta[] = [
     title: 'Páginas responsivas',
     summary:
       'Uma página que funciona do celular ao monitor: mobile first, media queries, imagens fluidas e texto legível.',
-    minutes: 12,
+    minutes: 20,
     groupIds: ['curriculum.css'],
     objectives: [
       'Explicar a meta tag viewport',
@@ -150,7 +150,7 @@ export const lessons: LessonMeta[] = [
     title: 'Acessibilidade: a web é para todo mundo',
     summary:
       'Quem usa a web de formas diferentes, como um leitor de tela lê sua página e as verificações que evitam exclusão.',
-    minutes: 15,
+    minutes: 25,
     groupIds: ['curriculum.acessibilidade'],
     objectives: [
       'Citar formas diferentes de usar a web e quem se beneficia da acessibilidade',
@@ -166,7 +166,7 @@ export const lessons: LessonMeta[] = [
     title: 'JavaScript: valores e variáveis',
     summary:
       'O primeiro contato com programação: o console, tipos de valor, variáveis e operações, vendo a memória mudar linha a linha.',
-    minutes: 15,
+    minutes: 30,
     groupIds: ['curriculum.javascript', 'react.revise-javascript'],
     objectives: [
       'Usar console.log para inspecionar valores',
@@ -182,7 +182,7 @@ export const lessons: LessonMeta[] = [
     title: 'JavaScript: decisões, funções e repetições',
     summary:
       'if, funções e laços: como um programa escolhe um caminho, reaproveita passos e repete tarefas sem copiar código.',
-    minutes: 18,
+    minutes: 25,
     groupIds: ['curriculum.javascript', 'react.revise-javascript'],
     objectives: [
       'Escrever condições com if, else e operadores lógicos',
@@ -198,7 +198,7 @@ export const lessons: LessonMeta[] = [
     title: 'JavaScript: listas e objetos',
     summary:
       'Guardar muitos valores e descrever coisas do mundo real; transformar listas com map, filter e find.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['curriculum.javascript', 'react.revise-javascript'],
     objectives: [
       'Criar e acessar arrays e objetos',
@@ -214,7 +214,7 @@ export const lessons: LessonMeta[] = [
     title: 'JavaScript na página: DOM e eventos',
     summary:
       'Selecionar elementos, mudar a página e reagir a cliques e formulários, com segurança e sem recarregar.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['curriculum.javascript', 'react.revise-javascript'],
     objectives: [
       'Selecionar elementos com querySelector',
@@ -230,7 +230,7 @@ export const lessons: LessonMeta[] = [
     title: 'Esperar sem travar: assíncrono e APIs',
     summary:
       'Promises, async/await e fetch: buscar dados de uma API e mostrar carregamento, sucesso, lista vazia e erro.',
-    minutes: 18,
+    minutes: 25,
     groupIds: ['curriculum.javascript', 'react.revise-javascript'],
     objectives: [
       'Explicar por que algumas operações são assíncronas',
@@ -246,7 +246,7 @@ export const lessons: LessonMeta[] = [
     title: 'TypeScript: tipos que protegem',
     summary:
       'Descrever a forma dos dados para que o editor aponte erros antes de você abrir o navegador.',
-    minutes: 15,
+    minutes: 20,
     groupIds: ['curriculum.typescript'],
     objectives: [
       'Anotar tipos em variáveis, parâmetros e retornos',
@@ -262,8 +262,9 @@ export const lessons: LessonMeta[] = [
     title: 'Ferramentas: npm, Vite e qualidade',
     summary:
       'Pacotes, scripts, lockfile, servidor de desenvolvimento e build; e por que segredo nunca vai para o frontend.',
-    minutes: 12,
+    minutes: 20,
     groupIds: [
+      'fullstack.react-e-node-js',
       'primeiraVaga.projeto-na-sua-maquina',
       'frontend.vite-pacotes-e-qualidade',
       'react.configuracao-com-vite',
@@ -282,7 +283,7 @@ export const lessons: LessonMeta[] = [
     title: 'Componentes, props e estado',
     summary:
       'A ideia que React, Vue e Angular compartilham: dividir a tela em peças e deixar a interface seguir os dados.',
-    minutes: 18,
+    minutes: 20,
     groupIds: [
       'frontend.componentes-com-react',
       'frontend.componentes-com-vue',
@@ -303,8 +304,13 @@ export const lessons: LessonMeta[] = [
     title: 'Testes de interface',
     summary:
       'Provar que a tela funciona como quem usa espera: testes de função, de componente e de ponta a ponta.',
-    minutes: 14,
-    groupIds: ['primeiraVaga.testes', 'frontend.testes-de-interface'],
+    minutes: 20,
+    groupIds: [
+      'fullstack.testes-de-ponta-a-ponta',
+      'react.testes-com-testing-library',
+      'primeiraVaga.testes',
+      'frontend.testes-de-interface',
+    ],
     objectives: [
       'Escrever um teste com organizar, agir e verificar',
       'Buscar elementos como uma pessoa usuária faria',
@@ -318,7 +324,7 @@ export const lessons: LessonMeta[] = [
     title: 'Desempenho e segurança web',
     summary:
       'Páginas rápidas em celulares modestos e protegidas contra XSS e vazamento de segredos.',
-    minutes: 15,
+    minutes: 20,
     groupIds: ['frontend.desempenho-e-seguranca-web'],
     objectives: [
       'Explicar LCP, INP e CLS',
@@ -334,7 +340,7 @@ export const lessons: LessonMeta[] = [
     title: 'Portfólio, carreira e IA',
     summary:
       'Mostrar o que você sabe fazer, procurar a primeira oportunidade e usar IA sem terceirizar o aprendizado.',
-    minutes: 12,
+    minutes: 20,
     groupIds: ['curriculum.portfolio-e-candidatura', 'curriculum.ia-no-fluxo-de-trabalho'],
     objectives: [
       'Escrever um README que explica problema, decisões e limites',

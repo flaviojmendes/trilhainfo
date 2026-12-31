@@ -339,7 +339,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(<Placar />);`,
         },
         {
           type: 'text',
-          text: 'Como o reducer é só uma função, você testa sem renderizar nada: chama com um estado e uma ação e confere o retorno. Na aula de testes você usou o Vitest com a tela; aqui ele fica ainda mais simples.',
+          text: 'Como o reducer é só uma função, você testa sem renderizar nada: chama com um estado e uma ação e confere o retorno. Testar uma tela pede montar o componente; aqui basta o Vitest e um `expect`.',
         },
         {
           type: 'terminal',

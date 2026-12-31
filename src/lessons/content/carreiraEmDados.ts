@@ -377,7 +377,7 @@ export const content: LessonContent = {
         {
           type: 'quiz',
           question:
-            'Qual destes projetos mostra melhor que você está pronto para uma vaga de engenharia de dados?',
+            'Qual destes projetos mostra melhor o seu preparo para uma vaga de engenharia de dados?',
           options: [
             {
               text: 'Um pipeline que baixa dados do DATASUS, valida, carrega num banco e tem um README explicando como rodar',

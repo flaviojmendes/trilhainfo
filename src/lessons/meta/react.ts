@@ -8,7 +8,7 @@ export const lessons: LessonMeta[] = [
     title: 'JSX, componentes e props',
     summary:
       'Escreva seus primeiros componentes React: as regras do JSX, props, children, listas com key e renderização condicional.',
-    minutes: 16,
+    minutes: 25,
     groupIds: ['primeiraVaga.react', 'react.jsx-componentes-e-props', 'fullstack.react-e-node-js'],
     objectives: [
       'Explicar por que o React descreve a tela a partir dos dados em vez de editar o DOM',
@@ -25,7 +25,7 @@ export const lessons: LessonMeta[] = [
     title: 'Estado e eventos',
     summary:
       'Faça a tela reagir a cliques e digitação com useState, atualizações imutáveis, formulários controlados e estado derivado.',
-    minutes: 16,
+    minutes: 30,
     groupIds: ['primeiraVaga.react', 'react.estado-e-eventos', 'fullstack.react-e-node-js'],
     objectives: [
       'Criar estado com `useState` e atualizá-lo em eventos como `onClick` e `onChange`',
@@ -42,8 +42,8 @@ export const lessons: LessonMeta[] = [
     title: 'Effects e refs',
     summary:
       'Sincronize componentes com o mundo fora do React usando useEffect com limpeza, evite efeitos desnecessários e use refs para foco e valores guardados.',
-    minutes: 15,
-    groupIds: ['primeiraVaga.react', 'react.effects-e-refs'],
+    minutes: 30,
+    groupIds: ['fullstack.react-e-node-js', 'primeiraVaga.react', 'react.effects-e-refs'],
     objectives: [
       'Explicar quando um código pertence a um efeito, a um evento ou à renderização',
       'Declarar corretamente a lista de dependências de um efeito',
@@ -59,8 +59,8 @@ export const lessons: LessonMeta[] = [
     title: 'Rotas e requisições',
     summary:
       'Crie telas acessíveis pela URL com React Router e busque dados com carregando, erro, vazio e proteção contra respostas fora de ordem.',
-    minutes: 16,
-    groupIds: ['primeiraVaga.react', 'react.rotas-e-requisicoes'],
+    minutes: 35,
+    groupIds: ['fullstack.react-e-node-js', 'primeiraVaga.react', 'react.rotas-e-requisicoes'],
     objectives: [
       'Explicar como um roteador troca de tela numa SPA sem recarregar a página',
       'Declarar rotas com parâmetros, navegar com `Link` e ler valores com `useParams`',

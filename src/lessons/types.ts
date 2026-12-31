@@ -79,6 +79,27 @@ export interface PracticeSupport {
   report?: { steps?: string; expected: string; observed: string };
 }
 
+interface TraceCode {
+  code: string;
+  /**
+   * `line` is 1-based. `memory` is the full snapshot after the line runs; when omitted the
+   * previous snapshot is kept. `output` is the text printed by that step.
+   */
+  steps: Array<{
+    line: number;
+    note: string;
+    memory?: Array<[string, string]>;
+    output?: string;
+  }>;
+}
+
+export interface JavascriptVariant extends PracticeSupport {
+  task?: string;
+  code: string;
+  solution: string;
+  checks: Array<{ label: string; test: string }>;
+}
+
 export type LessonVisual =
   | { type: 'analogy'; title: string; text: string }
   | { type: 'reveal'; question: string; answer: string }
@@ -101,21 +122,12 @@ export type LessonVisual =
         tone?: 'ok' | 'error';
       }>;
     }
-  | {
+  | ({
       type: 'trace';
       caption: string;
-      code: string;
-      /**
-       * `line` is 1-based. `memory` is the full snapshot after the line runs; when omitted the
-       * previous snapshot is kept. `output` is the text printed by that step.
-       */
-      steps: Array<{
-        line: number;
-        note: string;
-        memory?: Array<[string, string]>;
-        output?: string;
-      }>;
-    }
+      /** The same walkthrough in JavaScript, for who does not read Python. */
+      javascript?: TraceCode;
+    } & TraceCode)
   | ({
       type: 'playground';
       title: string;
@@ -186,6 +198,11 @@ export type LessonVisual =
       code: string;
       solution?: string;
       checks?: Array<{ label: string; test: string }>;
+      /**
+       * The same exercise in JavaScript, required when the lesson is also in a trail that does not
+       * teach Python. Solving either one is enough. Its `checks` follow the `playground` rules.
+       */
+      javascript?: JavascriptVariant;
     } & PracticeSupport)
   | { type: 'boxModel' }
   | { type: 'layoutLab'; mode: 'flex' | 'grid' }
@@ -267,4 +284,22 @@ export function isLab(block: LessonBlock): block is Lab {
     (block.type === 'playground' || block.type === 'sql' || block.type === 'python') &&
     !!block.checks?.length
   );
+}
+
+/** The JavaScript version of a Python exercise, as the playground that runs it. */
+export function javascriptLab(
+  block: LessonBlock,
+): Extract<LessonBlock, { type: 'playground' }> | undefined {
+  if (block.type !== 'python' || !block.javascript) return undefined;
+  const { task = block.task, code, solution, checks, hints, report } = block.javascript;
+  return {
+    type: 'playground',
+    title: block.title,
+    task,
+    js: code,
+    solution: { js: solution },
+    checks,
+    hints,
+    report: report || block.report,
+  };
 }

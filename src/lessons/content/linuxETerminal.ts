@@ -241,7 +241,7 @@ export const content: LessonContent = {
             {
               text: '`chmod 777 script.sh`, porque funciona e é mais rápido',
               feedback:
-                'Funciona, mas `777` deixa **qualquer** conta da máquina alterar o script. Alguém poderia trocar o conteúdo por um comando malicioso que você mesma executaria depois.',
+                'Funciona, mas `777` deixa **qualquer** conta da máquina alterar o script. Alguém poderia trocar o conteúdo por um comando malicioso que você executaria depois.',
             },
             {
               text: '`sudo ./script.sh`, porque o root ignora permissões',
