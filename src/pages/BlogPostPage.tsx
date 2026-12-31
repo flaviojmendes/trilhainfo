@@ -93,7 +93,7 @@ export default function BlogPostPage() {
 
   return (
     <MainLayout>
-      <div className="my-32 px-4 text-justify text-text-primary lg:mx-80 ">
+      <div className="my-32 break-words px-4 text-justify text-text-primary lg:mx-80 ">
         {state.title !== title || (!state.text && !state.error) ? (
           <p role="status">Carregando publicação…</p>
         ) : state.error ? (

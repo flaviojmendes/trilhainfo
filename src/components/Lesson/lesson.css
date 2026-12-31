@@ -236,6 +236,7 @@
 }
 .lesson-options {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 .lesson-options button {
@@ -345,6 +346,7 @@
 
 .lesson-order {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 .lesson-order li {
@@ -374,6 +376,7 @@
   flex: 1;
   min-width: 0;
   line-height: 1.5;
+  overflow-wrap: anywhere;
   color: var(--guide-body);
 }
 .lesson-order-moves {
@@ -399,6 +402,7 @@
 
 .lesson-classify {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 .lesson-classify li {
@@ -442,8 +446,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
+  padding: 4px 12px;
+  border-radius: 18px;
   border: 1px solid var(--site-line);
   font-size: 0.875rem;
   color: var(--site-muted);
@@ -660,6 +664,7 @@
 .lesson-tabs,
 .lesson-lab {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 20px;
   border-radius: 20px;
@@ -706,7 +711,6 @@
 .lesson-flow-packet {
   position: absolute;
   top: -14px;
-  transform: translateX(-50%);
   max-width: 46%;
   padding: 4px 10px;
   border-radius: 999px;
@@ -766,6 +770,7 @@
   gap: 12px;
 }
 .lesson-trace-code {
+  position: relative;
   overflow-x: auto;
   padding: 12px 0;
   border-radius: 14px;
@@ -1279,6 +1284,7 @@
 /* Playground */
 .lesson-playground {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 20px;
   border-radius: 22px;
@@ -1316,6 +1322,7 @@
 /* The same example or exercise in two languages */
 .lesson-language {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   min-width: 0;
 }
@@ -2285,11 +2292,13 @@
 }
 .lesson-help {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 12px;
 }
 .lesson-hints {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   width: 100%;
 }
@@ -2336,6 +2345,7 @@
 }
 .lesson-solution {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   width: 100%;
 }
@@ -2557,10 +2567,10 @@ button.lesson-diff-line:hover:not([aria-disabled]) .lesson-diff-flag {
     animation: none;
   }
 }
-.lesson-lab {
+.lesson-practice {
   min-width: 0;
   scroll-margin-top: calc(var(--site-header) + 16px);
 }
-.lesson-lab:focus {
+.lesson-practice:focus {
   outline: none;
 }

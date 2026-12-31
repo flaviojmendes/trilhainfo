@@ -64,6 +64,7 @@
 
 .code-editor {
   --code-line: 1.5rem;
+  position: relative;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   max-height: 30rem;

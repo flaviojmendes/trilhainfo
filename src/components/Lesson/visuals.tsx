@@ -194,9 +194,16 @@ export function Flow({ block }: { block: Block<'flow'> }) {
             key={stepper.step}
             className="lesson-flow-packet"
             data-tone={current.tone}
-            initial={{ left: center(current.from), opacity: 0, scale: 0.6 }}
+            // Shifting by its own position keeps the label inside the figure at both ends.
+            initial={{
+              left: center(current.from),
+              x: `-${center(current.from)}`,
+              opacity: 0,
+              scale: 0.6,
+            }}
             animate={{
               left: center(current.to),
+              x: `-${center(current.to)}`,
               opacity: 1,
               scale: current.from === current.to ? [1, 1.35, 1] : 1,
             }}

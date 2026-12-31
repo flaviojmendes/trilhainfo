@@ -288,7 +288,7 @@ export function LessonView({ lesson, place }: { lesson: LessonMeta; place: Lesso
                         <div
                           key={blockIndex}
                           id={labAnchor(key)}
-                          className="lesson-lab"
+                          className="lesson-practice"
                           tabIndex={-1}
                         >
                           {view}
