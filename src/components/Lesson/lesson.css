@@ -1315,6 +1315,7 @@
 .lesson-editor,
 .lesson-preview {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 8px;
   min-width: 0;
@@ -1326,31 +1327,31 @@
   gap: 10px;
   min-width: 0;
 }
-.lesson-language fieldset {
+.lesson-language > fieldset {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 6px;
   min-width: 0;
 }
-.lesson-language legend {
+.lesson-language > fieldset legend {
   float: left;
   margin-right: 6px;
   font-size: 0.875rem;
   color: var(--site-muted);
 }
-.lesson-language label {
+.lesson-language > fieldset label {
   position: relative;
   cursor: pointer;
 }
-.lesson-language input {
+.lesson-language > fieldset input {
   position: absolute;
   inset: 0;
   margin: 0;
   opacity: 0;
   cursor: pointer;
 }
-.lesson-language label span {
+.lesson-language > fieldset label span {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -1361,12 +1362,12 @@
   font-weight: 600;
   color: var(--guide-body);
 }
-.lesson-language input:checked + span {
+.lesson-language > fieldset input:checked + span {
   border-color: var(--site-accent);
   background: rgb(255 138 181 / 0.12);
   color: var(--site-ink);
 }
-.lesson-language input:focus-visible + span {
+.lesson-language > fieldset input:focus-visible + span {
   outline: 2px solid var(--site-accent);
   outline-offset: 2px;
 }
