@@ -740,6 +740,9 @@
   color: var(--guide-body);
   animation: lesson-rise 320ms var(--site-ease);
 }
+.lesson-flow-steps li[hidden] {
+  display: none;
+}
 .lesson-flow-route {
   display: flex;
   align-items: center;
@@ -1502,6 +1505,7 @@
   max-height: 320px;
 }
 .lesson-console li {
+  font-family: var(--guide-mono);
   padding: 2px 0;
   border-bottom: 1px solid rgb(255 255 255 / 0.04);
   white-space: pre-wrap;
@@ -1522,6 +1526,7 @@
   color: #9dc1ff;
 }
 .lesson-console .lesson-console-empty {
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
   color: var(--site-muted);
   font-style: italic;
 }
@@ -1631,6 +1636,12 @@
 }
 .lesson-terminal-screen p[data-kind='info'] {
   color: #9dc1ff;
+}
+.lesson-terminal-screen *,
+.lesson-trace-memory li *,
+.lesson-sql-schema li *,
+.lesson-sql-table table * {
+  font-family: inherit;
 }
 .lesson-terminal-prompt {
   color: var(--lesson-right);
@@ -2199,6 +2210,12 @@
   .lessons-method ol {
     grid-template-columns: minmax(0, 1fr);
   }
+  .lesson-stepper {
+    gap: 4px;
+  }
+  .lesson-stepper-count {
+    padding: 0 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2283,11 +2300,12 @@
   color: var(--lesson-wrong);
 }
 .lesson-console-line {
+  font-family: inherit;
   font-weight: 700;
 }
 .lesson-console-hint {
   margin: 4px 0 4px 14px;
-  font-family: var(--site-body, inherit);
+  font-family: 'Hanken Grotesk', system-ui, sans-serif;
   line-height: 1.55;
   color: #f2f4f8;
 }
@@ -2443,10 +2461,17 @@ button.lesson-diff-line {
 button.lesson-diff-line[aria-disabled] {
   cursor: default;
 }
-.lesson-diff-line code {
+.guide-body .lesson-diff-line code {
+  padding: 0;
+  background: none;
+  color: inherit;
   font: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+/* The highlighter sets white-space inline; long lines must wrap, or the review misses them. */
+.lesson-diff-line code * {
+  white-space: inherit !important;
 }
 .lesson-diff-sign {
   padding-top: 5px;

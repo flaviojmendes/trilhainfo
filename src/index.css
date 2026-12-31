@@ -51,6 +51,13 @@
   * {
     font-family: 'Hanken Grotesk', system-ui, sans-serif;
   }
+  /* The rule above stops inheritance: without this, each colored piece of code loses its font. */
+  pre *,
+  code *,
+  kbd *,
+  samp * {
+    font-family: inherit;
+  }
 
   html {
     scroll-behavior: smooth;

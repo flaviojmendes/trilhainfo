@@ -77,6 +77,9 @@
   line-height: var(--code-line);
   tab-size: 2;
 }
+.code-editor * {
+  font-family: inherit;
+}
 .code-editor:focus-within {
   outline: 2px solid var(--site-accent);
   outline-offset: 0;
